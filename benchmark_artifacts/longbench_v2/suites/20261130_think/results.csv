@@ -1,0 +1,10 @@
+condition,policy,window,questions,prompt kept,input tokens,accuracy,correct,gained vs middle,lost vs middle,p vs middle,invalid answers,reasoning tokens,output limit hit,retried requests,generation s/question,retrieval + packing s/question,embedding minutes,run minutes
+full,full prompt,262144,221,1.0,137164.81,0.5973,132/221,,,,5,4203.0498,5,0,40.9507,,,157
+middle,truncation: middle,65536,221,0.5399,65527.9321,0.4525,100/221,,,,7,5018.6833,7,0,37.8625,,,146
+upgraded,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,221,0.5397,65500.3801,0.5747,127/221,42,15,0.0005,5,4252.1629,5,0,32.4682,1.3231,9,136
+bm25_recipe,"bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,221,0.5397,65502.9864,0.5611,124/221,39,15,0.0015,4,3570.8507,4,0,27.7288,1.4371,,110
+no_context,no context,65536,221,0.003,372.0724,0.2941,65/221,23,58,0.0001,8,5098.3575,8,0,30.4964,,,117
+middle_32k,truncation: middle,32768,221,0.2699,32759.9774,0.4525,100/221,,,,4,4048.8326,4,0,27.197,,,106
+upgraded_32k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",32768,221,0.2697,32730.5701,0.5158,114/221,44,30,0.1302,5,4185.0769,5,0,28.2123,1.1411,9,119
+middle_128k,truncation: middle,131072,221,0.8852,114262.3846,0.5611,124/221,,,,4,3934.009,4,0,35.9294,,,139
+upgraded_128k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",131072,221,0.8851,114250.4751,0.5656,125/221,11,10,1.0,6,4561.6154,6,0,41.0425,0.7633,6,162

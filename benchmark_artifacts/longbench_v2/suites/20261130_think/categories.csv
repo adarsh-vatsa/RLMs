@@ -1,0 +1,55 @@
+condition,policy,window,category,questions,accuracy,correct
+full,full prompt,262144,Code Repository Understanding,12,0.6667,8
+full,full prompt,262144,Long In-context Learning,44,0.6818,30
+full,full prompt,262144,Long Structured Data Understanding,17,0.5882,10
+full,full prompt,262144,Long-dialogue History Understanding,20,0.7,14
+full,full prompt,262144,Multi-Document QA,46,0.5652,26
+full,full prompt,262144,Single-Document QA,82,0.5366,44
+middle,truncation: middle,65536,Code Repository Understanding,12,0.5833,7
+middle,truncation: middle,65536,Long In-context Learning,44,0.4773,21
+middle,truncation: middle,65536,Long Structured Data Understanding,17,0.3529,6
+middle,truncation: middle,65536,Long-dialogue History Understanding,20,0.4,8
+middle,truncation: middle,65536,Multi-Document QA,46,0.5,23
+middle,truncation: middle,65536,Single-Document QA,82,0.4268,35
+upgraded,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,Code Repository Understanding,12,0.5,6
+upgraded,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,Long In-context Learning,44,0.6136,27
+upgraded,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,Long Structured Data Understanding,17,0.6471,11
+upgraded,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,Long-dialogue History Understanding,20,0.65,13
+upgraded,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,Multi-Document QA,46,0.6087,28
+upgraded,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,Single-Document QA,82,0.5122,42
+bm25_recipe,"bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,Code Repository Understanding,12,0.5833,7
+bm25_recipe,"bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,Long In-context Learning,44,0.6364,28
+bm25_recipe,"bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,Long Structured Data Understanding,17,0.6471,11
+bm25_recipe,"bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,Long-dialogue History Understanding,20,0.65,13
+bm25_recipe,"bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,Multi-Document QA,46,0.5217,24
+bm25_recipe,"bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,Single-Document QA,82,0.5,41
+no_context,no context,65536,Code Repository Understanding,12,0.25,3
+no_context,no context,65536,Long In-context Learning,44,0.2955,13
+no_context,no context,65536,Long Structured Data Understanding,17,0.3529,6
+no_context,no context,65536,Long-dialogue History Understanding,20,0.3,6
+no_context,no context,65536,Multi-Document QA,46,0.3478,16
+no_context,no context,65536,Single-Document QA,82,0.2561,21
+middle_32k,truncation: middle,32768,Code Repository Understanding,12,0.5833,7
+middle_32k,truncation: middle,32768,Long In-context Learning,44,0.5,22
+middle_32k,truncation: middle,32768,Long Structured Data Understanding,17,0.1765,3
+middle_32k,truncation: middle,32768,Long-dialogue History Understanding,20,0.5,10
+middle_32k,truncation: middle,32768,Multi-Document QA,46,0.5,23
+middle_32k,truncation: middle,32768,Single-Document QA,82,0.4268,35
+upgraded_32k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",32768,Code Repository Understanding,12,0.5833,7
+upgraded_32k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",32768,Long In-context Learning,44,0.5682,25
+upgraded_32k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",32768,Long Structured Data Understanding,17,0.5882,10
+upgraded_32k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",32768,Long-dialogue History Understanding,20,0.55,11
+upgraded_32k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",32768,Multi-Document QA,46,0.6087,28
+upgraded_32k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",32768,Single-Document QA,82,0.4024,33
+middle_128k,truncation: middle,131072,Code Repository Understanding,12,0.5833,7
+middle_128k,truncation: middle,131072,Long In-context Learning,44,0.5682,25
+middle_128k,truncation: middle,131072,Long Structured Data Understanding,17,0.7059,12
+middle_128k,truncation: middle,131072,Long-dialogue History Understanding,20,0.7,14
+middle_128k,truncation: middle,131072,Multi-Document QA,46,0.587,27
+middle_128k,truncation: middle,131072,Single-Document QA,82,0.4756,39
+upgraded_128k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",131072,Code Repository Understanding,12,0.5833,7
+upgraded_128k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",131072,Long In-context Learning,44,0.5227,23
+upgraded_128k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",131072,Long Structured Data Understanding,17,0.6471,11
+upgraded_128k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",131072,Long-dialogue History Understanding,20,0.7,14
+upgraded_128k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",131072,Multi-Document QA,46,0.6087,28
+upgraded_128k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",131072,Single-Document QA,82,0.5122,42

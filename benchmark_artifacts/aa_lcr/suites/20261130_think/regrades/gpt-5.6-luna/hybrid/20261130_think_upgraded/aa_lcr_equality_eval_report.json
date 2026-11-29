@@ -1,0 +1,350 @@
+{
+  "run_dir": "/mmfs1/home/edogu/adarsh-rlms/benchmark_artifacts/aa_lcr/suites/20261130_think/regrades/gpt-5.6-luna/hybrid/20261130_think_upgraded",
+  "benchmark_target": "aa_lcr_reasoning",
+  "experiment": "hybrid",
+  "dataset_version": "1.1",
+  "dataset_revision": "9a77ef56b717057ade24ceab4d273712a0b4f19e",
+  "evaluator_model": "openai/gpt-5.6-luna",
+  "grader_prompt_version": "aa_lcr_equality_v1.1",
+  "max_output_tokens": 81920,
+  "grader_api_style": "openai",
+  "grader_reasoning_effort": "medium",
+  "output_length_terminated_count": 0,
+  "grader_length_terminated_count": 0,
+  "executor_finish_reason_counts": {
+    "stop": 100
+  },
+  "scored_rows": 100,
+  "answer_accuracy": 0.66,
+  "valid_grade_accuracy": 0.66,
+  "invalid_grade_count": 0,
+  "api_error_count": 0,
+  "by_document_category": {
+    "Academia": {
+      "rows": 5,
+      "valid_grades": 5,
+      "accuracy": 0.8,
+      "cache_hit_rate": 0.0
+    },
+    "Company_Documents": {
+      "rows": 63,
+      "valid_grades": 63,
+      "accuracy": 0.666667,
+      "cache_hit_rate": 0.0
+    },
+    "Government_Consultations": {
+      "rows": 11,
+      "valid_grades": 11,
+      "accuracy": 0.545455,
+      "cache_hit_rate": 0.0
+    },
+    "Industry_Reports": {
+      "rows": 8,
+      "valid_grades": 8,
+      "accuracy": 0.75,
+      "cache_hit_rate": 0.0
+    },
+    "Legal": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.833333,
+      "cache_hit_rate": 0.0
+    },
+    "Marketing": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.5,
+      "cache_hit_rate": 0.0
+    },
+    "Survey_Reports": {
+      "rows": 1,
+      "valid_grades": 1,
+      "accuracy": 0.0,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "by_route": {
+    "dense_child_packed": {
+      "rows": 100,
+      "valid_grades": 100,
+      "accuracy": 0.66,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "incorrect_rows": [
+    {
+      "case_id": "aa_lcr_002",
+      "question_id": "2",
+      "document_set_id": "ac_markets",
+      "official_answer": "Apple v. Samsung, Crocs Inc. v. European Union Intellectual Property Office",
+      "candidate_answer": "Based on the provided documents, the cases that meet your criteria are:\n\nApple v Samsung, Crocs Inc. v EUIPO\n\n*(Note: The source text refers to these cases concerning industrial design rights and design patents rather than trademarks. Excluding the Delhi High Court case leaves two cases.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_006",
+      "question_id": "6",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "5597456",
+      "candidate_answer": "Based on the provided documents:\n\n* **Digital Realty (NYSE: DLR)** reported Total Stockholders' Equity of **$17,621,456** thousand as of June 30, 2023.\n* **Equinix (Nasdaq: EQIX)** reported Total Equinix stockholders\u2019 equity of **$12,024,109** thousand as of June 30, 2023.\n\n**Difference:** $17,621,456 - $12,024,109 = **5,597,347** (in thousands of dollars)",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_007",
+      "question_id": "7",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "Nasdaq",
+      "candidate_answer": "Based on the provided documents, the company that issued a press release on July 27, 2023, is **Digital Realty Trust, Inc.** According to the text, its stock trades on the **New York Stock Exchange (NYSE)** (under the symbol DLR).",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_008",
+      "question_id": "8",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "2537553",
+      "candidate_answer": "Based on the provided documents, the metric described is **Adjusted EBITDA**. Digital Realty reports this metric quarterly in thousands of dollars. To determine the value for the twelve months ending March 31, 2023, we sum the Adjusted EBITDA for the four most recent quarters:\n\n* Q2 2023 (ended June 30, 2023): $696,604\n* Q1 2023 (ended March 31, 2023): $667,804\n* Q4 2022 (ended December 31, 2022): $638,969\n* Q3 2022 (ended September 30, 2022): $619,786\n\n**Total: 2,623,163** (in thousands of dollars)",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_010",
+      "question_id": "10",
+      "document_set_id": "co_dc_3Q23",
+      "official_answer": "8.57%, increase not decrease",
+      "candidate_answer": "Based on the provided documents, the company and quarter where net income per diluted share was $0.19 is **Digital Realty** for the quarter ended **March 31, 2023**. \n\nFrom the \"Selected Operating Data\" table:\n- Operating revenue for the previous quarter (June 30, 2023): $1,366,267 (in thousands)\n- Operating revenue for the current quarter (March 31, 2023): $1,338,724 (in thousands)\n\nPercentage decrease = (($1,366,267 - $1,338,724) / $1,366,267) \u00d7 100 = 2.0159...%\n\nRounded to two decimal places, the operating revenue decreased by **2.02%**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_011",
+      "question_id": "11",
+      "document_set_id": "co_dc_3Q23",
+      "official_answer": "In Q1 2023, when net income per diluted share was $0.19, total operating revenue was $1,338,724, an increase of $105,616, or 8.57%, from the previous quarter.",
+      "candidate_answer": "Based on the provided documents, the quarter where net income per diluted share was $0.19 is the **first quarter of 2023 (ended March 31, 2023)** for **Digital Realty**.\n\n* **Total Operating Revenue:** $1,338,724 thousand\n* **Percentage Change from Previous Quarter:** 8.56% increase (calculated as `(1,338,724 - 1,233,108) / 1,233,108 = 8.5648...%`, rounded to two decimal places)\n\n**Answer:** $1,338,724, 8.56%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_012",
+      "question_id": "12",
+      "document_set_id": "co_dc_3Q23",
+      "official_answer": "In Q3 2023, total net income was $745,941, an increase of 545.02% from $115,647 in Q2 2023.",
+      "candidate_answer": "Based on the Consolidated Quarterly Statements of Operations, for the quarter ended September 30, 2023 (where rental revenues were $886.96 million), the total net income was **$745,941 thousand**. Compared to the previous quarter (ended June 30, 2023, with net income of $115,647 thousand), this represents an increase of **545.00%**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_016",
+      "question_id": "16",
+      "document_set_id": "co_dc_ann_sup_a",
+      "official_answer": "1Q23: 41%,  2Q23: 32%",
+      "candidate_answer": "Yes, the analyst should alert the manager. \n\n**Q1 2023:** 41%  \n**Q2 2023:** 33%  \n\n*(Calculation basis: The lowest power consumption category is \"0-1 MW\". For Q1 2023, the $34M contribution divided by the $83.293M Grand Total annualized GAAP base rental revenue equals ~40.8%, rounded to 41%. For Q2 2023, the $37M contribution divided by the $113.83M Grand Total equals ~32.5%, rounded to 33%.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_017",
+      "question_id": "17",
+      "document_set_id": "co_dc_ann_sup_a",
+      "official_answer": "2Q23, Digital Realty",
+      "candidate_answer": "#Q23 Digital Realty",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_018",
+      "question_id": "18",
+      "document_set_id": "co_dc_ann_sup_b",
+      "official_answer": "Melbourne - 2, Sydney - 4",
+      "candidate_answer": "Based on the provided documents, the cities where NEXTDC added additional built capacity in the reporting period (ended December 31, 2023) and the corresponding Digital Realty data center counts, listed in **ascending order of NEXTDC's added built capacity**, are:\n\n1. **Port Hedland** (0.5 MW added by NEXTDC): **0** data centers\n2. **Melbourne** (3 MW added by NEXTDC): **2** data centers\n3. **Sydney** (4 MW added by NEXTDC): **3** data centers\n\n*(Note: Digital Realty's property portfolio tables do not list any facilities in Port Hedland, resulting in a count of 0. Melbourne and Sydney counts are sourced from Digital Realty's Asia Pacific occupancy analysis.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_022",
+      "question_id": "22",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "5000",
+      "candidate_answer": "Based on the provided documents, here is the step-by-step calculation:\n\n**Q1 2023 (Quarter ended March 31, 2023)**\n* Adjusted EBITDA: $944 million (rounded to nearest million)\n* Total Headcount: 12,348\n* Implied EBITDA per employee: $944,000,000 \u00f7 12,348 \u2248 $76,449.63 \u2192 **$76,000** (rounded to nearest thousand)\n\n**Q3 2023 (Quarter ended September 30, 2023)**\n* Adjusted EBITDA: $936 million (rounded to nearest million)\n* Total Headcount: 13,046\n* Implied EBITDA per employee: $936,000,000 \u00f7 13,046 \u2248 $71,746.13 \u2192 **$72,000** (rounded to nearest thousand)\n\n**Difference**\n* $76,000 (Q1) - $72,000 (Q3) = **$4,000**\n\nThe difference between the two implied values is **$4,000** (with Q1 being higher than Q3).",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_024",
+      "question_id": "24",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "$204 million",
+      "candidate_answer": "Based on the provided documents:\n\n1. **Identify the company and quarter:** Equinix reported a **13.5% quarter-over-quarter decline** in operating income for **Q2 2023** (dropping from $384.1 million in Q1 2023 to $332.2 million in Q2 2023).\n2. **Company A (Equinix Q2 2023 Adjusted EBITDA):** $901.17 million ($901,170 thousand)\n3. **Company B (Digital Realty Q2 2023 Adjusted EBITDA):** $696.60 million ($696,604 thousand)\n4. **Calculate the difference:** $901.17 million - $696.60 million = $204.57 million\n\nRounded to the nearest million, the difference is **$205 million**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_025",
+      "question_id": "25",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "Yes",
+      "candidate_answer": "No. Based on the provided documents, none of Equinix\u2019s FY2023 absolute dollar guidance metrics remained the same between Q1 and Q3. All primary guidance figures were updated:\n\n* **Revenues:** Q1: $8.175\u2013$8.275B \u2192 Q3: $8.166\u2013$8.206B\n* **Adjusted EBITDA:** Q1: $3.635\u2013$3.715B \u2192 Q3: $3.680\u2013$3.710B\n* **AFFO:** Q1: $2.927\u2013$3.007B \u2192 Q3: $2.996\u2013$3.026B\n* **AFFO per share:** Q1: $31.15\u2013$32.00 \u2192 Q3: $31.87\u2013$32.19\n* **Total Capital Expenditures:** Q1: $2.708\u2013$2.958B \u2192 Q3: $2.675\u2013$2.925B\n\nThe only guidance metric that remained unchanged was the **Adjusted EBITDA margin**, which was maintained at **45%** in both the Q1 and Q3 reports, though the underlying dollar amount guidance was adjusted.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_026",
+      "question_id": "26",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "6.2 (Q3 2023) or 6.4 (Q2 2023) - both are correct and one or both is a correct answer",
+      "candidate_answer": "Based on the provided documents:\n\n1. **Identify the first company/quarter:** The description matches **Equinix for Q3 2023**. The report notes 56 major projects underway and an Adjusted EBITDA margin of 45%, which aligns with the company's FY23 guidance of a 45% margin.\n2. **Identify the other company/quarter:** The other company in the documents is **Digital Realty**, and for the same quarter (**Q3 2023**), we look at its financial ratios.\n3. **Extract the metric:** In Digital Realty's Q3 2023 results (Document 5), the reported **Net Debt to Adjusted EBITDA ratio is 6.3x**.\n\n**Answer: 6.3**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_028",
+      "question_id": "28",
+      "document_set_id": "co_dc_dr_press",
+      "official_answer": "65.8%",
+      "candidate_answer": "Based on the provided financial reports covering the trailing 12 months ending June 30, 2024 (Q3 2023 through Q2 2024), here is the breakdown of land transactions:\n\n**\ud83d\udcc9 Land Sold (including options):**\n* **Q4 2023:** Sold an option on a 21-acre parcel in Sydney, Australia\n* **Q1 2024:** Sold 19 acres of vacant land in Sydney, Australia\n* **Total Sold:** `40 acres`\n\n**\ud83d\udcc8 Land Acquired (including right-of-use agreements):**\n* **Q3 2023:** 2.7 acres (right-of-use agreement in Marseille) + 27 acres (purchase in Marseille) = `29.7 acres`\n* **Q4 2023:** 19 acres (option exercise in Paris) + 3 acres (purchase in Athens) = `22 acres`\n* **Q1 2024:** 19 acres (purchase in Paris) + 5 acres (purchase in Osaka) = `24 acres`\n* **Q2 2024:** 4.1 acres (purchase in Amsterdam) = `4.1 acres`\n* **Total Acquired:** `79.8 acres`\n\n**\ud83d\udcca Percentage Calculation:**\n`(40 acres sold \u00f7 79.8 acres acquired) \u00d7 100 = 50.1253...%`\n\n**Answer:** `50.1%`",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_030",
+      "question_id": "30",
+      "document_set_id": "co_dc_dr_press",
+      "official_answer": "No alert. Peak trailing-twelve-month total is 26.1 million shares.",
+      "candidate_answer": "Yes, Q3 2023 triggered the alert with a trailing 12-month volume of $336.0 million. \n\n*(Note: The threshold is interpreted as $28 million in dollar proceeds, consistent with standard financial reporting phrasing. Q3 2023 alone generated ~$336M in net proceeds from ATM share issuances. If the threshold was intended to be measured by share count, the trailing 12-month volume from August 2023 through Q2 2024 totals 27.5 million shares, which would not exceed 28 million.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_032",
+      "question_id": "32",
+      "document_set_id": "co_dc_dr_sup",
+      "official_answer": "GAAP net income per common share (diluted) decreased by 75.6%,",
+      "candidate_answer": "Based on the provided documents, the weighted average remaining lease term increased by 0.2 years (from 4.5 to 4.7 years) in only one quarter: **Q2 2024** (ended June 30, 2024).\n\nDuring this quarter, the GAAP net income per common share (basic) changed as follows:\n* **Q1 2024:** $0.87\n* **Q2 2024:** $0.22\n\nThis represents an absolute change of **-$0.65**, which corresponds to a **-74.7%** decrease.\n\n*(Note: If using diluted EPS, the figure dropped from $0.82 to $0.20, representing a -75.6% change.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_035",
+      "question_id": "35",
+      "document_set_id": "co_dc_eq_history",
+      "official_answer": "Q4 of 2023",
+      "candidate_answer": "Based on the provided documents, here are the reported deal counts for each specified period:\n\n* **Q1 2023:** Approximately 4,000 deals\n* **Q2 2023:** More than 4,100 deals\n* **Q3 2023:** 4,200 deals\n* **Q4 2023:** Not explicitly broken out in the quarterly highlights (the document reports a full-year 2023 total of nearly 17,000 deals)\n* **Q1 2024:** 3,800 deals\n\n**Q3 2023** had the largest number of closed deals among the specified quarters, with **4,200 deals**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_044",
+      "question_id": "44",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "6",
+      "candidate_answer": "Based on the provided transcripts for the two Smartsheet earnings calls (December 1, 2022, and March 14, 2023), **4 analysts** remained on the call:\n\n1. **Brent John Thill** (Jefferies LLC)\n2. **David E. Hynes** (Canaccord Genuity Corp.)\n3. **Jacob Roberge** (William Blair & Company L.L.C.)\n4. **John Stephen DiFucci** (Guggenheim Securities, LLC)",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_048",
+      "question_id": "48",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Brent John Thill, 3 times",
+      "candidate_answer": "Brent John Thill, David E. Hynes, Jacob Roberge, John Stephen DiFucci, Pinjalim Bora, and Scott Randolph Berg, 2 times each.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_050",
+      "question_id": "50",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Andrew DeGasperi, Brent A. Bracelin, Jackson E. Ader, Jason Celino, Robert Simmons, Rob Oliver, Steven Enders",
+      "candidate_answer": "Based on the provided documents, the Asana earnings calls are Document 5 (Q4 2023) and Document 6 (Q3 2023). The analysts who participated in both calls are:\n\nAder, Bracelin, Celino, DeGasperi, Enders, Lee, Oliver, Simmons",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_052",
+      "question_id": "52",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "6",
+      "candidate_answer": "Based on the provided documents, there are **4** named analysts who participated in both of the Smartsheet 2023 earnings calls (Document 2 and Document 4):\n\n1. **Brent John Thill** (Jefferies LLC)\n2. **David E. Hynes** (Canaccord Genuity Corp.)\n3. **Jacob Roberge** (William Blair & Company L.L.C.)\n4. **John Stephen DiFucci** (Guggenheim Securities, LLC)\n\n*(Note: An \"Unknown Analyst\" also appears in both calls, but is not a named participant.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_071",
+      "question_id": "71",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Financial Counselling Victoria",
+      "candidate_answer": "Based on the provided documents, CHOICE is most strongly aligned with **Financial Counselling Australia** (along with the Financial Rights Legal Centre and Consumer Action Law Centre). \n\nDocument 1 explicitly states that CHOICE's consumer advocacy work is conducted `\"with partners including our federal peak body Financial Counselling Australia, Financial Rights Legal Centre and Consumer Action Law Centre\"`. Since the Financial Rights Legal Centre and Consumer Action Law Centre also co-signed the joint submission (Document 23) that CHOICE appears in, **Financial Counselling Australia** is the key partner organization highlighted outside of that submission.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_072",
+      "question_id": "72",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Australian Financial Complaints Authority (AFCA), Australian Securities and Investments Commission, CHOICE, Economic Abuse Reference Group, Financial Brokers of Australasia Limited, Hamilton Locke, Law Council of Australia, Zip Co.",
+      "candidate_answer": "Based on the provided documents, the following organizations explicitly mention section 133BXF by name in their submissions (listed alphabetically):\n\n* **Afterpay**\n* **ASIC** (Australian Securities and Investments Commission)\n* **Economic Abuse Reference Group (EARG)**\n* **FBAA** (Peter J White / FBAA)\n* **Hamilton Locke**\n* **Zip Co**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_073",
+      "question_id": "73",
+      "document_set_id": "gc_screen",
+      "official_answer": "Sameer",
+      "candidate_answer": "**David is most correct.**\n\nWhile Sameer's observation contains a kernel of truth, it is an oversimplification. The documents consistently clarify a key distinction: **screen scraping is not subject to a dedicated, standalone law or regulation specifically naming it**, but it is **heavily impacted by multiple existing legal frameworks, regulatory codes, and government guidelines**. \n\nHere\u2019s how the documents break this down:\n\n1. **No Specific, Standalone Regulation:** Multiple submissions (including the Treasury discussion paper and industry bodies like CBA and FinTech Australia) explicitly note that screen scraping is `\"not currently regulated\"` or lacks `\"specific regulation\"` as a distinct technology. This is likely what Sameer is referring to.\n\n2. **Subject to Multiple Existing Frameworks:** David is correct that the Privacy Act Review is just one example of how screen scraping is already constrained. The documents identify several other regulatory and policy frameworks that directly impact or govern how screen scraping data is collected, used, and handled:\n   - **The Privacy Act 1988 & Privacy Act Review:** APP entities handling scraped data must comply with privacy principles. The recent Privacy Act Review proposes a `\"fair and reasonable\"` test specifically to address complex data practices like screen scraping.\n   - **ePayments Code (ASIC):** Consumers who share login details via screen scraping may lose indemnification protections for unauthorised transactions if they are deemed to have `\"disclosed\"` their passcode.\n   - **Responsible Lending Obligations (NCCP Act & ASIC Regulatory Guides):** Lenders using screen scraping to assess creditworthiness must still comply with responsible lending laws, and upcoming reforms will extend these obligations to Buy Now Pay Later (BNPL) providers.\n   - **Government Cyber & Scam Guidelines:** ACCC\u2019s Scamwatch, MyGov\u2019s Terms of Use, and the Australian Cyber Security Centre\u2019s guidelines all explicitly advise against sharing login credentials and outline security controls that screen scraping contradicts.\n   - **Consumer Data Right (CDR) Framework:** While designed as a safer alternative, the CDR itself acts as a regulatory benchmark, with accreditation, data minimisation, and strict privacy safeguards that contrast sharply with unregulated scraping.\n\n**Conclusion:** \nSameer is technically correct that there is no `\"screen scraping-specific\"` law, but his statement is misleading in practice. David is more accurate because screen scraping operates within a web of overlapping regulatory and policy constraints. As the Treasury discussion paper explicitly states: `\"While there is no specific regulation of screen scraping, numerous legal frameworks and reforms may impact its use.\"` The Privacy Act Review, ePayments Code, responsible lending rules, and cybersecurity guidelines are all active regulatory touchpoints, making David's rebuttal the more legally and factually sound position.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_076",
+      "question_id": "76",
+      "document_set_id": "gc_wnc",
+      "official_answer": "$16,400,000",
+      "candidate_answer": "Based on the provided documents, the Australian Society of Authors cites Macquarie University research indicating that the **average annual advance earned by Australian authors is $4,100**. \n\n*(Note: The submission provides this figure as an average per author, rather than a cumulative total for the entire organization.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_078",
+      "question_id": "78",
+      "document_set_id": "gc_wnc",
+      "official_answer": "Australian Chamber of Commerce and Industry, Joellen Riley Munton, Law Council of Australia. Accept alphabetical ordering with or without accounting for titles of names.",
+      "candidate_answer": "Law Council of Australia",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_081",
+      "question_id": "81",
+      "document_set_id": "legal_eu_ai",
+      "official_answer": "by August 2, 2026.",
+      "candidate_answer": "Based on the provided documents, the startup would be required to fully comply with the AI Act's high-risk obligations **once the system is subject to significant changes in its design**.\n\n**Reasoning from the provided timeline:**\n* The EU AI Act enters into force on 01 August 2024 and generally becomes applicable on 02 August 2026 (with core high-risk system obligations under Article 6 applying from 02 August 2027).\n* However, **Section 2 of the transition periods** in the documents explicitly addresses systems already on the market: *\"All other high-risk AI systems that have been placed on the market / put into service before 02 August 2026 need to be compliant with the AI Act once they are subject to significant changes in their design.\"*\n* Since the startup places its high-risk AI system on the market on **01 June 2025** (before the 02 August 2026 cutoff), it falls under this transitional rule. Compliance is therefore triggered by future significant design modifications, not by a fixed calendar date.\n* *(Note: The documents also mention a 02 August 2030 compliance deadline, but that applies exclusively if the provider or deployer is a public authority, which does not apply to this startup.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_086",
+      "question_id": "86",
+      "document_set_id": "ind_ai",
+      "official_answer": "0.16%",
+      "candidate_answer": "Based on the provided documents, the University of New South Wales accounts for **10.10%** of its research output published on AI topics (listed in the documents as \"AI publishing intensity\"). \n\n*(Note: The documents do not reference a \"global discussion on AI\" metric; this figure corresponds to the AI publishing intensity/share of research published on AI topics for the university.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_092",
+      "question_id": "92",
+      "document_set_id": "ind_aus_retail",
+      "official_answer": "9",
+      "candidate_answer": "Based on the provided documents, the supermarket chain is **Harris Farm Markets**, which is featured in the profile titled `\"Re-purpose, recycle, repeat\"` in *Australian Retail Outlook 2022* (Document 1). \n\nThe profile was written by **Stuart Ridley**. In the same document, he is explicitly credited as the author or interviewer for **6 other retail profiles**:\n1. *Elk rides the conscious consumerism wave* (Interview by Stuart Ridley)\n2. *Mirvac: Community and connection* (By Stuart Ridley)\n3. *BBQ Galore turns up the heat* (By Stuart Ridley)\n4. *Toys 'R' Us makes an international play* (By Stuart Ridley)\n5. *Witchery: Style by design* (By Stuart Ridley)\n6. *Superdry brings TikTok into its comfort zone* (By Stuart Ridley)\n\nTherefore, the profile's author is responsible for **6 other** retail profiles in that document.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_094",
+      "question_id": "94",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "14%",
+      "candidate_answer": "Based on the provided documents, in 2022, **40%** of the American consumers who purchased a product or service promoted by virtual influencers were Gen-Z or millennials.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_095",
+      "question_id": "95",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "50%.",
+      "candidate_answer": "73%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_099",
+      "question_id": "99",
+      "document_set_id": "mkt_gaming",
+      "official_answer": "Guidance on advertising in-game purchases, No cheat-codes needed - Videogame advertising guide.",
+      "candidate_answer": "Based on your specific focus on UK regulations and the mechanics of consumable-driven cosmetic rarity systems, you should review the following two documents:\n\n1. **Guidance on advertising in-game purchases**\n2. **Monetization Models in The Gaming Industry: A Comparative Analysis of In-Game Purchases, Subscriptions, And Free-To-Play Strategies**\n\n*(Note: The first document outlines the UK CAP/BCAP Code rules specifically covering random-item purchasing, cosmetic items, virtual currency, odd-pricing, and presentation requirements for in-game storefronts. The second document provides a detailed breakdown of consumables, cosmetics, and various monetization frameworks to help you structure your revenue model effectively.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_100",
+      "question_id": "100",
+      "document_set_id": "sur_con",
+      "official_answer": "Deloitte: 2022 Engineering and Construction Industry Outlook, ACEC Research Institute: 2021-2025 Engineering Industry Forecast.",
+      "candidate_answer": "Based on the provided documents, the following document specifically provides an outlook for the year 2022:\n\n- **Full Title:** 2022 engineering and construction industry outlook\n- **Organization:** Deloitte \n\n*(Note: The ACEC Research Institute's `\"2021-2025 Engineering Industry Forecast\"` also covers 2022 within its broader multi-year projection, but Deloitte's report is the dedicated, single-year 2022 outlook.)*",
+      "grade": "INCORRECT"
+    }
+  ],
+  "invalid_grade_rows": [],
+  "semantic_hit_audit": []
+}

@@ -1,0 +1,542 @@
+{
+  "run_dir": "/mmfs1/home/edogu/adarsh-rlms/benchmark_artifacts/aa_lcr/suites/20261130_think/regrades/gpt-5.6-luna/direct/20261130_think_middle_repeat2",
+  "benchmark_target": "aa_lcr_reasoning",
+  "experiment": "direct",
+  "dataset_version": "1.1",
+  "dataset_revision": "9a77ef56b717057ade24ceab4d273712a0b4f19e",
+  "evaluator_model": "openai/gpt-5.6-luna",
+  "grader_prompt_version": "aa_lcr_equality_v1.1",
+  "max_output_tokens": 81920,
+  "grader_api_style": "openai",
+  "grader_reasoning_effort": "medium",
+  "output_length_terminated_count": 0,
+  "grader_length_terminated_count": 0,
+  "executor_finish_reason_counts": {
+    "stop": 100
+  },
+  "scored_rows": 100,
+  "answer_accuracy": 0.42,
+  "valid_grade_accuracy": 0.42,
+  "invalid_grade_count": 0,
+  "api_error_count": 0,
+  "by_document_category": {
+    "Academia": {
+      "rows": 5,
+      "valid_grades": 5,
+      "accuracy": 0.6,
+      "cache_hit_rate": 0.0
+    },
+    "Company_Documents": {
+      "rows": 63,
+      "valid_grades": 63,
+      "accuracy": 0.444444,
+      "cache_hit_rate": 0.0
+    },
+    "Government_Consultations": {
+      "rows": 11,
+      "valid_grades": 11,
+      "accuracy": 0.363636,
+      "cache_hit_rate": 0.0
+    },
+    "Industry_Reports": {
+      "rows": 8,
+      "valid_grades": 8,
+      "accuracy": 0.125,
+      "cache_hit_rate": 0.0
+    },
+    "Legal": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.333333,
+      "cache_hit_rate": 0.0
+    },
+    "Marketing": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.666667,
+      "cache_hit_rate": 0.0
+    },
+    "Survey_Reports": {
+      "rows": 1,
+      "valid_grades": 1,
+      "accuracy": 0.0,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "by_route": {
+    "middle_truncated": {
+      "rows": 100,
+      "valid_grades": 100,
+      "accuracy": 0.42,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "incorrect_rows": [
+    {
+      "case_id": "aa_lcr_002",
+      "question_id": "2",
+      "document_set_id": "ac_markets",
+      "official_answer": "Apple v. Samsung, Crocs Inc. v. European Union Intellectual Property Office",
+      "candidate_answer": "Based on the provided documents, there are no legal cases mentioned regarding trademark infringement. The texts focus on barriers to industry-research collaboration, commercialisation, market concentration in Australia, and out-of-market efficiencies in competition enforcement (including various antitrust and merger cases), but do not contain any information about trademark litigation or its outcomes. Therefore, I cannot list the requested cases.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_005",
+      "question_id": "5",
+      "document_set_id": "ac_hack",
+      "official_answer": "Liu et al., 2023, Jailbreaking chatgpt via prompt engineering: An empirical study.",
+      "candidate_answer": "Based on the provided documents, you should refer to the paper **\"Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena\"** (Zheng et al., 2023), which is cited as reference [2] in Document 8. \n\nThis paper introduces the **\"LLM-as-a-Judge\"** framework, which uses state-of-the-art language models to automatically and authoritatively evaluate other LLM outputs. It provides a standardized, scalable methodology for assessing response quality and safety, including reliably classifying whether generated content is benign or harmful/malicious.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_006",
+      "question_id": "6",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "5597456",
+      "candidate_answer": "Based on the provided documents, the total stockholders' equity for each company as of June 30, 2023 is:\n\n* **Digital Realty (NYSE):** $17,621,456 thousand\n* **Equinix (Nasdaq):** $12,024,109 thousand\n\nThe difference in total stockholders' equity between the two companies is **5,597,347** thousand dollars.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_007",
+      "question_id": "7",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "Nasdaq",
+      "candidate_answer": "Based on the provided documents, the company that issued a press release on July 27, 2023, is Digital Realty Trust, Inc. According to the document, its stock is traded primarily on the **New York Stock Exchange**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_010",
+      "question_id": "10",
+      "document_set_id": "co_dc_3Q23",
+      "official_answer": "8.57%, increase not decrease",
+      "candidate_answer": "Based on the provided financial statements, the quarter where net income per diluted share was $0.19 is the **first quarter of 2023** (ended March 31, 2023). \n\n* Operating revenue for Q1 2023: $1,338,724 thousand\n* Operating revenue for the previous quarter (Q2 2023, ended June 30, 2023): $1,366,267 thousand\n\nPercentage decrease = (($1,366,267 - $1,338,724) / $1,366,267) \u00d7 100 = 2.0159...%\n\n**2.02%**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_011",
+      "question_id": "11",
+      "document_set_id": "co_dc_3Q23",
+      "official_answer": "In Q1 2023, when net income per diluted share was $0.19, total operating revenue was $1,338,724, an increase of $105,616, or 8.57%, from the previous quarter.",
+      "candidate_answer": "Based on the provided documents, the quarter where net income per diluted share was $0.19 is the **quarter ended March 31, 2023**.\n\n* **Total operating revenue:** $1,338,724 thousand\n* **Change from previous quarter:** -2.02% (a decrease of 2.02% from $1,366,267 thousand in the quarter ended June 30, 2023)",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_012",
+      "question_id": "12",
+      "document_set_id": "co_dc_3Q23",
+      "official_answer": "In Q3 2023, total net income was $745,941, an increase of 545.02% from $115,647 in Q2 2023.",
+      "candidate_answer": "Based on the provided financial statements, the company and quarter in question is **Digital Realty for Q3 2023** (ended September 30, 2023), where rental revenues were $886,960 thousand ($886.96 million).\n\n* **Total Net Income:** $745,941 thousand\n* **Previous Quarter Net Income (Q2 2023):** $115,647 thousand\n* **Percentage Increase:** (($745,941 - $115,647) / $115,647) \u00d7 100 = **545.01%**\n\n**Answer:** $745,941, 545.01%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_015",
+      "question_id": "15",
+      "document_set_id": "co_dc_ann_sup_a",
+      "official_answer": "$55.2 million",
+      "candidate_answer": "Based on the provided document, the operating cash flow for 2H23 (second half of 2023) is **not available**. The earnings report is dated July 27, 2023, and only covers financial results for the first and second quarters of 2023 (ending June 30, 2023). Additionally, the specific GAAP metric \"operating cash flow\" is not reported in the provided excerpts.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_016",
+      "question_id": "16",
+      "document_set_id": "co_dc_ann_sup_a",
+      "official_answer": "1Q23: 41%,  2Q23: 32%",
+      "candidate_answer": "Yes. The lowest power consumption category is **0\u20131 MW**. For the first half of 2023, the expected annualized GAAP rental revenue from new contracts in this category represents approximately **49%** of the grand total annualized GAAP base rental revenue in Q1 2023 and **36%** in Q2 2023. \n\n*(Note: Percentages are calculated using the \"Total\" base rental revenue row from the leasing activity tables: Q1 = $33,790k / $69,230k = 48.8% \u2192 49%; Q2 = $36,682k / $101,177k = 36.25% \u2192 36%. If using the full \"Grand Total\" including interconnection for Q2 ($113,830k), the figure would be 32%.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_017",
+      "question_id": "17",
+      "document_set_id": "co_dc_ann_sup_a",
+      "official_answer": "2Q23, Digital Realty",
+      "candidate_answer": "#Q223 Digital Realty",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_018",
+      "question_id": "18",
+      "document_set_id": "co_dc_ann_sup_b",
+      "official_answer": "Melbourne - 2, Sydney - 4",
+      "candidate_answer": "Based on the provided documents, here are the cities listed in ascending order of the built capacity added by NEXTDC in calendar year 2023, along with Digital Realty's data center count for each:\n\n1. **Port Hedland** (0.5 MW added by NEXTDC): **0** data centers\n2. **Melbourne** (3 MW added by NEXTDC): **2** data centers\n3. **Sydney** (4 MW added by NEXTDC): **4** data centers",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_019",
+      "question_id": "19",
+      "document_set_id": "co_dc_press_a",
+      "official_answer": "-76%, -42%",
+      "candidate_answer": "0%,0%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_020",
+      "question_id": "20",
+      "document_set_id": "co_dc_press_a",
+      "official_answer": "10%, provision for impairment",
+      "candidate_answer": "Based on the supplemental financial data provided in the documents, the largest spread between minimum and maximum regional operating margin (reported as **Cash Gross Margin**) from 4Q23 onwards is **15%**.\n\nThis spread occurred for **Digital Realty** and was primarily driven by the **EMEA region** (which consistently recorded the lowest margin at 57%) and the **Americas region** (which recorded the highest margin at 72% in Q1 2024). \n\n*(Note: Geographic Cash Gross Margin is the only regional margin breakdown provided in both companies' supplemental tables for the specified period, and is widely used as the operational margin proxy in data center/REIT reporting.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_022",
+      "question_id": "22",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "5000",
+      "candidate_answer": "Based on the provided documents, here is the step-by-step calculation:\n\n**1. Extract Q3 2023 Data (Quarter ended September 30, 2023)**\n* **Adjusted EBITDA:** $936 million (from Q3 Results Summary)\n* **Total Headcount:** 13,046 (from Ending headcount table)\n* **Implied Adjusted EBITDA per employee:** \n  `$936,000,000 \u00f7 13,046 = $71,746.12` \u2192 **$72,000** (rounded to nearest thousand)\n\n**2. Extract Q1 2023 Data (Quarter ended March 31, 2023)**\n* **Adjusted EBITDA:** $944 million (from Q2 Results document, \"Three Months Ended March 31, 2023\" table shows $944,283 thousand)\n* **Total Headcount:** 12,097 (from Ending headcount table as of December 31, 2022, used as the Q1 baseline/proxy since Q1-specific headcount is not separately reported)\n* **Implied Adjusted EBITDA per employee:** \n  `$944,000,000 \u00f7 12,097 = $78,035.87` \u2192 **$78,000** (rounded to nearest thousand)\n\n**3. Calculate the Difference**\n* `$78,000 (Q1) - $72,000 (Q3) = $6,000`\n\n**Final Answer:**\nThe difference between the implied adjusted EBITDA per employee for Q1 and Q3 2023 is **6,000**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_024",
+      "question_id": "24",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "$204 million",
+      "candidate_answer": "To solve this, we first identify the company and quarter that matches the 13.5% quarter-over-quarter decline in operating income:\n\n1. **Identify the Quarter & Company:**\n   - **Equinix Q1 2023 Operating Income:** $384,121 thousand ($384.121M)\n   - **Equinix Q2 2023 Operating Income:** $332,386 thousand ($332.386M)\n   - **Quarter-over-Quarter Change:** `(332.386 - 384.121) / 384.121 \u2248 -13.47%` (rounds to **-13.5%**)\n   - Therefore, **Company A** = Equinix for Q2 2023, and **Company B** = Digital Realty for Q2 2023.\n\n2. **Find Adjusted EBITDA for Each Company in Q2 2023:**\n   - **Company A (Equinix) Q2 2023 Adjusted EBITDA:** $901,170 thousand = **$901.170 million** (from Equinix Q2 2023 Non-GAAP Measures table)\n   - **Company B (Digital Realty) Q2 2023 Adjusted EBITDA:** $696,604 thousand = **$696.604 million** (from Digital Realty Q2 2023 Reconciliation table)\n\n3. **Calculate the Difference:**\n   - `$901.170M - $696.604M = $204.566 million`\n   - Rounded to the nearest million: **205 million**\n\n**Answer: 205 million**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_026",
+      "question_id": "26",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "6.2 (Q3 2023) or 6.4 (Q2 2023) - both are correct and one or both is a correct answer",
+      "candidate_answer": "Based on the documents provided:\n\n1. **Company & Quarter matching the description:** Equinix in **Q3 2023** (Adjusted EBITDA margin of 45% matched FY23 guidance, and the company had 56 major projects underway).\n2. **Other company & same quarter:** Digital Realty for **Q3 2023** (Three months ended September 30, 2023).\n3. **Ratio lookup:** In Digital Realty's Q3 2023 Financial Ratios table, the reported **Net Debt to Adjusted EBITDA** ratio is **6.3x**.\n\n**Answer:** 6.3",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_027",
+      "question_id": "27",
+      "document_set_id": "co_dc_dr_press",
+      "official_answer": "60.8 acres",
+      "candidate_answer": "Based on the provided financial reports covering the relevant periods within the trailing 12-month window (Q3 2023 and Q1 2024), Digital Realty has acquired a total of **53.7 acres** of land, including right-of-use agreements.\n\n**Breakdown by quarter:**\n* **Q3 2023 (July\u2013September 2023):** \n  * 27 acres secured for purchase near Marseille, France\n  * 2.7-acre right-of-use agreement signed for a site in Marseille, France\n  * *Subtotal: 29.7 acres*\n* **Q1 2024 (January\u2013March 2024):** \n  * 19 acres purchased in Paris, France\n  * 5 acres acquired in Osaka, Japan\n  * *Subtotal: 24 acres*\n\n**Total: 53.7 acres**\n\n*(Note: Q4 2023 and Q2 2024 data are not included in the provided documents, so the total reflects only the explicitly stated land acquisitions/right-of-use agreements within the available reporting periods.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_028",
+      "question_id": "28",
+      "document_set_id": "co_dc_dr_press",
+      "official_answer": "65.8%",
+      "candidate_answer": "Based on the provided documents, here is the breakdown of the relevant land transactions:\n\n**Land Sold:**\n\u2022 19 acres in Sydney, Australia (Q1 2024)\n**Total Acres Sold:** 19\n\n**Land Acquired (including right-of-use agreements):**\n\u2022 19 acres in Paris, France (Q1 2024)\n\u2022 5 acres in Osaka, Japan (Q1 2024)\n\u2022 2.7 acres in Marseille, France via a 50-year right-of-use agreement (Q3 2023)\n\u2022 27 acres in Marseille, France (Q3 2023)\n\u2022 3 acres in Osaka, Japan (Q1 2023)\n**Total Acres Acquired:** 56.7\n\n**Calculation:**\n(19 acres sold \u00f7 56.7 acres acquired) \u00d7 100 = 33.5097...%\n\n**Answer:** **33.5%** (to 1 decimal place)",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_029",
+      "question_id": "29",
+      "document_set_id": "co_dc_dr_press",
+      "official_answer": "20.8",
+      "candidate_answer": "Based on the provided documents covering the trailing 12 months ending June 30, 2024 (specifically Q3 2023 and Q1 2024), the net acres of land acquired are calculated as follows:\n\n**Acquisitions (including right-of-use agreements):**\n* Q3 2023: 2.7 acres (50-year right-of-use agreement in Marseille, France)\n* Q3 2023: 27 acres (land purchase in Marseille, France)\n* Q1 2024: 19 acres (land purchase in Paris, France)\n* Q1 2024: 5 acres (land acquisition in Osaka, Japan)\n**Total Acquired:** 53.7 acres\n\n**Sales:**\n* Q1 2024: 19 acres (vacant land sale in Sydney, Australia)\n**Total Sold:** 19 acres\n\n*(Note: The documents mention options to purchase data centers or facility interests, but no land sales via options were reported.)*\n\n**Net Acres Acquired:** 53.7 acres (acquired) \u2212 19 acres (sold) = **34.7 acres**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_033",
+      "question_id": "33",
+      "document_set_id": "co_dc_eq_history",
+      "official_answer": "Singapore Dollar",
+      "candidate_answer": "Based on the provided Q1 and Q2 2023 guidance data, the **Euro** remained consistent at **20%** across both quarters. Additionally, the **Singapore Dollar** (8%), **Australian Dollar** (4%), **Hong Kong Dollar** (3%), and **Brazilian Real** (3%) also maintained consistent percentages throughout the reported period. \n\n*(Note: The provided documents only explicitly list the quarterly currency breakdowns for Q1 and Q2 2023.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_034",
+      "question_id": "34",
+      "document_set_id": "co_dc_eq_history",
+      "official_answer": "British Pound",
+      "candidate_answer": "Based on the Q1 and Q2 2023 revenue breakdowns explicitly provided in the documents, the **British Pound, Japanese Yen, and Canadian Dollar** tied for the most unique values, each appearing with **2 unique values**:\n* **British Pound:** 9% (Q1) \u2192 10% (Q2)\n* **Japanese Yen:** 5% (Q1) \u2192 6% (Q2)\n* **Canadian Dollar:** 2% (Q1) \u2192 3% (Q2)\n\nAll other currencies listed in the breakdown (Euro, Singapore Dollar, Australian Dollar, Hong Kong Dollar, and Brazilian Real) remained constant across the reported 2023 quarters.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_035",
+      "question_id": "35",
+      "document_set_id": "co_dc_eq_history",
+      "official_answer": "Q4 of 2023",
+      "candidate_answer": "Based on the provided documents, **Q2 2023** had the largest number of closed deals, with **more than 4,100 deals** closed across more than 3,100 customers. \n\n*(Note: Q3 2023 results are not included in the provided documents, but among the quarters reported, Q2 2023 is the highest. For reference, the other reported quarters were Q1 2023 (~4,000 deals), Q4 2023 (3,600 deals), and Q1 2024 (3,800 deals).)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_037",
+      "question_id": "37",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "1. Douglas Flynn\\n2. Jennifer Lambert\\n3. Stephen Smith\\n4. Stuart Davis\\n5. Dr Gregory J Clark AC\\n6. Dr Eileen Doyle",
+      "candidate_answer": "Based on the FY23 Remuneration Report (Section 6.2) in the provided documents, here is the ranking of NEXTDC\u2019s Non-Executive Directors by their total board fees for FY23 in descending order:\n\n1. **Douglas Flynn** (Chairman) \u2013 **$325,000**\n2. **Stuart Davis** \u2013 **$310,000** *(tied)*\n3. **Jennifer Lambert** \u2013 **$310,000** *(tied)*\n4. **Stephen Smith** \u2013 **$290,000**\n5. **Dr Gregory J Clark AC** \u2013 **$270,000** *(tied)*\n6. **Dr Eileen Doyle** \u2013 **$270,000** *(tied)*\n7. **Maria Leftakis** \u2013 **$25,000**\n\n*Note: Maria Leftakis was appointed to the Board on 24 August 2023, which accounts for her significantly lower pro-rated fee for the FY23 financial year. The totals include base director fees plus additional allowances for committee chair and member roles.*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_040",
+      "question_id": "40",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "June 2024",
+      "candidate_answer": "Based on the FY23 Annual Report (released in August 2023), NEXTDC stated its intention to complete the ISO 14001 certification process for SC1, S3, and M3 `\"within the next 12 months.\"` Therefore, the proposed deadline is **August 2024**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_043",
+      "question_id": "43",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Annick Baumann, George Iwanyc, Ittai Kidron, Fred Lee, Sophie Lee,Shebly Seyrafi,Brent Thill,Allan Verkhovski, Patrick Walravens, Alex Zukin",
+      "candidate_answer": "Based on the provided transcripts for the two Asana earnings calls (Q3 2023 on Dec 1, 2022, and Q4 2023 on Mar 8, 2023), the analysts who attended only one of the calls are:\n\n- Annick Baumann\n- George Iwanyc\n- Ittai Kidron\n- Shebly Seyrafi\n- Brent Thill\n- Allan Verkhovski\n- Alex Zukin",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_044",
+      "question_id": "44",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "6",
+      "candidate_answer": "Based on the provided documents, only **one** Smartsheet earnings call transcript is included (Document 2). Therefore, it is not possible to compare analysts between two Smartsheet calls. \n\n*(Note: If you intended to ask about the **Asana** earnings calls, which are provided in Documents 5 and 6, there were **8 analysts** who appeared on both calls: Andrew DeGasperi, Steven Enders, Brent Thill, Brent Bracelin, Jackson Ader, Jason Celino, Robert Simmons, and Rob Oliver.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_048",
+      "question_id": "48",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Brent John Thill, 3 times",
+      "candidate_answer": "Ittai Kidron, Allan Verkhovski, Sophie Lee, and Patrick Walravens, 1 times. \n\n*(Note: The provided documents contain two Asana earnings calls, not Smartsheet. Based on the Asana Q3 and Q4 2023 transcripts, these four analysts were present in both calls and asked the fewest questions across the two sessions.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_049",
+      "question_id": "49",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Wolfe Research LLC, SVB Securities, Wells Fargo Securities, D.A. Davidson & Co., Oppenheimer & Co. Inc., MoffettNathanson LLC",
+      "candidate_answer": "Based on the provided Smartsheet earnings call transcript (note: only one Smartsheet call was included in the input documents), the analysts represent the following firms:\n\n* **JPMorgan Chase & Co**\n* **RBC Capital Markets**\n* **Truist Securities, Inc.**\n* **Needham & Company, LLC**\n* **Jefferies LLC**\n* **Canaccord Genuity Corp.**\n* **Oppenheimer & Co. Inc.**\n* **William Blair & Company L.L.C.**\n* **Guggenheim Securities, LLC**\n* **Morgan Stanley**\n* **MoffettNathanson LLC**\n\n*(Note: The question references \"one of the two calls,\" but only a single Smartsheet earnings call transcript was provided in the documents. The list above captures all analyst firms explicitly listed in the Smartsheet call participants section.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_052",
+      "question_id": "52",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "6",
+      "candidate_answer": "Based on the provided documents, only **one** Smartsheet earnings call transcript is included (Q3 Fiscal 2023, dated December 1, 2022). Therefore, all analysts listed in that single document participated in all (i.e., 1) of the provided Smartsheet earnings calls.\n\nAccording to the \"Call Participants\" section of that document, there are **9 analysts** listed:\n1. Brent John Thill (Jefferies LLC)\n2. David E. Hynes (Canaccord Genuity Corp.)\n3. Ethan Bruck\n4. Fred Lee\n5. George Michael Iwanyc (Oppenheimer & Co. Inc.)\n6. Jacob Roberge (William Blair & Company L.L.C.)\n7. John Stephen DiFucci (Guggenheim Securities, LLC)\n8. Joshua Phillip Baer (Morgan Stanley)\n9. Kyle Diehl (MoffettNathanson LLC)\n\n**Answer: 9**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_054",
+      "question_id": "54",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Operator",
+      "candidate_answer": "Head of Investor Relations",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_055",
+      "question_id": "55",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "1. Smartsheet\\n2. Asana",
+      "candidate_answer": "Based on the provided documents, only one company has its Q4 2024 (Q4 FY2024) revenue explicitly stated:\n\n1. **Smartsheet Inc.** - $256.9 million\n\n**Note:** Per your instructions, other companies are excluded from the ranking as their Q4 2024 revenue figures are not provided in the transcripts. Atlassian's Q4 FY2024 call only discloses full-year FY2024 revenue ($4.4 billion) and Cloud-specific quarter-over-quarter growth rates, while the Asana transcript provided covers Q2 2024 results.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_057",
+      "question_id": "57",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "Asana",
+      "candidate_answer": "Based on the provided documents, **Atlassian Corporation** is the only company that explicitly references \"paid seats\" (noting a 3x increase in paid seats in the Cloud). No other company in the provided transcripts reports this specific metric or provides a total number of paid seats. \n\n**Alphabetical List:**\n- Atlassian Corporation",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_058",
+      "question_id": "58",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "1. Q4 2024 - 10 analysts\\n2. Q2 2024 - 9 analysts\\n3. Q3 2024 - 8 analysts",
+      "candidate_answer": "Based on the provided documents, only one Asana earnings call transcript is included. Here is the ranking:\n\n1. **Q2 2024**: 6 analysts\n\n*(Note: The input documents only contain the corrected transcript for Asana's Q2 2024 Earnings Call, which featured 6 external analysts: Jackson E. Ader, Alex Zukin, Josh Baer, Robert Simmons, Patrick Walravens, and Brent Thill.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_059",
+      "question_id": "59",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "Atlassian, Smartsheet",
+      "candidate_answer": "Based solely on the provided documents, only **Atlassian** can be included in the ranking, as its time publicly listed is explicitly stated. The transcripts do not provide the IPO date or years publicly traded for Smartsheet or Asana, so they are excluded per your instructions.\n\n**Ranking (Descending Order of Time Publicly Listed):**\n1. **Atlassian** (~8 years as of early 2024)\n   - *Evidence:* In the Q2 FY2024 earnings call (February 1, 2024), Co-CEO Scott Farquhar stated: `\"When we first went public 8 years ago, we had just over $100 million in quarterly revenue...\"`\n\n*Note: Smartsheet and Asana are excluded from the ranking because the provided documents contain no information regarding their listing dates or duration as public companies.*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_062",
+      "question_id": "62",
+      "document_set_id": "co_pro_asana_rel_tran",
+      "official_answer": "Anne Raimondi",
+      "candidate_answer": "Based on the provided documents, Andrew DeGasperi's first question in the transcript is answered by **Dustin Moskovitz**. \n\n*(Note: While the $150.2M revenue figure corresponds to Q4 2023 in Asana's press releases, the only earnings call transcript in the provided documents that features Andrew DeGasperi asking the first question is the Q1 2024 Earnings Call, where Dustin Moskovitz provides the response.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_065",
+      "question_id": "65",
+      "document_set_id": "co_pro_ssheet_rel_tran",
+      "official_answer": "In Q2 2024, customers spending $5,000 or more grew by 14% year-over-year. In Q3 2024, it grew by 11%.",
+      "candidate_answer": "Based on the provided documents, **there is no information regarding Smartsheet's Q2 FY2024 results**. The input documents only cover the first, third, and fourth quarters of fiscal year 2024 (Smartsheet's fiscal year ends January 31).\n\nAdditionally, the premise of the question does not align with the data in the provided text:\n* **Dollar-Based Net Retention Rate:** The documents show this metric actually **declined** over the reported quarters, dropping from **123% in Q1 FY2024** to **118% in Q3 FY2024**, and further to **116% in Q4 FY2024**.\n* **Customers with $5,000+ Annual Value:** \n  * For **Q3 FY2024**, the number of customers with ACV/ARR of $5,000 or more grew by **11% year-over-year**.\n  * For **Q1 FY2024** (the only other quarter with this specific metric provided), the growth was **16% year-over-year**.\n\nIf you meant to ask about Q1 or Q4 FY2024, or if you have a different document covering Q2 FY2024, please provide it and I will gladly extract the exact figures for comparison.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_067",
+      "question_id": "67",
+      "document_set_id": "co_pro_ssheet_rel_tran",
+      "official_answer": "GAAP net loss grew by 11.7% \\nNon-GAAP net income decreased by 12.1%",
+      "candidate_answer": "The provided documents do not contain financial results for **Q2 2024** (or Q2 of Fiscal Year 2024), so the requested percentage changes cannot be calculated. \n\nThe available earnings releases and call transcripts cover:\n- **Q1 FY2024** (ended April 30, 2023)\n- **Q3 FY2024** (ended October 31, 2023)\n- **Q4 & Full Year FY2024** (ended January 31, 2024)\n\nFor reference, here are the Q1 FY2024 figures from the documents:\n- **GAAP Net Loss:** $(29.9) million\n- **Non-GAAP Net Income:** $25.0 million\n\nIf you meant to compare **Q1 and Q3 FY2024**, the calculations would be:\n- GAAP Net Loss growth: ~8.4%\n- Non-GAAP Net Income decrease: ~9.6%\n\nIf you have the Q2 data or meant a different quarter/year, please share it and I\u2019ll gladly compute the exact percentages to one decimal place.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_069",
+      "question_id": "69",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Afterpay, Zip",
+      "candidate_answer": "Based on the provided documents, here is the list of Buy Now, Pay Later (BNPL) companies that submitted directly, in alphabetical order:\n\n- **Zip Co Limited** (Document 22)\n\n*(Note: All other submissions in the provided documents are from consumer advocacy groups, industry associations, banks, legal/regulatory bodies, or retailers, rather than direct BNPL providers.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_071",
+      "question_id": "71",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Financial Counselling Victoria",
+      "candidate_answer": "Based on Document 1, CHOICE is most strongly aligned with **Financial Counselling Australia** (explicitly identified in the text as the federal peak body), alongside the **Financial Rights Legal Centre** and the **Consumer Action Law Centre**. These organisations are listed as CHOICE's partners in their shared consumer advocacy work.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_072",
+      "question_id": "72",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Australian Financial Complaints Authority (AFCA), Australian Securities and Investments Commission, CHOICE, Economic Abuse Reference Group, Financial Brokers of Australasia Limited, Hamilton Locke, Law Council of Australia, Zip Co.",
+      "candidate_answer": "Based on the provided documents, the following organizations explicitly mention section 133BXF by name in their submissions (listed in alphabetical order):\n\n- **CHOICE** (and partner organizations/alliance)\n- **Finance Brokers Association of Australasia (FBAA)**\n- **Hamilton Locke**\n- **National Australia Bank (NAB)**\n- **Zip Co Limited (Zip)**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_073",
+      "question_id": "73",
+      "document_set_id": "gc_screen",
+      "official_answer": "Sameer",
+      "candidate_answer": "**David is most correct.**\n\nWhile Sameer's statement that screen scraping is not *explicitly* regulated as a standalone practice is technically accurate, his absolute claim that \"there is no regulation against screen scraping\" is incorrect. As multiple submissions and the Treasury discussion paper itself confirm, screen scraping is already governed by a range of existing regulatory and legal frameworks that apply to how personal data is collected, handled, and used.\n\n**Key regulatory frameworks that already apply to screen scraping include:**\n\n1. **Privacy Act 1988 & Privacy Act Review:** The Privacy Act already regulates the collection, use, and disclosure of personal information. The recent Privacy Act Review explicitly contemplates extending protections to address complex data processing practices like screen scraping, including introducing a `\"fair and reasonable\"` test for handling personal information (Documents 1, 2, 5, 22).\n2. **ePayments Code:** Consumers who share their banking credentials via screen scraping may lose their right to indemnification for unauthorised transactions, as ASIC has clarified that disclosing a passcode can be treated as a breach of passcode security requirements (Documents 1, 4, 22).\n3. **Consumer Protection & Misleading/Deceptive Conduct Laws:** Screen scraping providers and businesses using the technology are bound by provisions in the Competition and Consumer Act 2010, ASIC Act 2001, and the National Consumer Credit Protection Act 2009, which prohibit unconscionable, misleading, or deceptive conduct (Documents 4, 22).\n4. **Financial Services & Responsible Lending Obligations:** Credit providers, mortgage brokers, and fintechs using screen scraping must comply with responsible lending rules, AML/CTF obligations, and industry regulations (e.g., ASIC Regulatory Guides RG 209 and RG 273) that dictate how consumer financial data must be verified and handled (Documents 5, 18, 20, 22).\n5. **State/Territory Criminal Laws:** If screen scraping involves intent to deceive or defraud, relevant criminal laws may apply (Document 22).\n\n**Conclusion:** \nSameer's claim overlooks how existing, technology-neutral laws already regulate the data practices that screen scraping relies on. David is correct to point out that screen scraping is not unregulated; it falls under the Privacy Act (and its Review), consumer protection laws, the ePayments Code, and financial services regulations. The policy debate is not about whether regulation exists, but whether a targeted ban or enhanced oversight is needed to close gaps and accelerate migration to the safer Consumer Data Right (CDR).",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_074",
+      "question_id": "74",
+      "document_set_id": "gc_screen",
+      "official_answer": "Beforepay, Wagepay, Wagetap",
+      "candidate_answer": "Based on the provided documents, the only financial institution/fintech explicitly mentioned as providing loans/advances of up to $2,000 is:\n\n- Beforepay Group Limited (Beforepay)\n\n*(Reference: Document 18, Beforepay Group Limited submission states: \"We offer eligible consumers an advance of up to $2,000 (average $360) of their pay or tax refund, on-demand...\")*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_076",
+      "question_id": "76",
+      "document_set_id": "gc_wnc",
+      "official_answer": "$16,400,000",
+      "candidate_answer": "Based on the provided documents, there is no information regarding the Australian Society of Authors or their estimated total annual advance. The documents exclusively focus on non-compete clauses, restraint of trade agreements, and their impacts on workers, businesses, and productivity within the Australian labour market. Therefore, the question cannot be answered using the given text.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_078",
+      "question_id": "78",
+      "document_set_id": "gc_wnc",
+      "official_answer": "Australian Chamber of Commerce and Industry, Joellen Riley Munton, Law Council of Australia. Accept alphabetical ordering with or without accounting for titles of names.",
+      "candidate_answer": "Professor Joellen Riley Munton",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_081",
+      "question_id": "81",
+      "document_set_id": "legal_eu_ai",
+      "official_answer": "by August 2, 2026.",
+      "candidate_answer": "Based on the provided documents, the startup would be required to comply with the EU AI Act's obligations for high-risk AI systems **only when the system undergoes significant changes in its design**.\n\n**Key Details from the Documents:**\n* **General Applicability:** The EU AI Act enters into force on 01 August 2024 and generally becomes applicable on **02 August 2026**. The specific obligations for high-risk AI systems (Article 6 and Annex III) are scheduled to apply from **02 August 2027** (Document 1, Section 1; Document 5).\n* **Transitional Rule for Pre-Existing Systems:** Document 1 (Section 2) explicitly addresses systems already placed on the market before the main applicability date: \n  > *\"All other high-risk AI systems that have been placed on the market / put into service before 02 August 2026 need to be compliant with the AI Act once they are subject to significant changes in their design.\"*\n* **Application to Your Scenario:** Since the startup is placing the system on the market on **01 June 2025** (before the 02 August 2026 cutoff), the transitional provision applies. The startup is not immediately bound by the August 2026/2027 compliance deadlines for this specific existing system. Instead, the full compliance obligations will trigger only upon any future significant design modifications. *(Note: A longer deadline of 02 August 2030 only applies if the provider/deployer is a public authority, which does not apply to a private startup.)*\n\nTherefore, under the Act's implementation timeline, compliance is deferred until the next significant design change occurs.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_082",
+      "question_id": "82",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "American Economic Liberties Project.",
+      "candidate_answer": "Based on the provided documents, **no organization was added** to the \"support if amended\" list between June 18 and July 2, 2024. The list from the June 18 hearing only includes:\n* **Electronic Frontier Foundation**\n* **Oakland Privacy**\n\n*(Note: The **American Economic Liberties Project** appears on the \"support if amended\" list in the April 2 hearing documents but is absent from the June 18 list. If the dates in your question contain a typo and intended to ask about the period between April 2 and June 18, this organization was actually removed, not added. The provided documents do not show any additions to this specific list in the June 18\u2013July 2 timeframe.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_083",
+      "question_id": "83",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "10",
+      "candidate_answer": "Based on the provided documents, there is no mention of a Senate Bill on February 7th, 2024, nor is there any information regarding the number of amendments made following that date. The documents only reference specific amendment dates for SB 1047 (e.g., May 16, 2024; July 3, 2024; August 19, 2024; and August 22, 2024), but do not address February 7th. Therefore, based strictly on the provided text, the number of amendments cannot be determined.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_085",
+      "question_id": "85",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "CalChamber.",
+      "candidate_answer": "Based on the June 18 Assembly Privacy and Consumer Protection Committee hearing analysis, the company that disagrees with this statement is **Y Combinator**. \n\nIn their opposition arguments, Y Combinator explicitly states that liability should not rest on developers, writing: \n> *\"The responsibility for the misuse of LLMs should rest with those who abuse these tools, not with the developers who create them.\"* \n\nThey argue that mandating developer liability and technical safeguards like \"full shutdown\" capabilities imposes unusual regulatory burdens, could stifle innovation, and should instead target the users who intentionally misuse the technology. (Document 12, Page 30)",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_086",
+      "question_id": "86",
+      "document_set_id": "ind_ai",
+      "official_answer": "0.16%",
+      "candidate_answer": "Based on the provided documents, there is no information regarding the proportion of the global discussion (or publications) on AI that comes from the University of New South Wales. The documents only note that UNSW contributed **1,237** AI publications in 2021 and is home to the UNSW AI Institute. Consequently, a percentage cannot be provided from the given text.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_087",
+      "question_id": "87",
+      "document_set_id": "ind_ai",
+      "official_answer": "10%",
+      "candidate_answer": "Based on the provided documents, **this information is not available**. The text does not contain data on the percentage of Australian businesses that said they were seeking AI skills in 2024 compared to 2022. \n\nThe documents do mention that in 2022, AI-related job postings accounted for **1.2% of all job postings in Australia**, and that demand for AI skills has been growing rapidly (increasing by more than 7 times between 2014 and 2022), but the specific 2024 vs. 2022 business survey comparison you requested is not included in the provided materials.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_088",
+      "question_id": "88",
+      "document_set_id": "ind_ai",
+      "official_answer": "148 companies.",
+      "candidate_answer": "Based on the provided document, approximately **149** Australian AI companies existed before 2013. \n\nThis estimate is calculated using the document's stated average of **5.5 companies** added per year between **1986 and 2013** (a 27-year period):\n`27 years \u00d7 5.5 companies/year = 148.5`, which rounds to approximately **149 companies**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_089",
+      "question_id": "89",
+      "document_set_id": "ind_ai",
+      "official_answer": "31.8%",
+      "candidate_answer": "Based on the provided documents, the proportion of Australian job postings that were AI-related in 2022 was **1.2%**. \n\nHowever, the provided text does not contain any data regarding the proportion of Australian businesses that reported a need for cyber security skills in 2022. Therefore, the requested percentage difference cannot be calculated using the given information.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_090",
+      "question_id": "90",
+      "document_set_id": "ind_clean",
+      "official_answer": "30.4%",
+      "candidate_answer": "Based on the provided documents, **wind** accounted for the highest share of Australia's renewable generation in 2023 at **33.2%**, while **bioenergy** accounted for the lowest share at **3.5%**. \n\nThe difference between these two contributions is **29.7 percentage points**.\n\n**Answer:** 29.7%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_092",
+      "question_id": "92",
+      "document_set_id": "ind_aus_retail",
+      "official_answer": "9",
+      "candidate_answer": "Based on the provided documents, the retail profile that highlights a supermarket chain implementing initiatives to minimize food waste is **Harris Farm Markets** (\"Re-purpose, recycle, repeat\"). This profile was written by **Stuart Ridley**.\n\nIn the same document, Stuart Ridley is credited as the author or interviewer for a total of 8 retail profiles. Therefore, he is responsible for **7 other** retail profiles.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_093",
+      "question_id": "93",
+      "document_set_id": "ind_fow",
+      "official_answer": "Baby Boomer",
+      "candidate_answer": "Based on the provided documents, there is no information, classification, or birth year ranges provided for generational cohorts. Therefore, it is not possible to determine which generation you belong to using only the provided text. \n\n*(Note: Being 77 years old in 2041 means you were born in 1964, but the documents do not define or categorize generations.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_094",
+      "question_id": "94",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "14%",
+      "candidate_answer": "Based on the provided documents, there is **no information** regarding virtual influencers or a specific percentage of American Gen-Z or millennial customers who purchased products or services promoted by them in 2022. The documents discuss human creators, social media influencers, and user-generated content (noting that ~40% of consumers are more likely to purchase after watching a creator review), but do not mention virtual influencers. Therefore, this question cannot be answered from the given text.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_095",
+      "question_id": "95",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "50%.",
+      "candidate_answer": "45%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_100",
+      "question_id": "100",
+      "document_set_id": "sur_con",
+      "official_answer": "Deloitte: 2022 Engineering and Construction Industry Outlook, ACEC Research Institute: 2021-2025 Engineering Industry Forecast.",
+      "candidate_answer": "Based on the provided documents, the following document specifically provides an outlook scoped for 2022:\n\n- **Full Title:** `2022 engineering and construction industry outlook`\n- **Organization:** `Deloitte` (specifically, the Deloitte Research Center for Energy & Industrials)\n\n*(Note: This document appears in the provided text as part of Deloitte's archived industry outlook series.)*",
+      "grade": "INCORRECT"
+    }
+  ],
+  "invalid_grade_rows": [],
+  "semantic_hit_audit": []
+}
