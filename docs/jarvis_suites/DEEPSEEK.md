@@ -31,7 +31,7 @@ per configuration submits the executor and a suite job, as for
   for Qwen, at the effort level `REASONING_EFFORT` names. Each condition keeps its input
   budget, and the allowance comes on top in the 1M window; AA-LCR's full-context run keeps
   its thinking-off budget, 258,048. A request may take as long as writing the whole
-  allowance at 50 tokens a second: 7,864 s at 393,216.
+  allowance at 50 tokens a second: 7,864 s at 393,216 (step 2 checks the rate).
 - **Effort levels.** `REASONING_EFFORT` takes 0731's names, low or high. vLLM 0.26.0
   predates 0731 and names the levels as the preview did, so the runners send it `low` for
   low, which writes no instruction, and `max` for high, which writes the 79-token
@@ -106,6 +106,38 @@ stops its executor; its suite job waits for it. To run the two at once, add
 `EXECUTOR_NODE=<another gpu-h200 node> EXECUTOR_MIN_LOCAL_FREE_GB=200` to the second: its
 first start downloads the 167 GB of weights to that node. Follow a job as in
 [THINKING.md](THINKING.md), section 2.
+
+Two checks while the pilots run:
+
+**The answer constraint without thinking**, once, after the suite job's log shows
+`[DEEPSEEK] Executor ready at`. LongBench-v2 limits every answer to one letter. The pilots
+check that with thinking (their results tables should show no invalid answers), but the
+runs without thinking reach LongBench-v2 only after AA-LCR and MRCR. This should print
+`"content": "B"`; `<job id>` is the executor's, from the launcher's `Executor job <id> on
+g213`. The server answers one request at a time, so this may wait behind a long answer.
+
+```bash
+URL=$(cat "$PROJECT_LOG_DIR/executor-<job id>.url")
+curl -s "$URL/chat/completions" -H 'Content-Type: application/json' -d '{"model":"deepseek-ai/DeepSeek-V4-Flash-0731","messages":[{"role":"user","content":"Which is a fruit? A. car B. apple C. rock D. chair"}],"max_tokens":8,"temperature":0,"chat_template_kwargs":{"enable_thinking":false},"structured_outputs":{"choice":["A","B","C","D"]}}' | python3 -m json.tool
+```
+
+**The decode rate**, a few hours into each pilot. A request that runs past its timeout is
+retried up to 5 times with no log line, about 11 hours at 393,216, and the smoke test
+measured decoding only on a short prompt (about 110 tokens a second). This prints the rate
+of every answer over 20,000 tokens, prefill included, so it slightly understates
+decoding. Well above 50 is fine; near or below it, cancel the pilots' jobs and lengthen
+the timeout, which the suites set to the allowance over 50 (`linux/run_*_suite.sh`).
+
+```bash
+adarsh-rlms/.venv/bin/python - <<'EOF'
+import glob, json
+for path in sorted(glob.glob("adarsh-rlms/benchmark_artifacts/*/suites/20261129_dsv4_*_pilot/*/*/execution.jsonl")):
+    for row in map(json.loads, open(path)):
+        if row["output_tokens"] > 20000:
+            print(path.split("/")[-2], row["case_id"], f"{row['output_tokens']:,} tokens at",
+                  round(row["output_tokens"] / row["generation_ms"] * 1000), "tokens/s")
+EOF
+```
 
 ## 3. Choosing the level and the allowance
 

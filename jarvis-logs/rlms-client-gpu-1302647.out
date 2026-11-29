@@ -1,0 +1,302 @@
+[JARVIS] local free space at /local/edogu/1302647/adarsh-rlms: 544 GB available; 50 GB required
+[JARVIS] mode=client-gpu
+[JARVIS] repo root=/home/edogu/adarsh-rlms
+[JARVIS] storage mode=scratch
+[JARVIS] project cache root=/local/edogu/llm_caching
+[JARVIS] project log dir=/home/edogu/adarsh-rlms-logs
+[JARVIS] cache state root=/local/edogu/1302647/adarsh-rlms/cache_state
+[JARVIS] local base=/local/edogu/1302647/adarsh-rlms
+[JARVIS] local space check path=/local/edogu/1302647/adarsh-rlms
+[JARVIS] HF_HOME=/local/edogu/llm_caching/hf_cache
+[JARVIS] VLLM_CACHE_ROOT=/local/edogu/llm_caching/vllm_cache
+[JARVIS] VLLM_VENV=<not set>
+[JARVIS] host=g101.eth.cluster
+[JARVIS] executor url=http://127.0.0.1:8000/v1
+[JARVIS] evaluator url=http://127.0.0.1:8000/v1
+[JARVIS] client command=bash jarvis/thinking_runs.sh job 20261130_think aa_lcr,mrcr
+[THINKING] Waiting for executor job 1302646 (/home/edogu/adarsh-rlms-logs/executor-1302646.url)
+[THINKING] Executor ready at http://g102.eth.cluster:8000/v1
+{
+  "recorded_at": "2026-11-28T14:14:51.001508+00:00",
+  "cluster": "Jarvis",
+  "executor_base_url": "http://g102.eth.cluster:8000/v1",
+  "gpus": "4 x NVIDIA L40S (gpu-l40s partition)",
+  "tensor_parallel_size": 4,
+  "vllm_version": "0.19.1",
+  "served_models": [
+    {
+      "id": "Qwen/Qwen3.6-35B-A3B",
+      "max_model_len": 262144
+    }
+  ]
+}
+[AA-LCR SUITE] Suite 20261130_think: 15 conditions, grader Qwen/Qwen3.6-35B-A3B
+[AA-LCR SUITE] Thinking: every run keeps its condition's input budget and is served the whole 262,144-token window,
+[AA-LCR SUITE] with a 81920-token output allowance; the flags after each condition's own override its window.
+[AA-LCR SUITE] Logs: benchmark_artifacts/aa_lcr/suites/20261130_think/logs
+[AA-LCR SUITE] Resume or repeat with: EXECUTOR_NODE=g102 THINKING_ALLOWANCE=81920 bash adarsh-rlms/jarvis/thinking_runs.sh 20261130_think aa_lcr,mrcr
+[AA-LCR SUITE] Embedding device for hybrid runs: cuda
+[AA-LCR SUITE] [1/15] full: direct --context-window-tokens 262144 --max-input-tokens 180224
+[AA-LCR SUITE]   run: already finished
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] [2/15] middle: direct --context-window-tokens 65536 --max-input-tokens 61440 --direct-overflow middle
+[AA-LCR SUITE]   run: already finished
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] [3/15] upgraded: hybrid --context-window-tokens 65536 --max-input-tokens 61440 --evidence-selection fusion --child-tokens 1024 --child-overlap-tokens 128 --neighbor-children 1 --packing fill --document-floor
+[AA-LCR SUITE]   run: already finished
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] [4/15] position: hybrid --context-window-tokens 65536 --max-input-tokens 61440 --evidence-selection position
+[AA-LCR SUITE]   run: already finished
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] [5/15] position_recipe: hybrid --context-window-tokens 65536 --max-input-tokens 61440 --evidence-selection position --child-tokens 1024 --child-overlap-tokens 128 --neighbor-children 1 --packing fill --document-floor
+[AA-LCR SUITE]   run: already finished
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] [6/15] bm25_recipe: hybrid --context-window-tokens 65536 --max-input-tokens 61440 --evidence-selection bm25 --child-tokens 1024 --child-overlap-tokens 128 --neighbor-children 1 --packing fill --document-floor
+[AA-LCR SUITE]   run: already finished
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] [7/15] no_context: direct --context-window-tokens 65536 --max-input-tokens 61440 --no-context
+[AA-LCR SUITE]   run: already finished
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] [8/15] middle_repeat2: direct --context-window-tokens 65536 --max-input-tokens 61440 --direct-overflow middle --sampling-seed 2
+[AA-LCR SUITE]   run: already finished
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] [9/15] middle_repeat3: direct --context-window-tokens 65536 --max-input-tokens 61440 --direct-overflow middle --sampling-seed 3
+[AA-LCR SUITE]   run: already finished
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] [10/15] upgraded_repeat2: hybrid --context-window-tokens 65536 --max-input-tokens 61440 --evidence-selection fusion --child-tokens 1024 --child-overlap-tokens 128 --neighbor-children 1 --packing fill --document-floor --sampling-seed 2
+[AA-LCR SUITE]   run: already finished
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] [11/15] upgraded_repeat3: hybrid --context-window-tokens 65536 --max-input-tokens 61440 --evidence-selection fusion --child-tokens 1024 --child-overlap-tokens 128 --neighbor-children 1 --packing fill --document-floor --sampling-seed 3
+[AA-LCR SUITE]   run: already finished
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] [12/15] middle_32k: direct --context-window-tokens 32768 --max-input-tokens 28672 --direct-overflow middle
+[AA-LCR SUITE]   run: already finished
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] [13/15] upgraded_32k: hybrid --context-window-tokens 32768 --max-input-tokens 28672 --evidence-selection fusion --child-tokens 1024 --child-overlap-tokens 128 --neighbor-children 1 --packing fill --document-floor
+[AA-LCR SUITE]   run: already finished
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] [14/15] middle_80k: direct --context-window-tokens 81920 --max-input-tokens 77824 --direct-overflow middle
+[AA-LCR SUITE]   run: already finished
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] [15/15] upgraded_80k: hybrid --context-window-tokens 81920 --max-input-tokens 77824 --evidence-selection fusion --child-tokens 1024 --child-overlap-tokens 128 --neighbor-children 1 --packing fill --document-floor
+[AA-LCR SUITE]   run: already finished
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] Finished in 0h00m
+[AA-LCR SUITE] Results table:
+[LINUX] command: /home/edogu/adarsh-rlms/.venv/bin/python -m aa_lcr.results_table benchmark_artifacts/aa_lcr/suites/20261130_think --grader Qwen3.6-35B-A3B
+| condition | policy | window | prompt kept | input tokens | documents covered | questions missing a document | accuracy | correct | gained vs middle | lost vs middle | p vs middle | agreement with gpt-5.6-luna | output tokens | reasoning tokens | output limit hit | retried requests | generation s/question | retrieval + packing s/question | embedding minutes | run minutes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| full | full prompt | 262,144 | 100% | 106,578 |  |  | 71.0% | 71/100 |  |  |  | 97% | 2,594 | 2,464 | 0 | 0 | 24.6 |  |  | 42 |
+| middle | truncation: middle | 65,536 | 58% | 61,439 |  |  | 38.0% | 38/100 |  |  |  | 98% | 4,028 | 3,885 | 1 | 0 | 29.8 |  |  | 51 |
+| upgraded | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 58% | 61,406 | 100% | 0 | 65.0% | 65/100 | 31 | 4 | 0.000 | 97% | 2,780 | 2,643 | 0 | 0 | 21.3 | 0.8 | 1 | 39 |
+| position | position | 65,536 | 56% | 58,412 | 82% | 62 | 48.0% | 48/100 | 24 | 14 | 0.143 | 96% | 3,205 | 3,069 | 0 | 0 | 23.8 | 0.2 |  | 41 |
+| position_recipe | position, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 58% | 61,390 | 100% | 0 | 56.0% | 56/100 | 29 | 11 | 0.006 | 99% | 2,900 | 2,777 | 0 | 0 | 22.1 | 0.8 |  | 39 |
+| bm25_recipe | bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 58% | 61,394 | 100% | 0 | 65.0% | 65/100 | 32 | 5 | 0.000 | 98% | 2,778 | 2,647 | 0 | 0 | 21.3 | 0.8 |  | 37 |
+| no_context | no context | 65,536 | 0% | 83 |  |  | 2.0% | 2/100 | 2 | 38 | 0.000 | 99% | 824 | 753 | 0 | 0 | 4.7 |  |  | 8 |
+| middle_repeat2 | truncation: middle | 65,536 | 58% | 61,439 |  |  | 41.0% | 41/100 | 9 | 6 | 0.607 | 99% | 3,185 | 3,045 | 0 | 0 | 23.9 |  |  | 41 |
+| middle_repeat3 | truncation: middle | 65,536 | 58% | 61,439 |  |  | 40.0% | 40/100 | 5 | 3 | 0.727 | 97% | 4,693 | 4,564 | 2 | 0 | 34.6 |  |  | 59 |
+| upgraded_repeat2 | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 58% | 61,406 | 100% | 0 | 68.0% | 68/100 | 36 | 6 | 0.000 | 97% | 2,685 | 2,555 | 0 | 0 | 20.7 | 0.8 | 1 | 37 |
+| upgraded_repeat3 | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 58% | 61,406 | 100% | 0 | 67.0% | 67/100 | 33 | 4 | 0.000 | 95% | 2,707 | 2,581 | 0 | 0 | 20.8 | 0.8 | 1 | 38 |
+| middle_32k | truncation: middle | 32,768 | 27% | 28,671 |  |  | 19.0% | 19/100 |  |  |  | 98% | 3,150 | 3,003 | 0 | 0 | 20.4 |  |  | 35 |
+| upgraded_32k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 32,768 | 27% | 28,628 | 98% | 7 | 58.0% | 58/100 | 43 | 4 | 0.000 | 98% | 3,246 | 3,106 | 0 | 0 | 21.0 | 0.8 | 1 | 38 |
+| middle_80k | truncation: middle | 81,920 | 74% | 77,823 |  |  | 46.0% | 46/100 |  |  |  | 96% | 4,032 | 3,905 | 1 | 0 | 31.8 |  |  | 54 |
+| upgraded_80k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 81,920 | 74% | 77,779 | 100% | 0 | 71.0% | 71/100 | 31 | 6 | 0.000 | 98% | 2,696 | 2,567 | 0 | 0 | 22.4 | 0.9 | 1 | 40 |
+Saved benchmark_artifacts/aa_lcr/suites/20261130_think/results-Qwen3.6-35B-A3B.md and .csv
+[AA-LCR SUITE] All 15 conditions complete
+[AA-LCR SUITE] Suite 20261130_think: 15 conditions, grader openai/gpt-5.6-luna
+[AA-LCR SUITE] Thinking: every run keeps its condition's input budget and is served the whole 262,144-token window,
+[AA-LCR SUITE] with a 81920-token output allowance; the flags after each condition's own override its window.
+[AA-LCR SUITE] Logs: benchmark_artifacts/aa_lcr/suites/20261130_think/logs
+[AA-LCR SUITE] Resume or repeat with: EXECUTOR_NODE=g102 THINKING_ALLOWANCE=81920 bash adarsh-rlms/jarvis/thinking_runs.sh 20261130_think aa_lcr,mrcr
+[AA-LCR SUITE] Checking one Luna call on direct/20261130_think_full (question 1)
+[AA-LCR SUITE] Regrading 15 runs in parallel
+[AA-LCR SUITE] full
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] middle
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] upgraded
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] position
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] position_recipe
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] bm25_recipe
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] no_context
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] middle_repeat2
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] middle_repeat3
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] upgraded_repeat2
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] upgraded_repeat3
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] middle_32k
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] upgraded_32k
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] middle_80k
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] upgraded_80k
+[AA-LCR SUITE]   grade: already done
+[AA-LCR SUITE] Results table:
+[LINUX] command: /home/edogu/adarsh-rlms/.venv/bin/python -m aa_lcr.results_table benchmark_artifacts/aa_lcr/suites/20261130_think --grader gpt-5.6-luna
+| condition | policy | window | prompt kept | input tokens | documents covered | questions missing a document | accuracy | correct | gained vs middle | lost vs middle | p vs middle | agreement with Qwen3.6-35B-A3B | output tokens | reasoning tokens | output limit hit | retried requests | generation s/question | retrieval + packing s/question | embedding minutes | run minutes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| full | full prompt | 262,144 | 100% | 106,578 |  |  | 72.0% | 72/100 |  |  |  | 97% | 2,594 | 2,464 | 0 | 0 | 24.6 |  |  | 42 |
+| middle | truncation: middle | 65,536 | 58% | 61,439 |  |  | 38.0% | 38/100 |  |  |  | 98% | 4,028 | 3,885 | 1 | 0 | 29.8 |  |  | 51 |
+| upgraded | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 58% | 61,406 | 100% | 0 | 66.0% | 66/100 | 31 | 3 | 0.000 | 97% | 2,780 | 2,643 | 0 | 0 | 21.3 | 0.8 | 1 | 39 |
+| position | position | 65,536 | 56% | 58,412 | 82% | 62 | 50.0% | 50/100 | 23 | 11 | 0.058 | 96% | 3,205 | 3,069 | 0 | 0 | 23.8 | 0.2 |  | 41 |
+| position_recipe | position, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 58% | 61,390 | 100% | 0 | 55.0% | 55/100 | 27 | 10 | 0.008 | 99% | 2,900 | 2,777 | 0 | 0 | 22.1 | 0.8 |  | 39 |
+| bm25_recipe | bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 58% | 61,394 | 100% | 0 | 63.0% | 63/100 | 30 | 5 | 0.000 | 98% | 2,778 | 2,647 | 0 | 0 | 21.3 | 0.8 |  | 37 |
+| no_context | no context | 65,536 | 0% | 83 |  |  | 3.0% | 3/100 | 3 | 38 | 0.000 | 99% | 824 | 753 | 0 | 0 | 4.7 |  |  | 8 |
+| middle_repeat2 | truncation: middle | 65,536 | 58% | 61,439 |  |  | 42.0% | 42/100 | 8 | 4 | 0.388 | 99% | 3,185 | 3,045 | 0 | 0 | 23.9 |  |  | 41 |
+| middle_repeat3 | truncation: middle | 65,536 | 58% | 61,439 |  |  | 39.0% | 39/100 | 4 | 3 | 1.000 | 97% | 4,693 | 4,564 | 2 | 0 | 34.6 |  |  | 59 |
+| upgraded_repeat2 | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 58% | 61,406 | 100% | 0 | 69.0% | 69/100 | 35 | 4 | 0.000 | 97% | 2,685 | 2,555 | 0 | 0 | 20.7 | 0.8 | 1 | 37 |
+| upgraded_repeat3 | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 58% | 61,406 | 100% | 0 | 72.0% | 72/100 | 36 | 2 | 0.000 | 95% | 2,707 | 2,581 | 0 | 0 | 20.8 | 0.8 | 1 | 38 |
+| middle_32k | truncation: middle | 32,768 | 27% | 28,671 |  |  | 21.0% | 21/100 |  |  |  | 98% | 3,150 | 3,003 | 0 | 0 | 20.4 |  |  | 35 |
+| upgraded_32k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 32,768 | 27% | 28,628 | 98% | 7 | 60.0% | 60/100 | 43 | 4 | 0.000 | 98% | 3,246 | 3,106 | 0 | 0 | 21.0 | 0.8 | 1 | 38 |
+| middle_80k | truncation: middle | 81,920 | 74% | 77,823 |  |  | 50.0% | 50/100 |  |  |  | 96% | 4,032 | 3,905 | 1 | 0 | 31.8 |  |  | 54 |
+| upgraded_80k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 81,920 | 74% | 77,779 | 100% | 0 | 73.0% | 73/100 | 29 | 6 | 0.000 | 98% | 2,696 | 2,567 | 0 | 0 | 22.4 | 0.9 | 1 | 40 |
+Saved benchmark_artifacts/aa_lcr/suites/20261130_think/results-gpt-5.6-luna.md and .csv
+[AA-LCR SUITE] All 15 conditions complete
+[LINUX] command: /home/edogu/adarsh-rlms/.venv/bin/python -m aa_lcr.intervals benchmark_artifacts/aa_lcr/suites/20261130_think
+| condition | window | baseline | baseline window | accuracy | baseline accuracy | difference | 95% low | 95% high | gained | lost | p | reference | gap recovered | gap recovered 95% low | gap recovered 95% high |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| upgraded | 65,536 | middle | 65,536 | 66.0% | 38.0% | +28.0% | +15.7% | +39.4% | 31 | 3 | 0.00083 | full | 82% | 56% | 105% |
+| position | 65,536 | middle | 65,536 | 50.0% | 38.0% | +12.0% | +0.0% | +24.8% | 23 | 11 | 0.12 | full | 35% | 0% | 61% |
+| position_recipe | 65,536 | middle | 65,536 | 55.0% | 38.0% | +17.0% | +3.6% | +28.8% | 27 | 10 | 0.032 | full | 50% | 12% | 83% |
+| bm25_recipe | 65,536 | middle | 65,536 | 63.0% | 38.0% | +25.0% | +13.5% | +37.0% | 30 | 5 | 0.0012 | full | 74% | 47% | 100% |
+| no_context | 65,536 | middle | 65,536 | 3.0% | 38.0% | -35.0% | -45.2% | -25.0% | 3 | 38 | 3e-05 | full | -103% | -180% | -61% |
+| middle_repeat2 | 65,536 | middle | 65,536 | 42.0% | 38.0% | +4.0% | -3.5% | +11.5% | 8 | 4 | 0.46 | full | 12% | -12% | 31% |
+| middle_repeat3 | 65,536 | middle | 65,536 | 39.0% | 38.0% | +1.0% | -3.9% | +7.0% | 4 | 3 | 1 | full | 3% | -12% | 20% |
+| upgraded_repeat2 | 65,536 | middle | 65,536 | 69.0% | 38.0% | +31.0% | +19.6% | +42.5% | 35 | 4 | 0.0002 | full | 91% | 70% | 113% |
+| upgraded_repeat3 | 65,536 | middle | 65,536 | 72.0% | 38.0% | +34.0% | +22.1% | +44.8% | 36 | 2 | 6e-05 | full | 100% | 73% | 129% |
+| upgraded_32k | 32,768 | middle_32k | 32,768 | 60.0% | 21.0% | +39.0% | +26.7% | +51.5% | 43 | 4 | 4e-05 | full | 76% | 60% | 94% |
+| upgraded_80k | 81,920 | middle_80k | 81,920 | 73.0% | 50.0% | +23.0% | +13.9% | +33.3% | 29 | 6 | 0.00019 | full | 105% | 75% | 153% |
+| full | 262,144 | middle | 65,536 | 72.0% | 38.0% | +34.0% | +22.6% | +44.8% | 37 | 3 | 0.00015 |  |  |  |  |
+| upgraded | 65,536 | position | 65,536 | 66.0% | 50.0% | +16.0% | +7.7% | +24.2% | 21 | 5 | 0.0036 |  |  |  |  |
+| upgraded | 65,536 | full | 262,144 | 66.0% | 72.0% | -6.0% | -14.9% | +1.3% | 5 | 11 | 0.26 |  |  |  |  |
+| position_recipe | 65,536 | position | 65,536 | 55.0% | 50.0% | +5.0% | -5.9% | +15.3% | 19 | 14 | 0.48 |  |  |  |  |
+| bm25_recipe | 65,536 | position_recipe | 65,536 | 63.0% | 55.0% | +8.0% | -1.0% | +18.0% | 18 | 10 | 0.15 |  |  |  |  |
+| upgraded | 65,536 | position_recipe | 65,536 | 66.0% | 55.0% | +11.0% | +0.0% | +22.0% | 21 | 10 | 0.089 |  |  |  |  |
+| upgraded | 65,536 | bm25_recipe | 65,536 | 66.0% | 63.0% | +3.0% | -5.8% | +10.9% | 12 | 9 | 0.65 |  |  |  |  |
+| middle | 65,536 | full | 262,144 | 38.0% | 72.0% | -34.0% | -44.8% | -22.6% | 3 | 37 | 0.00015 |  |  |  |  |
+| middle_32k | 32,768 | full | 262,144 | 21.0% | 72.0% | -51.0% | -63.5% | -37.4% | 3 | 54 | 1e-05 |  |  |  |  |
+| middle_80k | 81,920 | full | 262,144 | 50.0% | 72.0% | -22.0% | -32.6% | -12.0% | 6 | 28 | 0.00092 |  |  |  |  |
+| bm25_recipe | 65,536 | full | 262,144 | 63.0% | 72.0% | -9.0% | -17.7% | +0.0% | 6 | 15 | 0.11 |  |  |  |  |
+| upgraded_32k | 32,768 | full | 262,144 | 60.0% | 72.0% | -12.0% | -21.0% | -2.5% | 6 | 18 | 0.041 |  |  |  |  |
+| upgraded_80k | 81,920 | full | 262,144 | 73.0% | 72.0% | +1.0% | -6.3% | +8.2% | 7 | 6 | 1 |  |  |  |  |
+Saved benchmark_artifacts/aa_lcr/suites/20261130_think/intervals-gpt-5.6-luna.md and .csv
+| condition | window | baseline | baseline window | questions | accuracy | baseline accuracy | difference | 95% low | 95% high | gained | lost | p |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| upgraded | 65,536 | middle | 65,536 | 99 | 65.7% | 38.4% | +27.3% | +15.2% | +38.9% | 30 | 3 | 0.00083 |
+| position | 65,536 | middle | 65,536 | 99 | 49.5% | 38.4% | +11.1% | -1.1% | +24.2% | 22 | 11 | 0.15 |
+| position_recipe | 65,536 | middle | 65,536 | 99 | 54.5% | 38.4% | +16.2% | +3.2% | +27.9% | 26 | 10 | 0.034 |
+| bm25_recipe | 65,536 | middle | 65,536 | 99 | 62.6% | 38.4% | +24.2% | +12.9% | +36.6% | 29 | 5 | 0.0012 |
+| no_context | 65,536 | middle | 65,536 | 99 | 3.0% | 38.4% | -35.4% | -45.4% | -25.3% | 3 | 38 | 3e-05 |
+| middle_repeat2 | 65,536 | middle | 65,536 | 99 | 41.4% | 38.4% | +3.0% | -4.0% | +10.2% | 7 | 4 | 0.59 |
+| middle_repeat3 | 65,536 | middle | 65,536 | 97 | 40.2% | 39.2% | +1.0% | -3.8% | +7.3% | 4 | 3 | 1 |
+| upgraded_repeat2 | 65,536 | middle | 65,536 | 99 | 68.7% | 38.4% | +30.3% | +19.0% | +42.1% | 34 | 4 | 0.0002 |
+| upgraded_repeat3 | 65,536 | middle | 65,536 | 99 | 71.7% | 38.4% | +33.3% | +21.6% | +44.3% | 35 | 2 | 6e-05 |
+| upgraded_32k | 32,768 | middle_32k | 32,768 | 100 | 60.0% | 21.0% | +39.0% | +26.7% | +51.5% | 43 | 4 | 4e-05 |
+| upgraded_80k | 81,920 | middle_80k | 81,920 | 99 | 72.7% | 50.5% | +22.2% | +13.0% | +32.3% | 28 | 6 | 0.00034 |
+Saved benchmark_artifacts/aa_lcr/suites/20261130_think/intervals-gpt-5.6-luna-uncapped.md and .csv
+[MRCR SUITE] Suite 20261130_think: 9 conditions, data benchmark_data/mrcr_v2_4needle_100k_1200k, 30 questions per conversation (0 = all)
+[MRCR SUITE] Thinking: every run keeps its condition's input budget and is served the whole 262,144-token window,
+[MRCR SUITE] with a 81920-token output allowance; the flags after each condition's own override its window.
+[MRCR SUITE] Logs: benchmark_artifacts/mrcr_v2/suites/20261130_think/logs
+[MRCR SUITE] Resume or repeat with: EXECUTOR_NODE=g102 THINKING_ALLOWANCE=81920 bash adarsh-rlms/jarvis/thinking_runs.sh 20261130_think aa_lcr,mrcr
+[MRCR SUITE] Embedding device for hybrid runs: cuda
+[MRCR SUITE] [1/9] middle_128k: direct --context-window-tokens 131072 --max-input-tokens 126976 --direct-overflow middle
+[MRCR SUITE]   run: already finished
+[MRCR SUITE] [2/9] upgraded_128k: hybrid --context-window-tokens 131072 --max-input-tokens 126976 --evidence-selection fusion --child-tokens 1024 --child-overlap-tokens 128 --neighbor-children 1 --packing fill --document-floor
+[MRCR SUITE]   run: already finished
+[MRCR SUITE] [3/9] oracle_128k: hybrid --context-window-tokens 131072 --max-input-tokens 126976 --evidence-selection fusion --child-tokens 1024 --child-overlap-tokens 128 --neighbor-children 1 --packing fill --document-floor --oracle
+[MRCR SUITE]   run: already finished
+[MRCR SUITE] [4/9] bm25_recipe_128k: hybrid --context-window-tokens 131072 --max-input-tokens 126976 --evidence-selection bm25 --child-tokens 1024 --child-overlap-tokens 128 --neighbor-children 1 --packing fill --document-floor
+[MRCR SUITE]   run: already finished
+[MRCR SUITE] [5/9] middle_64k: direct --context-window-tokens 65536 --max-input-tokens 61440 --direct-overflow middle
+[MRCR SUITE]   run: already finished
+[MRCR SUITE] [6/9] upgraded_64k: hybrid --context-window-tokens 65536 --max-input-tokens 61440 --evidence-selection fusion --child-tokens 1024 --child-overlap-tokens 128 --neighbor-children 1 --packing fill --document-floor
+[MRCR SUITE]   run: already finished
+[MRCR SUITE] [7/9] oracle_64k: hybrid --context-window-tokens 65536 --max-input-tokens 61440 --evidence-selection fusion --child-tokens 1024 --child-overlap-tokens 128 --neighbor-children 1 --packing fill --document-floor --oracle
+[MRCR SUITE]   run: already finished
+[MRCR SUITE] [8/9] middle_32k: direct --context-window-tokens 32768 --max-input-tokens 28672 --direct-overflow middle
+[MRCR SUITE]   moving unfinished benchmark_artifacts/mrcr_v2/suites/20261130_think/direct/20261130_think_middle_32k to benchmark_artifacts/mrcr_v2/suites/20261130_think/direct/20261130_think_middle_32k.incomplete-20261128T141457Z
+[MRCR SUITE]   run: started 09:14 (log: benchmark_artifacts/mrcr_v2/suites/20261130_think/logs/middle_32k.log)
+[MRCR SUITE]   run: done in 1h35m
+[MRCR SUITE] [9/9] upgraded_32k: hybrid --context-window-tokens 32768 --max-input-tokens 28672 --evidence-selection fusion --child-tokens 1024 --child-overlap-tokens 128 --neighbor-children 1 --packing fill --document-floor
+[MRCR SUITE]   moving unfinished benchmark_artifacts/mrcr_v2/suites/20261130_think/hybrid/20261130_think_upgraded_32k to benchmark_artifacts/mrcr_v2/suites/20261130_think/hybrid/20261130_think_upgraded_32k.incomplete-20261128T155032Z
+[MRCR SUITE]   run: started 10:50 (log: benchmark_artifacts/mrcr_v2/suites/20261130_think/logs/upgraded_32k.log)
+[MRCR SUITE]   run: done in 1h11m
+[MRCR SUITE] Finished in 2h46m
+[MRCR SUITE] Results table:
+[LINUX] command: /home/edogu/adarsh-rlms/.venv/bin/python -m mrcr_v2.results_table benchmark_artifacts/mrcr_v2/suites/20261130_think
+| condition | policy | window | questions | prompt kept | input tokens | exact match | MRCR score | correct | gained vs middle | lost vs middle | p vs middle | exact match at 133K | exact match at 267K | exact match at 533K | exact match at 1.06M | prefix compliance | output tokens | reasoning tokens | output limit hit | retried requests | generation s/question | retrieval + packing s/question | embedding minutes | run minutes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| middle_128k | truncation: middle | 131,072 | 120/120 | 45% | 126,976 | 32.5% | 0.350 | 39/120 |  |  |  | 70% | 37% | 13% | 10% | 93% | 9,324 | 8,955 | 8 | 0 | 79.8 |  |  | 165 |
+| upgraded_128k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 131,072 | 120/120 | 45% | 126,949 | 65.8% | 0.676 | 79/120 | 44 | 4 | 0.000 | 83% | 70% | 60% | 50% | 100% | 3,669 | 3,266 | 0 | 0 | 34.8 | 3.3 | 1 | 79 |
+| oracle_128k | oracle: fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 131,072 | 120/120 | 45% | 126,948 | 76.7% | 0.774 | 92/120 | 58 | 5 | 0.000 | 83% | 73% | 70% | 80% | 99% | 4,265 | 3,867 | 1 | 0 | 39.6 | 3.1 | 1 | 89 |
+| bm25_recipe_128k | bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 131,072 | 120/120 | 45% | 126,953 | 75.8% | 0.773 | 91/120 | 56 | 4 | 0.000 | 80% | 70% | 73% | 80% | 99% | 4,235 | 3,834 | 1 | 0 | 39.4 | 3.5 | 0 | 88 |
+| middle_64k | truncation: middle | 65,536 | 120/120 | 22% | 61,440 | 13.3% | 0.155 | 16/120 |  |  |  | 23% | 23% | 7% | 0% | 92% | 10,771 | 10,420 | 9 | 0 | 76.7 |  |  | 158 |
+| upgraded_64k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 120/120 | 22% | 61,422 | 52.5% | 0.539 | 63/120 | 54 | 7 | 0.000 | 80% | 53% | 53% | 23% | 100% | 3,992 | 3,586 | 0 | 0 | 29.2 | 3.6 | 1 | 69 |
+| oracle_64k | oracle: fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 120/120 | 22% | 61,416 | 85.0% | 0.871 | 102/120 | 89 | 3 | 0.000 | 80% | 87% | 87% | 87% | 100% | 3,751 | 3,349 | 0 | 0 | 27.6 | 3.7 | 1 | 66 |
+| middle_32k | truncation: middle | 32,768 | 106/120 |  |  | stopped_early |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| upgraded_32k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 32,768 | 1/120 |  |  | stopped_early |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| middle_32k | truncation: middle | 32,768 | 120/120 | 10% | 28,672 | 5.8% | 0.085 | 7/120 |  |  |  | 10% | 10% | 3% | 0% | 98% | 6,947 | 6,625 | 3 | 0 | 44.6 |  |  | 93 |
+| upgraded_32k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 32,768 | 120/120 | 10% | 28,651 | 36.7% | 0.392 | 44/120 | 39 | 2 | 0.000 | 47% | 47% | 33% | 20% | 99% | 4,811 | 4,411 | 0 | 0 | 30.5 | 2.5 | 1 | 69 |
+Saved benchmark_artifacts/mrcr_v2/suites/20261130_think/results.md and .csv
+[MRCR SUITE] Visibility table (rebuilds every truncated prompt; up to half an hour):
+[LINUX] command: /home/edogu/adarsh-rlms/.venv/bin/python -m mrcr_v2.visibility benchmark_artifacts/mrcr_v2/suites/20261130_think --data-dir benchmark_data/mrcr_v2_4needle_100k_1200k
+[MRCR VISIBILITY] 20261130_think_middle_128k
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (266616 > 262144). Running this sequence through the model will result in indexing errors
+[MRCR VISIBILITY] 20261130_think_upgraded_128k
+[MRCR VISIBILITY] 20261130_think_oracle_128k
+[MRCR VISIBILITY] 20261130_think_bm25_recipe_128k
+[MRCR VISIBILITY] 20261130_think_middle_64k
+[MRCR VISIBILITY] 20261130_think_upgraded_64k
+[MRCR VISIBILITY] 20261130_think_oracle_64k
+[MRCR VISIBILITY] 20261130_think_middle_32k
+[MRCR VISIBILITY] 20261130_think_upgraded_32k
+| condition | policy | window | questions | exact match | target visible | all needles visible | exact match given target visible | oracle exact match where target visible | exact match given target hidden | exact match given all needles visible | target visible at 133K | target visible at 267K | target visible at 533K | target visible at 1.06M |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| middle_128k | truncation: middle | 131,072 | 120 | 32.5% | 42% | 22% | 78.0% | 82.0% | 0.0% | 85.2% | 90% | 53% | 13% | 10% |
+| upgraded_128k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 131,072 | 120 | 65.8% | 89% | 77% | 73.8% | 76.6% | 0.0% | 76.1% | 100% | 97% | 93% | 67% |
+| oracle_128k | oracle: fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 131,072 | 120 | 76.7% | 100% | 100% | 76.7% | 76.7% |  | 76.7% | 100% | 100% | 100% | 100% |
+| bm25_recipe_128k | bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 131,072 | 120 | 75.8% | 98% | 93% | 77.1% | 76.3% | 0.0% | 76.8% | 100% | 100% | 97% | 97% |
+| middle_64k | truncation: middle | 65,536 | 120 | 13.3% | 18% | 1% | 76.2% | 81.0% | 0.0% | 100.0% | 37% | 27% | 7% | 0% |
+| upgraded_64k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 120 | 52.5% | 71% | 41% | 74.1% | 84.7% | 0.0% | 85.7% | 97% | 70% | 73% | 43% |
+| oracle_64k | oracle: fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 120 | 85.0% | 100% | 100% | 85.0% | 85.0% |  | 85.0% | 100% | 100% | 100% | 100% |
+| middle_32k | truncation: middle | 32,768 | 120 | 5.8% | 9% | 0% | 63.6% |  | 0.0% |  | 17% | 17% | 3% | 0% |
+| upgraded_32k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 32,768 | 120 | 36.7% | 48% | 9% | 77.2% |  | 0.0% | 100.0% | 53% | 57% | 60% | 20% |
+Saved benchmark_artifacts/mrcr_v2/suites/20261130_think/visibility.md and .csv
+| condition | policy | window | needle turns visible | questions | exact matches | oracle exact matches |
+|---|---|---|---|---|---|---|
+| upgraded_128k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 131,072 | 2 | 1 | 0 | 1 |
+| upgraded_128k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 131,072 | 3 | 14 | 9 | 12 |
+| upgraded_128k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 131,072 | 4 | 92 | 70 | 69 |
+| bm25_recipe_128k | bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 131,072 | 2 | 1 | 1 | 1 |
+| bm25_recipe_128k | bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 131,072 | 3 | 5 | 4 | 3 |
+| bm25_recipe_128k | bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 131,072 | 4 | 112 | 86 | 86 |
+| upgraded_64k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 1 | 2 | 2 | 2 |
+| upgraded_64k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 2 | 13 | 6 | 12 |
+| upgraded_64k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 3 | 21 | 13 | 16 |
+| upgraded_64k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 4 | 49 | 42 | 42 |
+Saved benchmark_artifacts/mrcr_v2/suites/20261130_think/visibility-needles.md and .csv
+[MRCR SUITE] All 9 conditions complete
+[LINUX] command: /home/edogu/adarsh-rlms/.venv/bin/python -m mrcr_v2.intervals benchmark_artifacts/mrcr_v2/suites/20261130_think
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mmfs1/home/edogu/adarsh-rlms/mrcr_v2/intervals.py", line 74, in <module>
+    main()
+    ~~~~^^
+  File "/mmfs1/home/edogu/adarsh-rlms/mrcr_v2/intervals.py", line 56, in main
+    found, strata = conditions(args.suite)
+                    ~~~~~~~~~~^^^^^^^^^^^^
+  File "/mmfs1/home/edogu/adarsh-rlms/mrcr_v2/intervals.py", line 29, in conditions
+    raise ValueError(f"{run.name} is {manifest['status']}")
+ValueError: 20261130_think_middle_32k.incomplete-20261128T141457Z is stopped_early
+[THINKING] ERROR: Failed: MRCR intervals. See the lines above, fix the cause and submit EXECUTOR_NODE=g102 THINKING_ALLOWANCE=81920 bash adarsh-rlms/jarvis/thinking_runs.sh 20261130_think aa_lcr,mrcr again.

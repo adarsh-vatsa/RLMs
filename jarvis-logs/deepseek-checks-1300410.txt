@@ -1,0 +1,37 @@
+        GPU0    GPU1    GPU2    GPU3    NIC0    NIC1    CPU Affinity    NUMA Affinity   GPU NUMA ID
+GPU0     X      NV6     NV6     NV6     PIX     SYS     0-23    0               N/A
+GPU1    NV6      X      NV6     NV6     NODE    SYS     0-23    0               N/A
+GPU2    NV6     NV6      X      NV6     SYS     SYS     24-31   1               N/A
+GPU3    NV6     NV6     NV6      X      SYS     SYS     24-31   1               N/A
+NIC0    PIX     NODE    SYS     SYS      X      SYS
+NIC1    SYS     SYS     SYS     SYS     SYS      X 
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+
+NIC Legend:
+
+  NIC0: mlx5_0
+  NIC1: mlx5_1
+
+== thinking off: 0.6 s, finish stop, usage {'prompt_tokens': 14, 'total_tokens': 17, 'completion_tokens': 3, 'prompt_tokens_details': None}
+   non-empty message fields: ['content', 'role']; reasoning 0 characters
+   answer: 'Canberra'
+== thinking on, seed 1: 25.3 s, finish stop, usage {'prompt_tokens': 26, 'total_tokens': 118, 'completion_tokens': 92, 'prompt_tokens_details': None}
+   non-empty message fields: ['content', 'reasoning', 'role']; reasoning 212 characters
+   answer: 'The trip is **3 hours and 35 minutes**.'
+== thinking on, seed 1 again: 0.8 s, finish stop, usage {'prompt_tokens': 26, 'total_tokens': 112, 'completion_tokens': 86, 'prompt_tokens_details': None}
+   non-empty message fields: ['content', 'reasoning', 'role']; reasoning 183 characters
+   answer: 'The trip is **3 hours and 35 minutes**.'
+   same answer: True; same reasoning: False
+   start of the reasoning: "We need answer question. Need compute duration from 9:40 to 13:15. 9:40 to 13:15 = 3 hours 35 minutes? Let's check: 9:40 + 3h =12:40; +35 min=13:15. Yes 3 hr 35 min. Need maybe mention if same day. final concise."
+== about 250K tokens, should answer 17999: 17.1 s, finish stop, usage {'prompt_tokens': 269018, 'total_tokens': 269021, 'completion_tokens': 3, 'prompt_tokens_details': None}
+   non-empty message fields: ['content', 'role']; reasoning 0 characters
+   answer: '17999'
