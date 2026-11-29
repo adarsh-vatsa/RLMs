@@ -230,7 +230,7 @@ without is in [extension_todo.md](../extension_todo.md#qwen-with-thinking-result
   LongBench-v2 each run's invalid answers are exactly its cut-off ones, so the A–D
   constraint applies after the reasoning.
 
-## 4. No-context runs without thinking
+## 4. No-context runs without thinking (done 2026-11-29)
 
 Qwen3.6 with thinking off needs only the two no-context runs, added to suite `20261029`.
 Run them on g101, where every other thinking-off run of both benchmarks ran, once it is
@@ -251,3 +251,34 @@ scancel "$EXECUTOR_JOB"
 
 Each takes a few minutes: without the documents, the prompts are short. Then run the
 script in section 3 again to check the thinking `no_context` prompts against them.
+
+`run_suite.sh`, unlike `thinking_runs.sh`, writes no intervals, and on AA-LCR it writes
+only its own grader's results table. Rebuild the table graded by Qwen, whose agreement
+with Luna needs Luna's grades, and the two suites' intervals, which the paper's tables
+read:
+
+```bash
+cd adarsh-rlms
+.venv/bin/python -m aa_lcr.results_table benchmark_artifacts/aa_lcr/suites/20261029
+.venv/bin/python -m aa_lcr.intervals benchmark_artifacts/aa_lcr/suites/20261029
+.venv/bin/python -m long_bench_v2.intervals benchmark_artifacts/longbench_v2/suites/20261029
+cd ~
+```
+
+Results, 2026-11-29, on the runs as pushed in `f18913c`; accuracy with thinking against
+without is in [extension_todo.md](../extension_todo.md#qwen-with-thinking-results-2026-11-29).
+
+- Both runs answered every question in one request, 100 on AA-LCR and 221 on
+  LongBench-v2, with no API errors or answers at the output limit. They ran on g101 with
+  vLLM 0.19.1, under a setup recorded half an hour before, and with the settings of the
+  suite's other thinking-off runs: temperature 0, and output limits of 4,096 tokens on
+  AA-LCR and 8 on LongBench-v2. Both graders graded all 100 AA-LCR answers and agree on
+  every one, and no `.incomplete-*` folder was left.
+- **Prompts** matched on every question: section 3's script gives the thinking
+  `no_context` runs `100 of 100` and `221 of 221`, and the other 31 runs still match.
+  Without thinking, the server's prompts equal the counts on every question; with
+  thinking they are 2 tokens shorter, as in section 3. No evidence was sent: AA-LCR's
+  prompts are 55 to 172 tokens.
+- **Tables**: the rebuild filled the Qwen-graded AA-LCR table's agreement with Luna for
+  `no_context` (100%) and added one `no_context` row to each intervals table. No other
+  row changed, and `aaai-2027/tables/tables.py` writes the same paper tables as before.
