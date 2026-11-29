@@ -54,7 +54,7 @@ the toolchain; the launcher refuses to submit without it:
 module load gcc/13.1.0 cuda13.0/toolkit/13.0.2
 ```
 
-## 1. MRCR data
+## 1. MRCR data (done 2026-11-29)
 
 One CPU job downloads the four released files (2.6 GB) into the new dataset's `raw/`
 folder, which git ignores, and counts every question with DeepSeek's tokenizer, in about
@@ -85,6 +85,18 @@ cd ..
 
 Both should print `True`; the runs then take the same 30 questions per conversation as
 Qwen's. Commit the dataset with the results.
+
+Results, 2026-11-29, on the dataset as pushed in `9dc5fde`:
+
+- Both checks printed `True`. The 953 questions match Qwen's in every field but the token
+  count, and the four transcripts match Qwen's byte for byte, so the runs' 30 questions
+  per conversation and the pilots' 3 are Qwen's 120 and 12.
+- DeepSeek counts 1.9 to 2.3% fewer tokens: 129,983 to 1,044,561 per question, against
+  Qwen's 133,073 to 1,064,321, all within the prepared bounds. The shortest prompt still
+  exceeds MRCR's largest planned budget, 126,976, so every planned condition truncates or
+  packs every prompt, as for Qwen.
+- The manifest's chat-template hash is that of the template in `execution.tokens`. The
+  runs check it and the tokenizer's hashes before they start.
 
 ## 2. Pilots, one per effort level
 
