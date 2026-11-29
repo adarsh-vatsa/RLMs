@@ -32,11 +32,12 @@ os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
 ARTIFACT_SUBDIR = "longbench_v2"
 REPORT_FILENAME = "official_longbench_v2_eval_report.json"
-from execution.client import THINKING_SAMPLING, Completion, response_reasoning, with_thinking
+from execution.client import Completion, executor_temperature, response_reasoning, with_thinking
 from execution.contracts import add_arguments, resolve_config
 from execution.pipeline import Pipeline
 from execution.artifacts import record_evaluation, finalize
 from execution.selection import add_source_arguments, filter_sources, selection_limit
+from execution.tokens import load_tokenizer
 from long_bench_v2.adapter import solver_task
 
 
@@ -285,16 +286,6 @@ def _response_text(response: Any) -> str:
                 parts.append(value.strip())
         return "\n".join(parts).strip()
     return ""
-
-
-def _load_executor_tokenizer(model: str) -> Any:
-    try:
-        from transformers import AutoTokenizer
-    except ModuleNotFoundError as exc:
-        raise RuntimeError(
-            "Transformers is required for LongBench-v2 hybrid token accounting."
-        ) from exc
-    return AutoTokenizer.from_pretrained(model, trust_remote_code=True)
 
 
 def executor_tokenizer_metadata(tokenizer: Any, requested_model: str) -> dict:
@@ -671,7 +662,7 @@ def build_effective_config(scs, args: argparse.Namespace) -> dict:
             "system_prompt_sha256": hashlib.sha256(
                 build_strict_mcq_messages("", "")[0]["content"].encode("utf-8")
             ).hexdigest(),
-            "temperature": THINKING_SAMPLING["temperature"] if args.thinking else 0,
+            "temperature": executor_temperature(args),
             "thinking_enabled": args.thinking,
             **mcq_decoder_constraint_metadata(),
             "context_window_tokens": args.context_window_tokens,
@@ -966,7 +957,7 @@ def run_longbench_benchmark(
     if getattr(args, "min_source_tokens", None) is not None or getattr(args, "max_source_tokens", None) is not None:
         if args.llm_provider != "openai_compatible":
             raise ValueError("Exact source bounds require the OpenAI-compatible execution path")
-        selection_tokenizer = (tokenizer_factory or _load_executor_tokenizer)(args.executor_model)
+        selection_tokenizer = (tokenizer_factory or load_tokenizer)(args.executor_model)
         selected_rows = filter_sources(selected_rows, args, selection_tokenizer, lambda row: solver_task(
             row["case_id"], row["source_id"], row["context"], build_query(row)))
 
@@ -981,7 +972,7 @@ def run_longbench_benchmark(
         run_hybrid_route_audit(
             args,
             selected_rows,
-            tokenizer_factory or _load_executor_tokenizer,
+            tokenizer_factory or load_tokenizer,
         )
         return
 
@@ -1035,7 +1026,7 @@ def run_longbench_benchmark(
     executor_tokenizer = None
     if hybrid_enabled:
         _validate_hybrid_args(args, embedding_max_length=effective_fields["embedding_max_length"])
-        executor_tokenizer = (tokenizer_factory or _load_executor_tokenizer)(args.executor_model)
+        executor_tokenizer = (tokenizer_factory or load_tokenizer)(args.executor_model)
         tokenizer_info = executor_tokenizer_metadata(executor_tokenizer, args.executor_model)
         effective_fields.update(tokenizer_info)
         effective_config["hybrid_policy"].update(tokenizer_info)

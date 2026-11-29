@@ -47,7 +47,7 @@ logged() {
 start_suite() {
   step "Suite $SUITE: ${#SELECTED[@]} conditions${1:+, $1}"
   if [[ "${THINKING:-0}" == 1 ]]; then
-    step "Thinking: every run keeps its condition's input budget and is served the whole 262,144-token window,"
+    step "Thinking: every run keeps its condition's input budget and is served the whole ${SERVED_WINDOW:-262144}-token window,"
     step "with a $THINKING_ALLOWANCE-token output allowance; the flags after each condition's own override its window."
   fi
   step "Logs: $LOG_DIR"

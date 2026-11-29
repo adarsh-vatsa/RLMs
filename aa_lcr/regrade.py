@@ -29,12 +29,12 @@ from aa_lcr.run_benchmark import (
     DEFAULT_EVALUATOR_MODEL,
     REPORT_FILENAME,
     _build_report,
-    _load_tokenizer,
     _summarize,
     _validate_dataset_manifest,
     _write_csv,
     _write_jsonl,
 )
+from execution.tokens import load_tokenizer
 
 
 def read_rows(path):
@@ -130,7 +130,7 @@ def run_regrade(
         return None
     grader = Grader(
         args,
-        tokenizer_factory=tokenizer_factory or _load_tokenizer,
+        tokenizer_factory=tokenizer_factory or load_tokenizer,
         completion_caller=completion_caller,
     )
     output.mkdir(parents=True, exist_ok=False)

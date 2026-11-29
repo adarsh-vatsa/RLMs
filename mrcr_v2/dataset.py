@@ -8,9 +8,12 @@ from mrcr_v2.prompting import PROMPT_VERSION
 
 
 DEFAULT_MODEL = "Qwen/Qwen3.6-35B-A3B"
-# The commit before Qwen's 2026-11-07 change, which altered the chat template's hash but not the
-# prompts it renders. The prepared data was built with this commit, and the runs check the hash.
-DEFAULT_REVISION = "995ad96eacd98c81ed38be0c5b274b04031597b0"
+# Each executor's tokenizer at the commit its prepared data was built with, since the runs check the chat template's
+# hash. Qwen's is the commit before its 2026-11-07 change, which altered that hash but not the prompts it renders.
+REVISIONS = {
+    DEFAULT_MODEL: "995ad96eacd98c81ed38be0c5b274b04031597b0",
+    "deepseek-ai/DeepSeek-V4-Flash-0731": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+}
 DEFAULT_DATA_DIR = Path("benchmark_data/mrcr_v2")
 DATASET_VERSION = 1
 BASE_URL = "https://storage.googleapis.com/mrcr_v2"
@@ -32,12 +35,6 @@ def file_hash(path: Path) -> str:
 def validate_bounds(minimum: int, maximum: int) -> None:
     if minimum <= 0 or maximum < minimum:
         raise ValueError("Source token bounds must be positive with minimum <= maximum")
-
-
-def load_tokenizer(model: str, revision: str | None = None):
-    from transformers import AutoTokenizer
-
-    return AutoTokenizer.from_pretrained(model, revision=revision, trust_remote_code=True)
 
 
 def tokenizer_metadata(tokenizer, model: str) -> dict:

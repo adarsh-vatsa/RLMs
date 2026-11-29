@@ -10,5 +10,13 @@ dependencies = [
 
 [project.optional-dependencies]
 benchmarks = [
+    "anthropic>=0.86.0",
+    "faiss-cpu>=1.13.2",
     "numpy>=1.26",
+    "rlms>=0.1.1",
+    "torch>=2.10.0",
+    "transformers>=5.3.0",
+]
+figures = [
+    "matplotlib>=3.10",
 ]

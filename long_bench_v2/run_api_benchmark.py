@@ -78,12 +78,12 @@ API_SYSTEM_PROMPT = (
 )
 
 
-from execution.client import THINKING_SAMPLING, Completion, with_thinking
+from execution.client import Completion, executor_temperature, with_thinking
 from execution.contracts import add_arguments, resolve_config
 from execution.pipeline import Pipeline
 from execution.artifacts import record_evaluation, finalize
 from execution.selection import add_source_arguments, filter_sources, selection_limit
-from execution.tokens import TRUNCATION_ROUTES
+from execution.tokens import TRUNCATION_ROUTES, load_tokenizer
 from long_bench_v2.adapter import solver_task
 
 
@@ -408,17 +408,6 @@ def _call_api(
     raise ValueError(f"Unsupported --api-provider: {args.api_provider}")
 
 
-def _load_tokenizer(model: str) -> Any:
-    try:
-        from transformers import AutoTokenizer
-    except ModuleNotFoundError as exc:
-        raise RuntimeError(
-            "Transformers is required for OpenAI-compatible prompt truncation. "
-            "Install the Jarvis client dependencies first."
-        ) from exc
-    return AutoTokenizer.from_pretrained(model, trust_remote_code=True)
-
-
 def run_longbench_api_benchmark(
     args: argparse.Namespace,
     client_factory: Optional[Callable[[], Any]] = None,
@@ -467,7 +456,7 @@ def run_longbench_api_benchmark(
     pipeline = None
     config = None
     if args.api_provider == "openai_compatible":
-        tokenizer = (tokenizer_factory or _load_tokenizer)(args.api_model)
+        tokenizer = (tokenizer_factory or load_tokenizer)(args.api_model)
         if selection_limit(args) == 0 and (getattr(args, "min_source_tokens", None) is not None or getattr(args, "max_source_tokens", None) is not None):
             selected_rows = filter_sources(selected_rows, args, tokenizer, lambda row: solver_task(
                 row["case_id"], row["source_id"], row["context"], build_query(row)))
@@ -710,7 +699,7 @@ def run_longbench_api_benchmark(
                     "head": "head_keep_question",
                 }.get(config.direct_overflow, "disabled"),
                 "system_prompt_style": "strict",
-                "temperature": THINKING_SAMPLING["temperature"] if config.thinking else 0,
+                "temperature": executor_temperature(config),
                 "thinking_enabled": config.thinking,
                 **mcq_decoder_constraint_metadata(),
             }

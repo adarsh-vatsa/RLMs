@@ -10,9 +10,10 @@ import sys
 import urllib.request
 
 from aa_lcr.prompting import chat_token_count
+from execution.tokens import load_tokenizer
 from mrcr_v2.dataset import (
-    DATASET_VERSION, DEFAULT_DATA_DIR, DEFAULT_MODEL, DEFAULT_REVISION, band_urls, file_hash,
-    load_tokenizer, text_hash, tokenizer_metadata, validate_bounds,
+    DATASET_VERSION, DEFAULT_DATA_DIR, DEFAULT_MODEL, REVISIONS, band_urls, file_hash,
+    text_hash, tokenizer_metadata, validate_bounds,
 )
 from mrcr_v2.prompting import messages, split_prompt
 
@@ -32,7 +33,7 @@ def prepare_dataset(args, *, tokenizer_factory=load_tokenizer, downloader=_downl
     if bool(args.input_csv) == bool(args.download_bands):
         raise ValueError("Specify either --input-csv or --download-bands")
     urls = band_urls(args.download_bands, args.needles) if args.download_bands else []
-    tokenizer = tokenizer_factory(args.executor_model, args.tokenizer_revision)
+    tokenizer = tokenizer_factory(args.executor_model, args.tokenizer_revision or REVISIONS.get(args.executor_model))
     metadata = tokenizer_metadata(tokenizer, args.executor_model)
     data_dir = Path(args.data_dir)
     data_dir.mkdir(parents=True, exist_ok=False)
@@ -128,7 +129,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--max-source-tokens", type=int, required=True)
     parser.add_argument("--needles", type=int, choices=[2, 4, 8], default=8)
     parser.add_argument("--executor-model", default=DEFAULT_MODEL)
-    parser.add_argument("--tokenizer-revision", default=DEFAULT_REVISION)
+    parser.add_argument("--tokenizer-revision", help="Defaults to the commit pinned for the executor model")
     parser.add_argument("--max-rows", type=int, default=0)
     return parser
 

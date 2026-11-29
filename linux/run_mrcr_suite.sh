@@ -13,7 +13,9 @@ usage() {
   echo 'Use one value per suite ID: a different N selects different questions.'
   echo 'ONLY=name,... runs a subset. MRCR_RECIPE="<hybrid flags>" adds the upgraded-recipe runs.'
   echo 'The oracle conditions use the gold answer to offer the needle turns first: a ceiling, not a method.'
-  echo 'THINKING=1 runs the planned thinking conditions (docs/jarvis_suites/THINKING.md).'
+  echo 'THINKING=1 runs the planned thinking conditions (docs/jarvis_suites/THINKING.md), served SERVED_WINDOW'
+  echo 'tokens (default 262144), at REASONING_EFFORT for DeepSeek-V4; PLANNED=1 runs the planned conditions'
+  echo 'without thinking.'
   echo 'DRY_RUN=1 prints the commands without running them.'
 }
 case "${1:-}" in help|-h|--help) usage; exit 0 ;; esac
@@ -31,10 +33,14 @@ ROWS_PER_SOURCE="${MRCR_ROWS_PER_SOURCE:-30}"
 COMMON=(--output-root "$ROOT" --max-output-tokens 4096 --max-rows-per-source "$ROWS_PER_SOURCE" --fail-fast
   --serving-metadata "$SERVING_METADATA")
 THINKING="${THINKING:-0}"
+PLANNED="${PLANNED:-0}"
 if [[ "$THINKING" == 1 ]]; then
   ALLOWANCE="${THINKING_ALLOWANCE:?THINKING=1 needs THINKING_ALLOWANCE, the output allowance in tokens}"
   # Each condition keeps its input budget; the allowance comes on top, in the whole window.
-  COMMON+=(--thinking --context-window-tokens 262144 --max-output-tokens "$ALLOWANCE")
+  COMMON+=(--thinking --context-window-tokens "${SERVED_WINDOW:-262144}" --max-output-tokens "$ALLOWANCE")
+  if [[ -n "${REASONING_EFFORT:-}" ]]; then COMMON+=(--reasoning-effort "$REASONING_EFFORT"); fi
+  # Long enough to write the whole allowance at 50 tokens a second.
+  if (( ALLOWANCE / 50 > 1800 )); then COMMON+=(--request-timeout-seconds $((ALLOWANCE / 50))); fi
 fi
 
 B262="--context-window-tokens 262144 --max-input-tokens 258048"
@@ -88,7 +94,7 @@ if [[ -n "${MRCR_RECIPE:-}" ]]; then
   condition upgraded_64k  hybrid "$B64 $MRCR_RECIPE"
   condition upgraded_128k hybrid "$B128 $MRCR_RECIPE"
 fi
-if [[ "$THINKING" == 1 ]]; then
+if [[ "$THINKING" == 1 || "$PLANNED" == 1 ]]; then
   # The runs planned for every new model (docs/extension_experiments.csv), headline runs first. 262K
   # would leave 4,096 tokens to think and answer.
   ONLY="${ONLY:-middle_128k,upgraded_128k,oracle_128k,bm25_recipe_128k,middle_64k,upgraded_64k,oracle_64k,middle_32k,upgraded_32k}"
@@ -99,7 +105,11 @@ select_conditions
 finished() { grep -q '"status": "complete"' "$1/manifest.json" 2>/dev/null; }
 
 RESUME="bash linux/run_mrcr_suite.sh $SUITE"
-if [[ "$THINKING" == 1 ]]; then RESUME="THINKING=1 THINKING_ALLOWANCE=$ALLOWANCE $RESUME"; fi
+if [[ "$THINKING" == 1 ]]; then
+  RESUME="THINKING=1 THINKING_ALLOWANCE=$ALLOWANCE ${SERVED_WINDOW:+SERVED_WINDOW=$SERVED_WINDOW }${REASONING_EFFORT:+REASONING_EFFORT=$REASONING_EFFORT }$RESUME"
+elif [[ "$PLANNED" == 1 ]]; then
+  RESUME="PLANNED=1 $RESUME"
+fi
 start_suite "data $MRCR_DATA_DIR, $ROWS_PER_SOURCE questions per conversation (0 = all)"
 check_executor
 run_conditions mrcr_v2 "${COMMON[@]}"

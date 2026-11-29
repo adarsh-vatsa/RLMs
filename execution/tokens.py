@@ -21,6 +21,28 @@ def chat_token_count(tokenizer, messages):
     )))
 
 
+# DeepSeek-V4 ships no chat template: vLLM renders its prompts in Python (--tokenizer-mode deepseek_v4). This renders
+# the same text for the prompts sent here, a user message after an optional system message, with thinking off, which
+# is how every model's prompts are counted. With thinking on, vLLM writes <think> for </think>, one token each, and at
+# its "max" effort an instruction after the first token.
+DEEPSEEK_V4_CHAT_TEMPLATE = (
+    "{{ bos_token }}{% for message in messages %}"
+    "{% if message['role'] == 'system' %}{{ message['content'] }}"
+    "{% elif message['role'] == 'user' %}{{ '<｜User｜>' + message['content'] }}"
+    "{% else %}{{ raise_exception('Only system and user messages can be counted') }}{% endif %}"
+    "{% endfor %}{% if add_generation_prompt %}{{ '<｜Assistant｜></think>' }}{% endif %}"
+)
+
+
+def load_tokenizer(model, revision=None):
+    from transformers import AutoTokenizer
+
+    tokenizer = AutoTokenizer.from_pretrained(model, revision=revision, trust_remote_code=True)
+    if model.startswith("deepseek-ai/DeepSeek-V4"):
+        tokenizer.chat_template = DEEPSEEK_V4_CHAT_TEMPLATE
+    return tokenizer
+
+
 TRUNCATION_ROUTES = {"middle": "middle_truncated", "middle-marked": "middle_marked_truncated", "head": "head_truncated"}
 TRUNCATION_MARKER = "\n\n[... omitted ...]\n\n"
 

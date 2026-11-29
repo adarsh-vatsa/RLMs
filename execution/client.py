@@ -11,11 +11,6 @@ from dataclasses import dataclass
 from typing import Any, Callable
 
 
-# Qwen3.6's recommended thinking settings for precise tasks. Its general ones add a presence penalty
-# of 1.5, which would penalize MRCR's verbatim answers.
-THINKING_SAMPLING = {"temperature": 0.6, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 0.0}
-
-
 @dataclass(frozen=True)
 class Completion:
     text: str
@@ -26,14 +21,41 @@ class Completion:
     reasoning: str = ""
 
 
+# DeepSeek-V4-Flash-0731's effort levels, by the names vLLM 0.26.0 takes for them. That vLLM predates 0731 and
+# names levels as for the preview: its "max" writes the instruction that 0731's encoding gives high, and any other
+# name writes none, which is 0731's low. From 0.27 vLLM takes 0731's names, so "max" would there mean 0731's max.
+DEEPSEEK_V4_EFFORT = {"low": "low", "high": "max"}
+
+
+def thinking_request(model: str, effort: str = "") -> dict:
+    """The request fields that turn thinking on for `model`, at `effort` where it has levels, with its card's
+    sampling settings."""
+    if model.startswith("deepseek-ai/DeepSeek-V4"):
+        if effort not in DEEPSEEK_V4_EFFORT:
+            raise ValueError("DeepSeek-V4 thinks at a --reasoning-effort of low or high")
+        return {"chat_template_kwargs": {"enable_thinking": True, "reasoning_effort": DEEPSEEK_V4_EFFORT[effort]},
+                "temperature": 1.0, "top_p": 1.0}
+    if effort:
+        raise ValueError(f"{model} has no reasoning effort levels")
+    # Qwen3.6's settings for precise tasks. Its general ones add a presence penalty of 1.5, which would penalize
+    # MRCR's verbatim answers.
+    return {"chat_template_kwargs": {"enable_thinking": True},
+            "temperature": 0.6, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 0.0}
+
+
+def executor_temperature(config) -> float:
+    return thinking_request(config.executor_model, config.reasoning_effort)["temperature"] if config.thinking else 0
+
+
 def with_thinking(body: dict, config, case_id: str) -> dict:
     """`body` unchanged without thinking. With thinking, sampling is seeded by the question and
     `config.sampling_seed`, so every policy draws the same seed for a question and a rerun repeats it."""
     if not config.thinking:
         return body
     seed = int(hashlib.sha256(f"{case_id}:{config.sampling_seed}".encode()).hexdigest()[:8], 16)
-    template = {**body.get("chat_template_kwargs", {}), "enable_thinking": True}
-    return {**body, **THINKING_SAMPLING, "seed": seed, "chat_template_kwargs": template}
+    request = thinking_request(config.executor_model, config.reasoning_effort)
+    template = {**body.get("chat_template_kwargs", {}), **request["chat_template_kwargs"]}
+    return {**body, **request, "seed": seed, "chat_template_kwargs": template}
 
 
 def response_reasoning(payload: dict) -> str:

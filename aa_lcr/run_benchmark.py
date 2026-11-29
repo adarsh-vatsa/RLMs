@@ -50,12 +50,12 @@ from aa_lcr.prompting import (  # noqa: E402
 
 from aa_lcr.adapter import solver_task
 from execution.contracts import add_arguments, resolve_config
-from execution.client import THINKING_SAMPLING, served_context_window, with_thinking
+from execution.client import executor_temperature, served_context_window, with_thinking
 from execution.pipeline import Pipeline
 from execution.results_table import window
 from execution.artifacts import record_evaluation, finalize
 from execution.selection import add_source_arguments, filter_sources, selection_limit
-from execution.tokens import TRUNCATION_ROUTES, route as execution_route
+from execution.tokens import TRUNCATION_ROUTES, load_tokenizer, route as execution_route
 
 
 DEFAULT_EXECUTOR_MODEL = "Qwen/Qwen3.6-35B-A3B"
@@ -111,16 +111,6 @@ def resolve_experiment(args: argparse.Namespace) -> Experiment:
     if legacy:
         return replace(legacy, max_input_tokens=max_input, context_window_tokens=context)
     return Experiment(args.mode, args.mode, context, max_input, args.direct_overflow == "middle")
-
-
-def _load_tokenizer(model: str) -> Any:
-    try:
-        from transformers import AutoTokenizer
-    except ModuleNotFoundError as exc:
-        raise RuntimeError(
-            "Transformers is required for AA-LCR token accounting"
-        ) from exc
-    return AutoTokenizer.from_pretrained(model, trust_remote_code=True)
 
 
 def _import_semantic_cache_system():
@@ -461,7 +451,7 @@ def run_benchmark(
     if not selected:
         raise ValueError("No AA-LCR questions matched the requested filters")
 
-    tokenizer = (tokenizer_factory or _load_tokenizer)(args.executor_model)
+    tokenizer = (tokenizer_factory or load_tokenizer)(args.executor_model)
     selected = filter_sources(selected, args, tokenizer, lambda question: solver_task(
         question.case_id, question.document_set_id, load_documents(question, documents_root), question.question))
     preflight = preflight_questions(selected, documents_root, tokenizer, experiment, config=config)
@@ -487,7 +477,7 @@ def run_benchmark(
 
     grader = None if args.execution_only else Grader(
         args,
-        tokenizer_factory=tokenizer_factory or _load_tokenizer,
+        tokenizer_factory=tokenizer_factory or load_tokenizer,
         completion_caller=completion_caller,
     )
     serving_metadata = {}
@@ -771,7 +761,7 @@ def run_benchmark(
         "evaluator_model": args.evaluator_model,
         "executor_base_url": args.executor_base_url,
         "evaluator_base_url": args.evaluator_base_url,
-        "temperature": THINKING_SAMPLING["temperature"] if config.thinking else 0,
+        "temperature": executor_temperature(config),
         "thinking_enabled": config.thinking,
         "grader_method": "llm_equality_checker",
         "benchmark_label_field": "answer",

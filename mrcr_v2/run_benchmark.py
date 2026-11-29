@@ -9,10 +9,10 @@ import os
 from pathlib import Path
 import time
 
-from execution.client import THINKING_SAMPLING, call_chat_completion, with_thinking
+from execution.client import call_chat_completion, executor_temperature, with_thinking
 from mrcr_v2.dataset import (
-    DEFAULT_DATA_DIR, DEFAULT_MODEL, DEFAULT_REVISION, file_hash, load_prepared, load_tokenizer,
-    read_source, text_hash, tokenizer_metadata, validate_bounds,
+    DEFAULT_DATA_DIR, DEFAULT_MODEL, REVISIONS, file_hash, load_prepared, read_source, text_hash,
+    tokenizer_metadata, validate_bounds,
 )
 from mrcr_v2.prompting import PROMPT_VERSION
 from mrcr_v2.scoring import UPSTREAM_REVISION, score_prediction
@@ -20,7 +20,7 @@ from mrcr_v2.adapter import solver_task
 from execution.contracts import add_arguments, resolve_config
 from execution.pipeline import Pipeline
 from execution.artifacts import record_evaluation, finalize
-from execution.tokens import route as execution_route
+from execution.tokens import load_tokenizer, route as execution_route
 
 
 def _import_semantic_cache_system():
@@ -115,7 +115,7 @@ def run_benchmark(args, *, tokenizer_factory=load_tokenizer,
     data_dir = Path(args.data_dir)
     dataset_manifest, all_rows = load_prepared(data_dir)
     minimum, maximum = _validate_args(args, dataset_manifest)
-    tokenizer = tokenizer_factory(args.executor_model, args.tokenizer_revision)
+    tokenizer = tokenizer_factory(args.executor_model, args.tokenizer_revision or REVISIONS.get(args.executor_model))
     config = resolve_config(args, mode=args.mode, legacy_source_order=True,
                             executor_model=args.executor_model, max_input_tokens=args.max_input_tokens,
                             max_output_tokens=args.max_output_tokens, context_window_tokens=args.context_window_tokens)
@@ -188,7 +188,7 @@ def run_benchmark(args, *, tokenizer_factory=load_tokenizer,
         "child_tokens": args.child_tokens, "child_overlap_tokens": args.child_overlap_tokens,
         "retrieval_query": args.retrieval_query, "oracle": args.oracle,
         "executor_model": args.executor_model, "executor_base_url": args.executor_base_url,
-        "temperature": THINKING_SAMPLING["temperature"] if config.thinking else 0, "enable_thinking": config.thinking,
+        "temperature": executor_temperature(config), "enable_thinking": config.thinking,
         "answer_cache_enabled": config.cache_read or config.cache_write,
         "execution": config.metadata(),
         "reranker_enabled": config.rerank_top > 0, "knowledge_lookup_enabled": False,
@@ -303,7 +303,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--min-source-tokens", type=int)
     parser.add_argument("--max-source-tokens", type=int)
     parser.add_argument("--executor-model", default=DEFAULT_MODEL)
-    parser.add_argument("--tokenizer-revision", default=DEFAULT_REVISION)
+    parser.add_argument("--tokenizer-revision", help="Defaults to the commit pinned for the executor model")
     parser.add_argument("--executor-base-url", default=os.getenv("OPENAI_COMPAT_EXECUTOR_BASE_URL") or os.getenv("OPENAI_COMPAT_BASE_URL") or "http://127.0.0.1:8000/v1")
     parser.add_argument("--api-key-env", default=os.getenv("OPENAI_COMPAT_API_KEY_ENV", ""))
     parser.add_argument("--context-window-tokens", type=int, default=65536)

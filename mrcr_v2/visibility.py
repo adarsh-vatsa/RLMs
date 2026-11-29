@@ -19,10 +19,10 @@ from pathlib import Path
 
 from execution.pipeline import Pipeline
 from execution.results_table import mean, read_rows, window, write_table
-from execution.tokens import truncate_prompt
+from execution.tokens import load_tokenizer, truncate_prompt
 from mrcr_v2.adapter import solver_task
 from mrcr_v2.dataset import (
-    DEFAULT_DATA_DIR, DEFAULT_REVISION, file_hash, load_prepared, load_tokenizer, read_source, tokenizer_metadata,
+    DEFAULT_DATA_DIR, REVISIONS, file_hash, load_prepared, read_source, tokenizer_metadata,
 )
 from mrcr_v2.oracle import needle_spans
 from mrcr_v2.results_table import label, size_label
@@ -73,7 +73,7 @@ def summarize(suite, data_dir, *, tokenizer_factory=load_tokenizer, modes=("dire
                 spans[record["case_id"]] = needle_spans(body, row["question"], row["answer"], row["num_relevant"])
             needles, target = spans[record["case_id"]]
             if tokenizer is None and record["route"] not in {"direct_fit", "dense_child_packed"}:
-                tokenizer = tokenizer_factory(manifest["executor_model"], DEFAULT_REVISION)
+                tokenizer = tokenizer_factory(manifest["executor_model"], REVISIONS.get(manifest["executor_model"]))
                 if tokenizer_metadata(tokenizer, manifest["executor_model"]) != dataset["tokenizer"]:
                     raise ValueError("This tokenizer differs from the one the runs used; run where the suite ran")
             shown = visible(record, manifest, prefix, body, row["question"], needles, tokenizer)

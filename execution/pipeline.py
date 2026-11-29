@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import time
 
-from execution.client import THINKING_SAMPLING, call_with_retries
+from execution.client import call_with_retries, executor_temperature, thinking_request
 from execution.contracts import Config, Task, fingerprint
 from execution.packing import pack
 from execution.retrieval import (document_floor, expand_neighbors, index_documents, lexical_index,
@@ -30,9 +30,9 @@ class Pipeline:
         if self.output_dir:
             self.output_dir.mkdir(parents=True, exist_ok=True)
             metadata = {**config.metadata(), "executor_tokenizer": self.tokenizer_identity,
-                        "temperature": THINKING_SAMPLING["temperature"] if config.thinking else 0,
-                        "enable_thinking": config.thinking,
-                        **({"sampling": THINKING_SAMPLING} if config.thinking else {})}
+                        "temperature": executor_temperature(config), "enable_thinking": config.thinking,
+                        **({"thinking_request": thinking_request(config.executor_model, config.reasoning_effort)}
+                           if config.thinking else {})}
             (self.output_dir / "execution_manifest.json").write_text(json.dumps(metadata, indent=2) + "\n")
 
     def backend(self):

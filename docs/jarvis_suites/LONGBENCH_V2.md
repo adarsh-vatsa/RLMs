@@ -7,7 +7,7 @@ input tokens, which leaves 8 tokens for the answer letter.
 | | |
 | --- | --- |
 | Name in commands | `longbench` |
-| Questions per run | 221: every original question whose full prompt exceeds the 64K budget but fits the executor's 262K window, so each has a full-context reference |
+| Questions per run | 221: every original question whose full prompt, in Qwen3.6's tokens, exceeds the 64K budget but fits the executor's 262K window, so each has a full-context reference. They are listed in `benchmark_data/long_bench_v2/workshop_source_ids.txt`, so every model answers the same questions |
 | Runs | 24, plus 3 upgraded-recipe runs later |
 | Time | about 7 hours, plus about 1.7 hours for the recipe runs |
 | Scoring | the answer letter (A to D) is checked against the key during the run; no grader |

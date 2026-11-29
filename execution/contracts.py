@@ -61,6 +61,7 @@ class Config:
     max_retries: int = 5
     thinking: bool = False
     sampling_seed: int = 1
+    reasoning_effort: str = ""
     no_context: bool = False
 
     def __post_init__(self):
@@ -74,6 +75,8 @@ class Config:
             raise ValueError("The input budget must leave room for output in the context window")
         if self.no_context and self.mode != "direct":
             raise ValueError("No-context runs use direct mode")
+        if self.reasoning_effort and not self.thinking:
+            raise ValueError("A reasoning effort requires thinking")
         if self.child_tokens <= 0 or not 0 <= self.child_overlap_tokens < self.child_tokens:
             raise ValueError("Require child tokens > overlap >= 0")
         if self.direct_overflow not in {"unsupported", "middle", "middle-marked", "head", "error"}:
@@ -130,6 +133,8 @@ def add_arguments(parser):
                         help="Let the executor think, sampling with a seed per question")
     parser.add_argument("--sampling-seed", type=int, default=1,
                         help="Mixed into each question's seed when thinking; a repeat run takes another value")
+    parser.add_argument("--reasoning-effort", choices=("low", "high"), default="",
+                        help="DeepSeek-V4's thinking level, in DeepSeek-V4-Flash-0731's names")
     parser.add_argument("--no-context", action="store_true",
                         help="Send the prompt with no source text: what the model answers without the documents")
     parser.add_argument("--cache-verifier-model")
@@ -164,5 +169,5 @@ def resolve_config(args, *, mode, legacy_cache=False, legacy_source_order=False,
         evidence_selection=args.evidence_selection, selection_seed=args.selection_seed,
         neighbor_children=args.neighbor_children, document_floor=args.document_floor, packing=args.packing,
         max_retries=getattr(args, "max_retries", 1), thinking=args.thinking, sampling_seed=args.sampling_seed,
-        no_context=args.no_context, **budgets,
+        reasoning_effort=args.reasoning_effort, no_context=args.no_context, **budgets,
     )

@@ -11,6 +11,7 @@ import unittest
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
+QUESTIONS = Path("benchmark_data/long_bench_v2/workshop_source_ids.txt")
 
 
 class LinuxLauncherTests(unittest.TestCase):
@@ -22,6 +23,11 @@ class LinuxLauncherTests(unittest.TestCase):
         environment.update(env or {})
         return subprocess.run(["bash", str(linux / script), *args],
             cwd=cwd or REPO, env=environment, capture_output=True, text=True)
+
+    def copy_questions(self, root):
+        """The LongBench-v2 suite reads its question list from the repository it runs in."""
+        (root / QUESTIONS).parent.mkdir(parents=True)
+        shutil.copy(REPO / QUESTIONS, root / QUESTIONS)
 
     def command(self, result):
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -289,9 +295,12 @@ class LinuxLauncherTests(unittest.TestCase):
         self.assertEqual(len(runs), 28)
         self.assertTrue(runs["S_no_context"][1].no_context)
         self.assertEqual([runs[f"S_random{seed}"][1].selection_seed for seed in range(3)], [0, 1, 2])
-        self.assertEqual({(args.output_dir, args.min_source_tokens, args.max_source_tokens, args.fail_fast,
+        questions = (REPO / QUESTIONS).read_text().split()
+        self.assertEqual(len(questions), 221)
+        self.assertEqual({(args.output_dir, args.source_ids, args.min_source_tokens, args.max_source_tokens, args.fail_fast,
                            args.execution_profile, args.row_types) for _, args in runs.values()},
-                         {(Path("benchmark_artifacts/longbench_v2/suites/S"), 65529, 262136, True, "common", "original")})
+                         {(Path("benchmark_artifacts/longbench_v2/suites/S"), ",".join(questions), None, None, True, "common",
+                           "original")})
         module, full = runs["S_full"]
         self.assertEqual((module, full.max_input_tokens, full.max_output_tokens), ("long_bench_v2.run_api_benchmark", 262136, 8))
         module, middle = runs["S_middle"]
@@ -385,6 +394,7 @@ class LinuxLauncherTests(unittest.TestCase):
             root = Path(temporary)
             shutil.copytree(REPO / "linux", root / "linux")
             shutil.copytree(REPO / "jarvis", root / "jarvis")
+            self.copy_questions(root)
             suite = root / "benchmark_artifacts/aa_lcr/suites/20261029"
             for run, node in (("hybrid/20261029_upgraded", "g202"), ("regrades/gpt-5.6-luna/hybrid/20261029_upgraded", "g202"),
                               ("hybrid/20261029_upgraded_32k", "g101")):
@@ -497,11 +507,87 @@ class LinuxLauncherTests(unittest.TestCase):
             self.assertIn("--dependency=after:42", client[0])
             self.assertEqual(client[1], "bash jarvis/thinking_runs.sh job T mrcr")
 
+    def test_deepseek_runs_preview_the_planned_runs_with_and_without_thinking(self):
+        parsers = {module: importlib.import_module(module).build_arg_parser() for module in (
+            "aa_lcr.run_benchmark", "mrcr_v2.run_benchmark", "long_bench_v2.run_api_benchmark",
+            "long_bench_v2.run_benchmark")}
+
+        def runs(env):
+            result = self.launch("deepseek_runs.sh", "D", "aa_lcr,mrcr,longbench", linux=REPO / "jarvis", env=env)
+            return {(command[2].split(".")[0], args.run_id): args for command in self.suite_commands(result)
+                    if command[2] in parsers for args in [parsers[command[2]].parse_args(command[3:])]}
+
+        thinking = runs({"THINKING": "1", "THINKING_ALLOWANCE": "393216", "REASONING_EFFORT": "high"})
+        off = runs({"THINKING": "", "THINKING_ALLOWANCE": "", "REASONING_EFFORT": ""})
+        for planned in (thinking, off):
+            self.assertEqual([name for benchmark, name in planned if benchmark == "aa_lcr"][7:11],
+                             ["D_middle_repeat2", "D_middle_repeat3", "D_upgraded_repeat2", "D_upgraded_repeat3"])
+            self.assertEqual(len(planned), 33)
+            self.assertEqual({getattr(args, "executor_model", None) or args.api_model for args in planned.values()},
+                             {"deepseek-ai/DeepSeek-V4-Flash-0731"})
+            self.assertEqual({args.data_dir for (benchmark, _), args in planned.items() if benchmark == "mrcr_v2"},
+                             {Path("benchmark_data/mrcr_v2_4needle_100k_1200k_deepseek_v4")})
+            self.assertEqual({len(args.source_ids.split(",")) for (benchmark, _), args in planned.items()
+                              if benchmark == "long_bench_v2"}, {221})
+        # Thinking: the whole 1M window, the allowance on top of each budget, and time to write all of it.
+        self.assertEqual({(args.thinking, args.reasoning_effort, args.context_window_tokens, args.max_output_tokens,
+                           args.request_timeout_seconds) for args in thinking.values()},
+                         {(True, "high", 1048576, 393216, 393216 // 50)})
+        self.assertEqual(thinking["aa_lcr", "D_full"].max_input_tokens, 258048)
+        self.assertEqual({(args.thinking, args.reasoning_effort, args.request_timeout_seconds) for args in off.values()},
+                         {(False, "", 1800)})
+        self.assertEqual([off["aa_lcr", f"D_{name}"].sampling_seed for name in ("middle", "middle_repeat2",
+                          "upgraded_repeat3")], [1, 2, 3])
+        for env in ({"THINKING": "1", "THINKING_ALLOWANCE": "393216"},
+                    {"THINKING": "1", "THINKING_ALLOWANCE": "393216", "REASONING_EFFORT": "max"},
+                    {"THINKING": "1", "REASONING_EFFORT": "low"}, {"REASONING_EFFORT": "low"}, {"THINKING": "yes"}):
+            with self.subTest(env=env):
+                refused = self.launch("deepseek_runs.sh", "D", "mrcr", linux=REPO / "jarvis",
+                                      env={"THINKING": "", "THINKING_ALLOWANCE": "", "REASONING_EFFORT": "", **env})
+                self.assertNotEqual(refused.returncode, 0)
+                self.assertIn("[DEEPSEEK] ERROR", refused.stderr)
+
+    def test_deepseek_runs_check_the_toolchain_and_submit_an_h200_executor(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            shutil.copytree(REPO / "linux", root / "linux")
+            shutil.copytree(REPO / "jarvis", root / "jarvis")
+            (root / "bin").mkdir()
+            (root / "bin/sbatch").write_text("#!/usr/bin/env bash\n"
+                f"printf '%s|%s|%s|%s|%s\\n' \"$*\" \"${{CLIENT_CMD:-}}\" \"${{EXECUTOR_MAX_MODEL_LEN:-}}\" "
+                f"\"${{EXECUTOR_MIN_LOCAL_FREE_GB:-}}\" \"${{VLLM_EXTRA_ARGS:-}}\" >> {root}/submitted\n"
+                "echo 'Submitted batch job 42'\n")
+            (root / "bin/gcc").write_text("#!/usr/bin/env bash\necho 13.1.0\n")
+            for tool in ("sbatch", "gcc"):
+                (root / "bin" / tool).chmod(0o755)
+
+            def submit(benchmarks, cuda):
+                (root / "bin/nvcc").write_text(f"#!/usr/bin/env bash\necho 'Cuda compilation tools, release {cuda}'\n")
+                (root / "bin/nvcc").chmod(0o755)
+                return self.launch("deepseek_runs.sh", "T", benchmarks, linux=root / "jarvis", cwd=root, env={
+                    "DRY_RUN": "0", "PATH": f"{root / 'bin'}:{os.environ['PATH']}", "PROJECT_LOG_DIR": str(root / "logs"),
+                    "JARVIS_LOAD_DOTENV": "0", "SLURM_JOB_ID": "", "EXECUTOR_PARTITION": "gpu-l40s", "THINKING": "1",
+                    "THINKING_ALLOWANCE": "393216", "REASONING_EFFORT": "low"})
+
+            self.assertIn("module load gcc/13.1.0 cuda13.0/toolkit/13.0.2", submit("aa_lcr", "12.8, V12.8.93").stderr)
+            self.assertIn("prepare it first", submit("mrcr", "13.0, V13.0.88").stderr)
+            self.assertFalse((root / "submitted").exists())
+            result = submit("aa_lcr", "13.0, V13.0.88")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            executor, client = [line.split("|") for line in (root / "submitted").read_text().splitlines()]
+            for expected in ("--partition=gpu-h200", "--gres=gpu:h200:4", "--nodelist=g213", "--mem=400G", "--time=24:00:00"):
+                self.assertIn(expected, executor[0])
+            self.assertEqual(executor[2:4], ["1048576", "20"])
+            self.assertIn("--tokenizer-mode deepseek_v4 --reasoning-parser deepseek_v4 --max-num-seqs 1", executor[4])
+            self.assertIn("--dependency=after:42", client[0])
+            self.assertEqual(client[1], "bash jarvis/deepseek_runs.sh job T aa_lcr")
+
     def test_parity_runs_preview_lists_only_the_new_runs_and_skips_finished_ones(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             shutil.copytree(REPO / "linux", root / "linux")
             shutil.copytree(REPO / "jarvis", root / "jarvis")
+            self.copy_questions(root)
             done = root / "benchmark_artifacts/mrcr_v2/suites/20261029/hybrid/20261029_random1"
             done.mkdir(parents=True)
             (done / "manifest.json").write_text(json.dumps({"status": "complete"}, indent=2))
@@ -563,6 +649,7 @@ class LinuxLauncherTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             shutil.copytree(REPO / "linux", root / "linux")
+            self.copy_questions(root)
             suite = root / "benchmark_artifacts/longbench_v2/suites/S"
             (suite / "longbench_v2_api/S_middle").mkdir(parents=True)
             (suite / "longbench_v2_api/S_middle/manifest.json").write_text("{}")

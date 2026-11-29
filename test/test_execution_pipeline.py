@@ -201,6 +201,55 @@ class SharedExecutionTests(unittest.TestCase):
         self.assertNotEqual(seed("q2"), seed("q1"))
         self.assertNotEqual(seed("q1", sampling_seed=2), seed("q1"))
 
+    def test_deepseek_thinks_at_a_named_effort_with_its_cards_sampling(self):
+        from execution.client import thinking_request, with_thinking
+        deepseek = "deepseek-ai/DeepSeek-V4-Flash-0731"
+        body = {"temperature": 0, "chat_template_kwargs": {"enable_thinking": False}}
+        # vLLM 0.26.0 writes 0731's high instruction for "max" and none for any other name.
+        for effort, sent in (("low", "low"), ("high", "max")):
+            settings = config(thinking=True, executor_model=deepseek, reasoning_effort=effort)
+            request = with_thinking(body, settings, "q1")
+            self.assertEqual(request["chat_template_kwargs"], {"enable_thinking": True, "reasoning_effort": sent})
+            self.assertEqual((request["temperature"], request["top_p"], "top_k" in request), (1.0, 1.0, False))
+            with tempfile.TemporaryDirectory() as temporary:
+                Pipeline(settings, FakeTokenizer(), None, output_dir=temporary)
+                manifest = json.loads((Path(temporary) / "execution_manifest.json").read_text())
+            self.assertEqual((manifest["temperature"], manifest["reasoning_effort"]), (1.0, effort))
+            self.assertEqual(manifest["thinking_request"]["chat_template_kwargs"]["reasoning_effort"], sent)
+        self.assertIs(with_thinking(body, config(executor_model=deepseek), "q1"), body)
+        with self.assertRaisesRegex(ValueError, "low or high"):
+            thinking_request(deepseek)
+        with self.assertRaisesRegex(ValueError, "no reasoning effort"):
+            thinking_request("Qwen/Qwen3.6-35B-A3B", "high")
+        with self.assertRaisesRegex(ValueError, "requires thinking"):
+            config(executor_model=deepseek, reasoning_effort="low")
+
+    def test_deepseek_v4_prompts_are_counted_as_vllm_renders_them_with_thinking_off(self):
+        from tokenizers import Tokenizer, models, pre_tokenizers
+        from transformers import PreTrainedTokenizerFast
+        from execution.tokens import DEEPSEEK_V4_CHAT_TEMPLATE, load_tokenizer
+        backend = Tokenizer(models.WordLevel({"[UNK]": 0}, unk_token="[UNK]"))
+        backend.pre_tokenizer = pre_tokenizers.Whitespace()
+        tokenizer = PreTrainedTokenizerFast(tokenizer_object=backend, bos_token="<｜begin▁of▁sentence｜>",
+            unk_token="[UNK]", additional_special_tokens=["<｜User｜>", "<｜Assistant｜>", "</think>"])
+        with patch("transformers.AutoTokenizer.from_pretrained", return_value=tokenizer) as loader:
+            self.assertEqual(load_tokenizer("deepseek-ai/DeepSeek-V4-Flash-0731", "abc").chat_template,
+                             DEEPSEEK_V4_CHAT_TEMPLATE)
+        loader.assert_called_once_with("deepseek-ai/DeepSeek-V4-Flash-0731", revision="abc", trust_remote_code=True)
+        # vLLM 0.26.0's deepseek_v4 rendering in chat mode, for the two prompt shapes the benchmarks send.
+        render = lambda messages: tokenizer.apply_chat_template(messages, add_generation_prompt=True, tokenize=False,
+                                                                enable_thinking=False)
+        self.assertEqual(render([{"role": "user", "content": "Q"}]),
+                         "<｜begin▁of▁sentence｜><｜User｜>Q<｜Assistant｜></think>")
+        self.assertEqual(render([{"role": "system", "content": "S"}, {"role": "user", "content": "Q"}]),
+                         "<｜begin▁of▁sentence｜>S<｜User｜>Q<｜Assistant｜></think>")
+        self.assertEqual(chat_token_count(tokenizer, [{"role": "user", "content": "a b"}]), 6)
+        with self.assertRaisesRegex(Exception, "Only system and user"):
+            render([{"role": "assistant", "content": "A"}])
+        other = types.SimpleNamespace(chat_template="qwen")
+        with patch("transformers.AutoTokenizer.from_pretrained", return_value=other):
+            self.assertEqual(load_tokenizer("Qwen/Qwen3.6-35B-A3B").chat_template, "qwen")
+
     def test_output_is_capped_at_what_the_prompt_leaves_and_reasoning_is_kept(self):
         calls = []
 

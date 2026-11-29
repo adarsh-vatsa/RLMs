@@ -262,6 +262,27 @@ class MRCRTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "No MRCR examples"):
             self.execute(self.run_args(data_dir, extra=["--min-source-tokens", "999999"]))
 
+    def test_each_executor_loads_its_pinned_tokenizer_revision(self):
+        from mrcr_v2.dataset import REVISIONS
+        loaded = []
+
+        def factory(model, revision=None):
+            loaded.append((model, revision))
+            return FakeTokenizer()
+        path = self.root / "rows.csv"
+        write_csv(path, [example()])
+        for model in REVISIONS:
+            data_dir = self.root / model.split("/")[0]
+            prepare_dataset(prepare_parser().parse_args([
+                "--input-csv", str(path), "--data-dir", str(data_dir), "--executor-model", model,
+                "--min-source-tokens", "1", "--max-source-tokens", "1000000"]), tokenizer_factory=factory)
+            run_benchmark(self.run_args(data_dir, extra=["--executor-model", model, "--preflight-only"]),
+                          tokenizer_factory=factory)
+        self.assertEqual(loaded, [(model, revision) for model, revision in REVISIONS.items() for _ in range(2)])
+        run_benchmark(self.run_args(self.root / "Qwen", extra=["--tokenizer-revision", "main", "--preflight-only"]),
+                      tokenizer_factory=factory)
+        self.assertEqual(loaded[-1], ("Qwen/Qwen3.6-35B-A3B", "main"))
+
     def test_changed_source_or_questions_rejected(self):
         data_dir, _ = self.prepare()
         _, rows = load_prepared(data_dir)

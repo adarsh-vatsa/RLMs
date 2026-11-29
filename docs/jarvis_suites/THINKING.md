@@ -76,10 +76,15 @@ AA_LCR_ONLY=full,middle,upgraded MRCR_ONLY=middle_128k,upgraded_128k LONGBENCH_O
 ## 2. Full runs
 
 Two commands, one per node, with the same suite ID; submit both at once. Each benchmark's
-runs stay on one node, so the comparisons within a benchmark share a node. At the pilot's
-time per question and the conditions' prompt lengths, LongBench-v2 takes about 17 hours
-on g101, and AA-LCR (about 9) and MRCR (about 10) take about 20 on g102 with grading, so
-each fits in one 24-hour job if the other conditions reason about as long as the pilot's.
+thinking runs stay on one node, so the comparisons between them share a node; those with
+thinking off cross nodes on AA-LCR and on part of MRCR (section 3). At the pilot's time
+per question and the conditions' prompt lengths, LongBench-v2 was expected to take about
+17 hours on g101, and AA-LCR (about 9) and MRCR (about 10) about 20 on g102 with grading.
+Both took longer. g101 reached its 24-hour limit with eight of LongBench-v2's nine
+conditions done and was resumed for the last one. On g102, AA-LCR and its grading filled
+about the first 10½ hours of the job, and MRCR's first seven runs took 13½ (`oracle_64k`
+alone took 1h07m). The job reached its 24-hour limit 1h22m into `middle_32k` and was
+resumed to run MRCR's last two conditions.
 
 First check that no pilot setting is left in the shell. This should print nothing; a
 leftover `MAX_ROWS` would make 20-question runs, which the suite would then skip as
@@ -106,7 +111,9 @@ EXECUTOR_NODE=g102 THINKING_ALLOWANCE=81920 \
   the same command again; the job log prints it after `Resume or repeat with:`. Finished
   runs and grades are skipped. A run counts as finished only once every question has an
   answer, since each run stops at its first failed request, so the run that was cut off
-  starts again from its first question.
+  starts again from its first question. When only a few runs are left, put
+  `THINKING_TIME=12:00:00` (or less) in front of the command: Slurm can start shorter
+  jobs sooner.
 - Do not `git pull` while a suite job is running: each run reads the code as it starts.
   A pull while both jobs are pending is safe.
 - A resumed job moves the folder of each unfinished run or grade aside, to
@@ -176,16 +183,23 @@ EOF
   the same node; AA-LCR and MRCR ran on g102, so they also test a rerun on another node.
   Identical reasoning is the stronger test, since the same short answer can follow
   different reasoning. If the reruns differ, report the runs as single samples without a
-  reproducibility claim; the comparisons do not depend on it, since each benchmark ran on
-  one node.
+  reproducibility claim; the comparisons between thinking runs do not depend on it, since
+  each benchmark's ran on one node.
+- **Thinking on against off** shares a node on LongBench-v2 (g101) and MRCR's `middle`
+  runs (g102). It crosses from g101 to g102 on the rest: all of AA-LCR, and MRCR's
+  `oracle`, `upgraded` and `bm25_recipe` runs. On MRCR the two nodes gave the same greedy
+  answers byte for byte, on all 120 questions; AA-LCR has never run on g102, so its pilot
+  questions decide. If they repeat, the nodes compute alike on AA-LCR too. If not, treat
+  AA-LCR's differences between thinking on and off of about 5 points or less as noise, as
+  between g202 and g101.
 - **Past 32,768 and at the cap** give the allowance hits by policy for the paper.
 
 ## 4. No-context runs without thinking
 
 Qwen3.6 with thinking off needs only the two no-context runs, added to suite `20261029`.
-Run them once g101 or g102 is free; the two give the same greedy answers byte for byte.
-Start an executor as in [EXECUTOR.md](EXECUTOR.md) with `EXECUTOR_NODE=g101` (or `g102`),
-point the suites at it and record its setup (steps 2–4), then:
+Run them on g101, where every other thinking-off run of both benchmarks ran, once it is
+free. Start an executor as in [EXECUTOR.md](EXECUTOR.md) with `EXECUTOR_NODE=g101`, point
+the suites at it and record its setup (steps 2–4), then:
 
 ```bash
 ONLY=no_context bash adarsh-rlms/jarvis/run_suite.sh aa_lcr 20261029

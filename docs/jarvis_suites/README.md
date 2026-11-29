@@ -25,6 +25,8 @@ ends by writing a results table.
    benchmarks, in one command.
 8. [THINKING.md](THINKING.md): Qwen3.6 with thinking on, one command per node,
    and the no-context runs.
+9. [DEEPSEEK.md](DEEPSEEK.md): DeepSeek-V4-Flash-0731 on an H200 node, with
+   thinking and without, one command per configuration.
 
 | Suite        | Name in commands | Questions per run          | Runs now (+ later) | Time   | Scoring                                                  |
 | ------------ | ---------------- | -------------------------- | ------------------ | ------ | -------------------------------------------------------- |
