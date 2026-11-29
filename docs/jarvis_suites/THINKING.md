@@ -67,13 +67,14 @@ AA_LCR_ONLY=full,middle,upgraded MRCR_ONLY=middle_128k,upgraded_128k LONGBENCH_O
   with an answer.
 - The allowance stays at 81,920. One answer went past 32,768 (35,590 tokens, on
   LongBench-v2 `upgraded`), which the smaller cap would have cut off and scored zero; the
-  larger cap costs time only on the answers that need it.
+  larger cap costs time only on the answers that need it. That answer was wrong, so it
+  scored zero either way (section 3).
 - Every question's prompt matched its thinking-off run in suite `20261029`, in length and
   evidence.
 - The full runs ask every pilot question again, with the same seed and the same allowance,
   so they also show whether a seeded run repeats itself (section 3).
 
-## 2. Full runs
+## 2. Full runs (done 2026-11-29)
 
 Two commands, one per node, with the same suite ID; submit both at once. Each benchmark's
 thinking runs stay on one node, so the comparisons between them share a node; those with
@@ -193,6 +194,41 @@ EOF
   AA-LCR's differences between thinking on and off of about 5 points or less as noise, as
   between g202 and g101.
 - **Past 32,768 and at the cap** give the allowance hits by policy for the paper.
+
+Results, 2026-11-29, on the suite as pushed in `8e8b37a`; accuracy with thinking against
+without is in [extension_todo.md](../extension_todo.md#qwen-with-thinking-results-2026-11-29).
+
+- Every run answered all its questions, with no retried requests or API errors; both
+  graders graded every answer of the 15 AA-LCR runs, and no `.incomplete-*` folder was
+  left.
+- **Prompts** matched on every question of the 31 runs that have a thinking-off
+  counterpart; the two `no_context` runs get theirs in section 4. The server's prompts
+  were 2 tokens shorter than the counts on all 4,569 questions: the counts are made with
+  thinking off, whose prompt ends with an empty think block, and thinking on opens one.
+- **Pilot questions** repeated in full, answers and reasoning texts, in all seven pilot
+  runs: 20 of 20 on AA-LCR and LongBench-v2 and 12 of 12 on MRCR. A seeded rerun repeats
+  on one node (LongBench-v2, g101) and from g101 to g102 (AA-LCR and MRCR), so the two
+  nodes compute alike on AA-LCR too, and its differences between thinking on and off need
+  no allowance for node noise. A sampled run still varies with its seed: AA-LCR's repeats
+  spread by up to 6 points.
+- **Reasoning**, median per run: 2,161 to 2,868 tokens on AA-LCR (481 without context),
+  1,508 to 2,010 on LongBench-v2 and 3,024 to 4,639 on MRCR. A cut-off answer counts its
+  whole allowance as reasoning, so the means run higher, up to 10,420 on MRCR
+  `middle_64k` (4,622 without its 9 cut-off answers). Give medians, or means without the
+  cut-off answers.
+- **Allowance hits**: 74 of the 4,569 answers reached the cap: 4 on AA-LCR, all under
+  middle truncation; 22 on MRCR, 20 of them under middle truncation; and 48 on
+  LongBench-v2, 4 to 8 in every run. All but one stopped at 81,920, and one LongBench-v2
+  `full` answer at the 60,900 tokens its window left. 70 were repeating a phrase or
+  passage, of 3 to 2,838 characters, when cut off. The other four, all on LongBench-v2,
+  were two lists that never closed (words; one identifier after another from a table)
+  and two that kept circling the same few hypotheses. Only one answer went past 32,768
+  and finished, the pilot's 35,590-token LongBench-v2 `upgraded` answer again, wrong in
+  both runs, so 32,768 would have given every run the same scores. The cut-off requests
+  took 12.1 of the 41.5 hours of generation, and 60% of their tokens came after 32,768.
+- A cut-off answer is empty. Luna grades it incorrect, MRCR scores it 0, and on
+  LongBench-v2 each run's invalid answers are exactly its cut-off ones, so the A–D
+  constraint applies after the reasoning.
 
 ## 4. No-context runs without thinking
 
