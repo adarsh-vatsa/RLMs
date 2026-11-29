@@ -33,3 +33,4 @@
 | upgraded_80k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 81,920 | 74% | 77,779 | 100% | 0 | 62.0% | 62/100 | 21 | 5 | 0.002 | 100% | 525 | 1 | 0 | 7.6 | 0.8 | 1 | 16 |
 | ladder1 | fusion, 1024-token chunks | 65,536 | 58% | 60,982 | 97% | 18 | 55.0% | 55/100 | 22 | 8 | 0.016 | 99% | 583 | 3 | 0 | 6.8 | 0.3 | 1 | 14 |
 | ladder2 | fusion, 1024-token chunks, 1 neighbour each side | 65,536 | 58% | 60,473 | 94% | 24 | 66.0% | 66/100 | 31 | 6 | 0.000 | 99% | 518 | 0 | 0 | 6.4 | 0.3 | 1 | 13 |
+| no_context | no context | 65,536 | 0% | 83 |  |  | 1.0% | 1/100 | 0 | 40 | 0.000 |  | 76 | 0 | 0 | 0.5 |  |  | 1 |

@@ -1,0 +1,97 @@
+{
+  "selected_count": 221,
+  "supported_count": 221,
+  "supported_fraction": 1.0,
+  "status_counts": {
+    "ok": 221
+  },
+  "grading_pending_count": 0,
+  "quality": {
+    "accuracy": 0.3212669683257919
+  },
+  "input_tokens": 82228,
+  "output_tokens": 442,
+  "verifier_input_tokens": 0,
+  "verifier_output_tokens": 0,
+  "attempts": 221,
+  "verifier_attempts": 0,
+  "ingest_ms": 0.0,
+  "retrieval_ms": 0.0,
+  "packing_ms": 0.0,
+  "generation_ms": 16405.886272899806,
+  "cache_verification_ms": 0.0,
+  "denominator": "supported selected examples; execution failures score zero; unresolved grading is incomplete",
+  "by_route": {
+    "no_context": {
+      "selected_count": 221,
+      "supported_count": 221,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 221
+      },
+      "grading_pending_count": 0,
+      "quality": {
+        "accuracy": 0.3212669683257919
+      },
+      "input_tokens": 82228,
+      "output_tokens": 442,
+      "verifier_input_tokens": 0,
+      "verifier_output_tokens": 0,
+      "attempts": 221,
+      "verifier_attempts": 0,
+      "ingest_ms": 0.0,
+      "retrieval_ms": 0.0,
+      "packing_ms": 0.0,
+      "generation_ms": 16405.886272899806,
+      "cache_verification_ms": 0.0
+    }
+  },
+  "by_source_band": {
+    "[131072,262144)": {
+      "selected_count": 106,
+      "supported_count": 106,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 106
+      },
+      "grading_pending_count": 0,
+      "quality": {
+        "accuracy": 0.3490566037735849
+      },
+      "input_tokens": 40714,
+      "output_tokens": 212,
+      "verifier_input_tokens": 0,
+      "verifier_output_tokens": 0,
+      "attempts": 106,
+      "verifier_attempts": 0,
+      "ingest_ms": 0.0,
+      "retrieval_ms": 0.0,
+      "packing_ms": 0.0,
+      "generation_ms": 7870.285846292973,
+      "cache_verification_ms": 0.0
+    },
+    "[65536,131072)": {
+      "selected_count": 115,
+      "supported_count": 115,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 115
+      },
+      "grading_pending_count": 0,
+      "quality": {
+        "accuracy": 0.2956521739130435
+      },
+      "input_tokens": 41514,
+      "output_tokens": 230,
+      "verifier_input_tokens": 0,
+      "verifier_output_tokens": 0,
+      "attempts": 115,
+      "verifier_attempts": 0,
+      "ingest_ms": 0.0,
+      "retrieval_ms": 0.0,
+      "packing_ms": 0.0,
+      "generation_ms": 8535.600426606834,
+      "cache_verification_ms": 0.0
+    }
+  }
+}

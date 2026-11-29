@@ -164,3 +164,9 @@
 | bm25_recipe_128k | bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 131,072 | Long-dialogue History Understanding | 20 | 40.0% | 8 |
 | bm25_recipe_128k | bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 131,072 | Multi-Document QA | 46 | 47.8% | 22 |
 | bm25_recipe_128k | bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 131,072 | Single-Document QA | 82 | 41.5% | 34 |
+| no_context | no context | 65,536 | Code Repository Understanding | 12 | 8.3% | 1 |
+| no_context | no context | 65,536 | Long In-context Learning | 44 | 31.8% | 14 |
+| no_context | no context | 65,536 | Long Structured Data Understanding | 17 | 23.5% | 4 |
+| no_context | no context | 65,536 | Long-dialogue History Understanding | 20 | 35.0% | 7 |
+| no_context | no context | 65,536 | Multi-Document QA | 46 | 39.1% | 18 |
+| no_context | no context | 65,536 | Single-Document QA | 82 | 32.9% | 27 |

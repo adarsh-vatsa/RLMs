@@ -29,3 +29,4 @@
 | bm25_recipe | bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 221 | 54% | 65,503 | 49.8% | 110/221 | 28 | 8 | 0.001 | 0 | 0 | 3.5 | 1.4 |  | 21 |
 | bm25_recipe_32k | bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 32,768 | 221 | 27% | 32,732 | 48.0% | 106/221 | 35 | 15 | 0.007 | 0 | 0 | 1.6 | 1.1 |  | 12 |
 | bm25_recipe_128k | bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 131,072 | 221 | 89% | 114,250 | 47.5% | 105/221 | 8 | 2 | 0.109 | 0 | 0 | 6.7 | 0.7 |  | 30 |
+| no_context | no context | 65,536 | 221 | 0% | 372 | 32.1% | 71/221 | 32 | 51 | 0.048 | 0 | 0 | 0.1 |  |  | 1 |
