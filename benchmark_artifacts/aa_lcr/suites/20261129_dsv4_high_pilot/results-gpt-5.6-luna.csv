@@ -1,0 +1,4 @@
+condition,policy,window,prompt kept,input tokens,documents covered,questions missing a document,accuracy,correct,gained vs middle,lost vs middle,p vs middle,agreement with DeepSeek-V4-Flash-0731,output tokens,reasoning tokens,output limit hit,retried requests,generation s/question,retrieval + packing s/question,embedding minutes,run minutes
+full,full prompt,262144,1.0,82966.9,,,0.85,17/20,,,,1.0,3333.9,3284.0,0,0,31.4754,,,11
+middle,truncation: middle,65536,0.7578,61439.85,,,0.6,12/20,,,,1.0,6754.85,6714.4,0,0,59.3939,,,20
+upgraded,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,0.7573,61400.8,1.0,0,0.85,17/20,6,1,0.125,1.0,3478.0,3424.4,0,0,32.5504,0.6358,0,11

@@ -1,0 +1,13 @@
+[MRCR] 1/12 middle_truncated ok score=0.9643449419568823
+[MRCR] 2/12 middle_truncated ok score=0.03690036900369004
+[MRCR] 3/12 middle_truncated ok score=1.0
+[MRCR] 4/12 middle_truncated ok score=0.029718693284936478
+[MRCR] 5/12 middle_truncated ok score=1.0
+[MRCR] 6/12 middle_truncated ok score=0.033216783216783216
+[MRCR] 7/12 middle_truncated ok score=0.039317858834675506
+[MRCR] 8/12 middle_truncated ok score=0.02486559139784946
+[MRCR] 9/12 middle_truncated ok score=0.02803328953131844
+[MRCR] 10/12 middle_truncated ok score=0.025008336112037347
+[MRCR] 11/12 middle_truncated ok score=0.021618771421038754
+[MRCR] 12/12 middle_truncated ok score=0.00835291046724093
+[MRCR] Results: benchmark_artifacts/mrcr_v2/suites/20261129_dsv4_high_pilot/direct/20261129_dsv4_high_pilot_middle_128k

@@ -1,0 +1,46 @@
+{
+  "pipeline_version": "shared_direct_hybrid_v1",
+  "mode": "hybrid",
+  "max_input_tokens": 61440,
+  "max_output_tokens": 393216,
+  "context_window_tokens": 1048576,
+  "executor_model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "profile": "common",
+  "direct_overflow": "unsupported",
+  "evidence_order": "source",
+  "merge_overlaps": true,
+  "exact_offsets": true,
+  "child_tokens": 1024,
+  "child_overlap_tokens": 128,
+  "cache_read": false,
+  "cache_write": false,
+  "cache_matching": "semantic",
+  "rerank_top": 0,
+  "evidence_selection": "fusion",
+  "selection_seed": 0,
+  "neighbor_children": 1,
+  "document_floor": true,
+  "packing": "fill",
+  "max_retries": 5,
+  "thinking": true,
+  "sampling_seed": 1,
+  "reasoning_effort": "high",
+  "no_context": false,
+  "config_sha256": "cb957fade5308ea4eb4ce56c35646e36c37c4aa499117254bd9304414fcea4cf",
+  "executor_tokenizer": {
+    "class": "TokenizersBackend",
+    "revision": null,
+    "chat_template_sha256": "8f763dba85da4cafa2ad1c7cee4bc28aa39d551cf040e063450de23ba0da0abe",
+    "vocab_sha256": "cc361060519fba0dbf6147b0bea33b3889226056ba13dc4acf69f311dafb7f18"
+  },
+  "temperature": 1.0,
+  "enable_thinking": true,
+  "thinking_request": {
+    "chat_template_kwargs": {
+      "enable_thinking": true,
+      "reasoning_effort": "max"
+    },
+    "temperature": 1.0,
+    "top_p": 1.0
+  }
+}
