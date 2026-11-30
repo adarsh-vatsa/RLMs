@@ -1,0 +1,2 @@
+condition,window,baseline,baseline window,accuracy,baseline accuracy,difference,95% low,95% high,gained,lost,p
+upgraded,65536,middle,65536,0.45,0.45,0.0,-0.15,0.15,1,1,1.0

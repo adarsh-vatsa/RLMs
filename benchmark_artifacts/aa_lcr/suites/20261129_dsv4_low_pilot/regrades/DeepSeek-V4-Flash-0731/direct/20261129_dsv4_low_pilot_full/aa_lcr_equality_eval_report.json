@@ -1,0 +1,64 @@
+{
+  "run_dir": "/mmfs1/home/edogu/adarsh-rlms/benchmark_artifacts/aa_lcr/suites/20261129_dsv4_low_pilot/regrades/DeepSeek-V4-Flash-0731/direct/20261129_dsv4_low_pilot_full",
+  "benchmark_target": "aa_lcr_reasoning",
+  "experiment": "direct",
+  "dataset_version": "1.1",
+  "dataset_revision": "9a77ef56b717057ade24ceab4d273712a0b4f19e",
+  "evaluator_model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "grader_prompt_version": "aa_lcr_equality_v1.1",
+  "max_output_tokens": 393216,
+  "grader_api_style": "vllm",
+  "grader_reasoning_effort": "none",
+  "output_length_terminated_count": 0,
+  "grader_length_terminated_count": 0,
+  "executor_finish_reason_counts": {
+    "stop": 20
+  },
+  "scored_rows": 20,
+  "answer_accuracy": 0.9,
+  "valid_grade_accuracy": 0.9,
+  "invalid_grade_count": 0,
+  "api_error_count": 0,
+  "by_document_category": {
+    "Academia": {
+      "rows": 5,
+      "valid_grades": 5,
+      "accuracy": 0.8,
+      "cache_hit_rate": 0.0
+    },
+    "Company_Documents": {
+      "rows": 15,
+      "valid_grades": 15,
+      "accuracy": 0.933333,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "by_route": {
+    "direct_fit": {
+      "rows": 20,
+      "valid_grades": 20,
+      "accuracy": 0.9,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "incorrect_rows": [
+    {
+      "case_id": "aa_lcr_002",
+      "question_id": "2",
+      "document_set_id": "ac_markets",
+      "official_answer": "Apple v. Samsung, Crocs Inc. v. European Union Intellectual Property Office",
+      "candidate_answer": "Based on the provided documents, the legal cases with different outcomes regarding intellectual property (specifically design rights, which are often covered under similar legal frameworks as trademarks in the context of infringement) are:\n\nApple Inc. v. Samsung Electronics Co., Ltd., Crocs Inc. v. European Union Intellectual Property Office\n\n*(Note: The Delhi High Court case involving Crocs Inc. against seven Indian footwear manufacturers was excluded as requested. The provided documents do not mention a third case with a distinct outcome beyond these two non-excluded cases.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_018",
+      "question_id": "18",
+      "document_set_id": "co_dc_ann_sup_b",
+      "official_answer": "Melbourne - 2, Sydney - 4",
+      "candidate_answer": "Based on the NEXTDC report (Document 3), the cities where built capacity was added in calendar year 2023 (based on the 1H24 report, which covers the half-year ended December 31, 2023) are as follows:\n\n- **Port Hedland**: 0.5 MW added (opened to customers)\n- **Melbourne**: 3 MW added (M2 Melbourne)\n- **Sydney**: 4 MW added (S3 Sydney)\n\nNow, looking at Digital Realty's data center counts in these cities (from Document 1 and Document 2):\n\n- **Port Hedland**: Not listed in Digital Realty's portfolio \u2192 **0 data centers**\n- **Melbourne**: Listed in Asia Pacific with **2 data centers** (per both Q1 2024 and Q2 2024 occupancy analyses)\n- **Sydney**: Listed in Asia Pacific with **4 data centers** (per both Q1 2024 and Q2 2024 occupancy analyses)\n\nAscending order of built capacity added by NEXTDC in calendar year 2023:\n\n1. **Port Hedland** (0.5 MW): **0 data centers**\n2. **Melbourne** (3 MW): **2 data centers**\n3. **Sydney** (4 MW): **4 data centers**",
+      "grade": "INCORRECT"
+    }
+  ],
+  "invalid_grade_rows": [],
+  "semantic_hit_audit": []
+}

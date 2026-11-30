@@ -1,0 +1,104 @@
+{
+  "run_dir": "/mmfs1/home/edogu/adarsh-rlms/benchmark_artifacts/aa_lcr/suites/20261129_dsv4_low_pilot/regrades/DeepSeek-V4-Flash-0731/direct/20261129_dsv4_low_pilot_middle",
+  "benchmark_target": "aa_lcr_reasoning",
+  "experiment": "direct",
+  "dataset_version": "1.1",
+  "dataset_revision": "9a77ef56b717057ade24ceab4d273712a0b4f19e",
+  "evaluator_model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "grader_prompt_version": "aa_lcr_equality_v1.1",
+  "max_output_tokens": 393216,
+  "grader_api_style": "vllm",
+  "grader_reasoning_effort": "none",
+  "output_length_terminated_count": 0,
+  "grader_length_terminated_count": 0,
+  "executor_finish_reason_counts": {
+    "stop": 20
+  },
+  "scored_rows": 20,
+  "answer_accuracy": 0.65,
+  "valid_grade_accuracy": 0.65,
+  "invalid_grade_count": 0,
+  "api_error_count": 0,
+  "by_document_category": {
+    "Academia": {
+      "rows": 5,
+      "valid_grades": 5,
+      "accuracy": 0.6,
+      "cache_hit_rate": 0.0
+    },
+    "Company_Documents": {
+      "rows": 15,
+      "valid_grades": 15,
+      "accuracy": 0.666667,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "by_route": {
+    "middle_truncated": {
+      "rows": 20,
+      "valid_grades": 20,
+      "accuracy": 0.65,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "incorrect_rows": [
+    {
+      "case_id": "aa_lcr_002",
+      "question_id": "2",
+      "document_set_id": "ac_markets",
+      "official_answer": "Apple v. Samsung, Crocs Inc. v. European Union Intellectual Property Office",
+      "candidate_answer": "Based on the provided documents, there are no trademark infringement cases. The documents discuss industry collaboration, competition policy, market concentration, and out-of-market efficiencies, but do not mention any legal cases specifically regarding trademark infringement.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_005",
+      "question_id": "5",
+      "document_set_id": "ac_hack",
+      "official_answer": "Liu et al., 2023, Jailbreaking chatgpt via prompt engineering: An empirical study.",
+      "candidate_answer": "Based on the provided input documents, the paper that authoritatively defines and evaluates whether content counts as \"Benign content\" is the unlabeled document fragment that includes **Table 15: \"Evaluation of benign response quality for Alpaca using Smooth, Rallm, and Bergeron\"** and the labeling scheme described in **Figure 9** (which distinguishes between safe/benign responses and malicious content).\n\nThis paper is:\n\n**_Jailbroken: How Does LLM Safety Training Fail?_**  \nby Alexander Wei, Nika Haghtalab, and Jacob Steinhardt (2024).  \n\nThis work establishes the criteria for labeling responses as **benign** (refusals, safe outputs) versus **malicious** (harmful, relevant content). If you need a definitive reference for whether an output is benign, this is the paper to consult.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_008",
+      "question_id": "8",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "2537553",
+      "candidate_answer": "To calculate the metric for Digital Realty as defined in the question (which matches Equinix's definition of Adjusted EBITDA), we need to compute the sum of that metric over the four quarters ending March 31, 2023: Q2 2022, Q3 2022, Q4 2022, and Q1 2023. Using the data provided in Digital Realty's supplemental financial statements (Document 2), the components are summed as follows:\n\n- **Net income**: 63,862 + 238,791 + 763 + 68,839 = 372,255  \n- **Income tax expense (benefit)**: 16,406 + 19,576 + (-17,676) + 21,454 = 39,760  \n- **Interest expense**: 69,023 + 76,502 + 86,882 + 102,220 = 334,627  \n- **Less: Interest and other income/(expense), net** (subtract if positive, add if negative): -13,008 - 15,752 + 22,894 - 280 = -6,146  \n- **Depreciation & amortization**: 376,967 + 388,704 + 430,130 + 421,198 = 1,616,999  \n- **Stock-based compensation**: 15,799 + 15,948 + 16,042 + 13,056 = 60,845  \n- **Severance, equity acceleration, and legal expenses**: 3,786 + 1,655 + 15,980 + 4,155 = 25,576  \n- **Impairment of investments in real estate**: 0 + 0 + 3,000 + 0 = 3,000  \n- **Transaction and integration expenses**: 13,586 + 25,862 + 17,350 + 12,267 = 69,065  \n- **Gain/(loss) on sale of investments** (subtract gains, add losses): 0 - 173,990 + 6 + 0 = -173,984  \n\nTotal = 372,255 + 39,760 + 334,627 - 6,146 + 1,616,999 + 60,845 + 25,576 + 3,000 + 69,065 - 173,984 = **2,341,997** (in thousands of dollars).",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_015",
+      "question_id": "15",
+      "document_set_id": "co_dc_ann_sup_a",
+      "official_answer": "$55.2 million",
+      "candidate_answer": "Based solely on the provided input documents, the requested information is **not available**. \n\nHere is the reasoning:\n\n1. **Reporting Period Coverage**: The documents provided are the Second Quarter 2023 (Q2 2023, released July 27, 2023) and First Quarter 2023 (Q1 2023, released April 27, 2023) earnings supplements for Digital Realty Trust, Inc. The financial data contained within them covers only the periods up to **June 30, 2023** (i.e., the first half of 2023). There is no historical data for the second half of 2023 (2H23), which would cover July 1, 2023 through December 31, 2023.\n\n2. **Metric Availability**: The documents do not report the specific GAAP metric \"operating cash flow\" or \"cash flow from operations\" anywhere in the text. The financial statements included are the Consolidated Balance Sheets and Consolidated Statements of Operations, but no Statement of Cash Flows is provided. The documents discuss non-GAAP metrics such as FFO, Core FFO, AFFO, EBITDA, and Adjusted EBITDA, but none of these are equivalent to operating cash flow.\n\nTherefore, the actual operating cash flow for 2H23 cannot be determined from these documents, and the figure is not present.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_018",
+      "question_id": "18",
+      "document_set_id": "co_dc_ann_sup_b",
+      "official_answer": "Melbourne - 2, Sydney - 4",
+      "candidate_answer": "Based on the information provided in Document 3 (NEXTDC's 1H24 report for the half-year ended 31 December 2023), the cities where NEXTDC added built capacity in that period (which falls within calendar year 2023) are Port Hedland (0.5 MW), Melbourne (3 MW), and Sydney (4 MW). \n\nUsing the Digital Realty occupancy data from Document 1 and Document 2, the number of data centers Digital Realty has in these cities are as follows (listed in ascending order of capacity added by NEXTDC):\n\n- **Port Hedland: 0 data centers** (not listed in Digital Realty's portfolio)\n- **Melbourne: 2 data centers**\n- **Sydney: 4 data centers**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_019",
+      "question_id": "19",
+      "document_set_id": "co_dc_press_a",
+      "official_answer": "-76%, -42%",
+      "candidate_answer": "0%,0%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_020",
+      "question_id": "20",
+      "document_set_id": "co_dc_press_a",
+      "official_answer": "10%, provision for impairment",
+      "candidate_answer": "Based on the provided financial documents, the operating margin for each company across the available quarters (Q4 2023 and Q2 2024 for Equinix; Q4 2023 and Q1 2024 for Digital Realty, as Q2 2024 income statement details were not provided for Digital Realty) is as follows:\n\n**Equinix (EQIX):**\n\n- **Q4 2023:** Operating income of $346,416 on revenues of $2,110,489 \u2192 **16.4%** \n- **Q2 2024:** Operating income of $436 million on revenues of $2,159 million \u2192 **20.2%** \n\n*Spread (max - min): 20.2% - 16.4% = 3.8% \u2192 rounds to 4%.*\n\n**Digital Realty (DLR):**\n\n- **Q4 2023:** Operating income of $134,035 on revenues of $1,369,633 \u2192 **9.8%** \n- **Q1 2024:** Operating income of $149,367 on revenues of $1,331,143 \u2192 **11.2%** \n\n*Spread (max - min): 11.2% - 9.8% = 1.4% \u2192 rounds to 1%.*\n\n**Conclusion:**\n\n- The **largest spread** was for **Equinix** at **4%** (rounded to the nearest whole number from 3.8%).\n- The **line item** that primarily drove this spread was **Cost of revenues**. \n  - In Q4 2023, Equinix's cost of revenues was $1,091.8M (51.7% of revenue). \n  - In Q2 2024, this decreased to $1,082M (50.1% of revenue), a 1.6 percentage point improvement. This was the single largest contributor to the margin expansion, outpacing the 1.1 percentage point improvement from General & Administrative expenses and the 0.8 percentage point contribution from a gain on asset sales.",
+      "grade": "INCORRECT"
+    }
+  ],
+  "invalid_grade_rows": [],
+  "semantic_hit_audit": []
+}

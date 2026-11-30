@@ -1,0 +1,2 @@
+condition,window,baseline,baseline window,exact match,baseline exact match,difference,95% low,95% high,gained,lost,p
+upgraded_128k,131072,middle_128k,131072,0.1667,0.1667,0.0,-0.1667,0.1667,1,1,1.0
