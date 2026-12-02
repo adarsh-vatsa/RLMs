@@ -1,0 +1,7 @@
+condition,policy,window,questions,prompt kept,input tokens,accuracy,correct,gained vs middle,lost vs middle,p vs middle,invalid answers,reasoning tokens,output limit hit,retried requests,generation s/question,retrieval + packing s/question,embedding minutes,run minutes
+full,full prompt,262144,221,1.0,129091.0679,0.6425,142/221,,,,2,5138.8643,2,0,52.095,,,194
+middle,truncation: middle,65536,221,0.571,65386.0905,0.5701,126/221,,,,1,9001.8597,1,0,80.5728,,,300
+upgraded,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,221,0.5708,65366.9005,0.6244,138/221,31,19,0.1189,2,5875.0498,2,0,53.7664,1.1361,9,214
+middle_128k,truncation: middle,131072,221,0.9081,111369.0588,0.6516,144/221,,,,0,5514.5249,0,0,53.3666,,,200
+upgraded_128k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",131072,221,0.908,111359.7014,0.6833,151/221,17,10,0.2478,1,5756.0679,1,0,55.4229,0.615,5,214
+bm25_recipe,"bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,221,0.5708,65364.8326,0.6606,146/221,33,13,0.0045,0,4866.5339,0,0,44.9491,1.1861,,173
