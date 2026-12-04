@@ -1,0 +1,13 @@
+# MRCR v2 suite 20261130_dsv4_think
+
+| condition | policy | window | questions | prompt kept | input tokens | exact match | MRCR score | correct | gained vs middle | lost vs middle | p vs middle | exact match at 130K | exact match at 262K | exact match at 522K | exact match at 1.04M | prefix compliance | output tokens | reasoning tokens | output limit hit | retried requests | generation s/question | retrieval + packing s/question | embedding minutes | run minutes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| middle_128k | truncation: middle | 131,072 | 120/120 | 46% | 126,976 | 21.7% | 0.269 | 26/120 |  |  |  | 40% | 27% | 13% | 7% | 96% | 10,080 | 9,717 | 3 | 0 | 88.2 |  |  | 181 |
+| upgraded_128k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 131,072 | 120/120 | 46% | 126,956 | 50.0% | 0.603 | 60/120 | 46 | 12 | 0.000 | 43% | 70% | 50% | 37% | 97% | 6,872 | 6,507 | 2 | 0 | 65.6 | 3.0 | 1 | 140 |
+| oracle_128k | oracle: fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 131,072 | 120/120 | 46% | 126,954 | 56.7% | 0.698 | 68/120 | 44 | 2 | 0.000 | 50% | 60% | 47% | 70% | 97% | 5,525 | 5,155 | 2 | 0 | 53.8 | 2.9 | 1 | 117 |
+| bm25_recipe_128k | bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 131,072 | 120/120 | 46% | 126,956 | 59.2% | 0.675 | 71/120 | 52 | 7 | 0.000 | 40% | 73% | 63% | 60% | 98% | 3,757 | 3,380 | 0 | 0 | 38.5 | 3.2 | 0 | 86 |
+| middle_64k | truncation: middle | 65,536 | 120/120 | 22% | 61,440 | 10.8% | 0.137 | 13/120 |  |  |  | 17% | 20% | 7% | 0% | 98% | 7,849 | 7,487 | 0 | 0 | 67.6 |  |  | 140 |
+| upgraded_64k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 120/120 | 22% | 61,411 | 45.0% | 0.493 | 54/120 | 49 | 8 | 0.000 | 60% | 37% | 47% | 37% | 100% | 6,512 | 6,126 | 0 | 0 | 58.6 | 4.2 | 1 | 128 |
+| oracle_64k | oracle: fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | 120/120 | 22% | 61,416 | 66.7% | 0.731 | 80/120 | 72 | 5 | 0.000 | 57% | 87% | 63% | 60% | 98% | 3,358 | 2,987 | 0 | 0 | 31.6 | 4.3 | 1 | 75 |
+| middle_32k | truncation: middle | 32,768 | 120/120 | 10% | 28,672 | 7.5% | 0.094 | 9/120 |  |  |  | 13% | 13% | 3% | 0% | 99% | 8,500 | 8,154 | 0 | 0 | 72.4 |  |  | 149 |
+| upgraded_32k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 32,768 | 120/120 | 10% | 28,643 | 28.3% | 0.336 | 34/120 | 28 | 3 | 0.000 | 30% | 40% | 30% | 13% | 99% | 6,764 | 6,374 | 0 | 0 | 58.7 | 2.7 | 1 | 126 |

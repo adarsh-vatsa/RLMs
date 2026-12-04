@@ -38,3 +38,21 @@
 | bm25_recipe | bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | Long-dialogue History Understanding | 20 | 70.0% | 14 |
 | bm25_recipe | bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | Multi-Document QA | 46 | 60.9% | 28 |
 | bm25_recipe | bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 65,536 | Single-Document QA | 82 | 61.0% | 50 |
+| middle_32k | truncation: middle | 32,768 | Code Repository Understanding | 12 | 66.7% | 8 |
+| middle_32k | truncation: middle | 32,768 | Long In-context Learning | 44 | 45.5% | 20 |
+| middle_32k | truncation: middle | 32,768 | Long Structured Data Understanding | 17 | 35.3% | 6 |
+| middle_32k | truncation: middle | 32,768 | Long-dialogue History Understanding | 20 | 45.0% | 9 |
+| middle_32k | truncation: middle | 32,768 | Multi-Document QA | 46 | 47.8% | 22 |
+| middle_32k | truncation: middle | 32,768 | Single-Document QA | 82 | 50.0% | 41 |
+| upgraded_32k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 32,768 | Code Repository Understanding | 12 | 75.0% | 9 |
+| upgraded_32k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 32,768 | Long In-context Learning | 44 | 68.2% | 30 |
+| upgraded_32k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 32,768 | Long Structured Data Understanding | 17 | 70.6% | 12 |
+| upgraded_32k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 32,768 | Long-dialogue History Understanding | 20 | 65.0% | 13 |
+| upgraded_32k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 32,768 | Multi-Document QA | 46 | 63.0% | 29 |
+| upgraded_32k | fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor | 32,768 | Single-Document QA | 82 | 64.6% | 53 |
+| no_context | no context | 65,536 | Code Repository Understanding | 12 | 66.7% | 8 |
+| no_context | no context | 65,536 | Long In-context Learning | 44 | 45.5% | 20 |
+| no_context | no context | 65,536 | Long Structured Data Understanding | 17 | 23.5% | 4 |
+| no_context | no context | 65,536 | Long-dialogue History Understanding | 20 | 35.0% | 7 |
+| no_context | no context | 65,536 | Multi-Document QA | 46 | 47.8% | 22 |
+| no_context | no context | 65,536 | Single-Document QA | 82 | 39.0% | 32 |

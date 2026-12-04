@@ -5,3 +5,6 @@ upgraded,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, docume
 middle_128k,truncation: middle,131072,221,0.9081,111369.0588,0.6516,144/221,,,,0,5514.5249,0,0,53.3666,,,200
 upgraded_128k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",131072,221,0.908,111359.7014,0.6833,151/221,17,10,0.2478,1,5756.0679,1,0,55.4229,0.615,5,214
 bm25_recipe,"bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,221,0.5708,65364.8326,0.6606,146/221,33,13,0.0045,0,4866.5339,0,0,44.9491,1.1861,,173
+middle_32k,truncation: middle,32768,221,0.2867,32759.9412,0.4796,106/221,,,,3,10410.7828,3,0,90.5737,,,336
+upgraded_32k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",32768,221,0.2864,32734.6561,0.6606,146/221,53,13,0.0,0,5725.629,0,0,50.5166,1.0045,9,201
+no_context,no context,65536,221,0.0031,351.9548,0.4208,93/221,26,59,0.0004,0,7868.8009,0,0,66.5184,,,246
