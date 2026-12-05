@@ -1,0 +1,862 @@
+{
+  "run_dir": "/mmfs1/home/edogu/adarsh-rlms/benchmark_artifacts/aa_lcr/suites/20261130_dsv4/regrades/gpt-5.6-luna/direct/20261130_dsv4_no_context",
+  "benchmark_target": "aa_lcr_reasoning",
+  "experiment": "direct",
+  "dataset_version": "1.1",
+  "dataset_revision": "9a77ef56b717057ade24ceab4d273712a0b4f19e",
+  "evaluator_model": "openai/gpt-5.6-luna",
+  "grader_prompt_version": "aa_lcr_equality_v1.1",
+  "max_output_tokens": 4096,
+  "grader_api_style": "openai",
+  "grader_reasoning_effort": "medium",
+  "output_length_terminated_count": 0,
+  "grader_length_terminated_count": 0,
+  "executor_finish_reason_counts": {
+    "stop": 100
+  },
+  "scored_rows": 100,
+  "answer_accuracy": 0.02,
+  "valid_grade_accuracy": 0.02,
+  "invalid_grade_count": 0,
+  "api_error_count": 0,
+  "by_document_category": {
+    "Academia": {
+      "rows": 5,
+      "valid_grades": 5,
+      "accuracy": 0.0,
+      "cache_hit_rate": 0.0
+    },
+    "Company_Documents": {
+      "rows": 63,
+      "valid_grades": 63,
+      "accuracy": 0.031746,
+      "cache_hit_rate": 0.0
+    },
+    "Government_Consultations": {
+      "rows": 11,
+      "valid_grades": 11,
+      "accuracy": 0.0,
+      "cache_hit_rate": 0.0
+    },
+    "Industry_Reports": {
+      "rows": 8,
+      "valid_grades": 8,
+      "accuracy": 0.0,
+      "cache_hit_rate": 0.0
+    },
+    "Legal": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.0,
+      "cache_hit_rate": 0.0
+    },
+    "Marketing": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.0,
+      "cache_hit_rate": 0.0
+    },
+    "Survey_Reports": {
+      "rows": 1,
+      "valid_grades": 1,
+      "accuracy": 0.0,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "by_route": {
+    "no_context": {
+      "rows": 100,
+      "valid_grades": 100,
+      "accuracy": 0.02,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "incorrect_rows": [
+    {
+      "case_id": "aa_lcr_001",
+      "question_id": "1",
+      "document_set_id": "ac_markets",
+      "official_answer": "1. Airline Industry (12)\\n2. Accommodation Industry (4)",
+      "candidate_answer": "Based on the provided documents, there are no industries explicitly mentioned in the paragraphs. Therefore, no ranking can be provided.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_002",
+      "question_id": "2",
+      "document_set_id": "ac_markets",
+      "official_answer": "Apple v. Samsung, Crocs Inc. v. European Union Intellectual Property Office",
+      "candidate_answer": "Based on the provided documents, there are no legal cases mentioned. Therefore, I cannot answer the question.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_003",
+      "question_id": "3",
+      "document_set_id": "ac_markets",
+      "official_answer": "Medium-sized business",
+      "candidate_answer": "Based solely on the input documents provided, I cannot answer your question. The documents section is empty, so there is no information available about business size classifications, definitions of growth, or criteria for small, medium, or large businesses in Australia.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_004",
+      "question_id": "4",
+      "document_set_id": "ac_hack",
+      "official_answer": "Prompt Hacking",
+      "candidate_answer": "Based on the input documents provided, there is no content available to answer the question. The documents section is empty (marked only by \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" with no text in between). Therefore, I cannot identify the two main LLM threats discussed by Baum or the umbrella term used by Liu and Hu.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_005",
+      "question_id": "5",
+      "document_set_id": "ac_hack",
+      "official_answer": "Liu et al., 2023, Jailbreaking chatgpt via prompt engineering: An empirical study.",
+      "candidate_answer": "Based on the input documents provided, there is no information available to answer your question. The documents are empty, so I cannot identify the name of the paper you should refer to regarding \"Benign content\" classification.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_006",
+      "question_id": "6",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "5597456",
+      "candidate_answer": "I cannot answer the question because no input documents were provided. The section labeled \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty, so there is no data about Nasdaq or NYSE listed companies, their stockholders' equity, or any figures for June 30, 2023.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_007",
+      "question_id": "7",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "Nasdaq",
+      "candidate_answer": "Based on the provided input documents, there are no documents available to analyze. The input section is empty, so I cannot determine which company conducted a press release on July 27, 2023, nor can I identify the customer or the stock exchange it trades on. Please provide the relevant documents for an accurate answer.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_008",
+      "question_id": "8",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "2537553",
+      "candidate_answer": "I cannot answer this question because the input documents were not provided. The question asks for a specific financial metric for Digital Realty, but without the documents (which presumably contain the financial statements or data for both Equinix and Digital Realty), there is no information available to calculate or look up the value.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_009",
+      "question_id": "9",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "91366",
+      "candidate_answer": "I don't have access to the input documents that were supposed to be provided. The section between \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty.\n\nWithout the financial data from those documents, I cannot determine which company was more profitable or calculate the profit difference for the second quarter of 2023.\n\nIf you can provide the relevant financial statements or data, I'd be happy to help calculate the answer.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_010",
+      "question_id": "10",
+      "document_set_id": "co_dc_3Q23",
+      "official_answer": "8.57%, increase not decrease",
+      "candidate_answer": "I cannot answer the question because the input documents section is empty. There is no financial data provided to identify the company, the quarter, or the revenue figures needed to calculate the percentage decrease.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_011",
+      "question_id": "11",
+      "document_set_id": "co_dc_3Q23",
+      "official_answer": "In Q1 2023, when net income per diluted share was $0.19, total operating revenue was $1,338,724, an increase of $105,616, or 8.57%, from the previous quarter.",
+      "candidate_answer": "I cannot answer this question because no input documents were provided. The section between \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty, so there is no financial data to reference for the company, quarter, net income per diluted share, operating revenue, or changes from the previous quarter.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_012",
+      "question_id": "12",
+      "document_set_id": "co_dc_3Q23",
+      "official_answer": "In Q3 2023, total net income was $745,941, an increase of 545.02% from $115,647 in Q2 2023.",
+      "candidate_answer": "I cannot answer this question because the input documents provided are empty. There is no financial data, company information, or quarterly figures available to determine the rental revenues, net income, or percentage change.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_013",
+      "question_id": "13",
+      "document_set_id": "co_dc_3Q23",
+      "official_answer": "In Q1 2023, net income per diluted share was $0.19",
+      "candidate_answer": "I cannot answer this question because no input documents were provided. The section between \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty, so there is no financial data available to identify the company, quarter, or net income per diluted share.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_014",
+      "question_id": "14",
+      "document_set_id": "co_dc_4Q23",
+      "official_answer": "7.1 billion",
+      "candidate_answer": "I cannot answer the question because no input documents were provided. The section labeled \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty, so there is no information about any company's foreign currency hedging strategy or its 2022 annual revenue.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_015",
+      "question_id": "15",
+      "document_set_id": "co_dc_ann_sup_a",
+      "official_answer": "$55.2 million",
+      "candidate_answer": "Based on the input documents provided, there is no information available. The documents are empty, so I cannot determine the operating cash flow for 2H23.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_016",
+      "question_id": "16",
+      "document_set_id": "co_dc_ann_sup_a",
+      "official_answer": "1Q23: 41%,  2Q23: 32%",
+      "candidate_answer": "I\u2019m sorry, but I cannot answer this question because the input documents were not provided. The question references specific financial data (Digital Realty, NextDC, 1H23 rental revenue, power consumption categories, GAAP rental revenue, etc.) that would need to be in the documents to determine the answer. Please provide the relevant documents.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_017",
+      "question_id": "17",
+      "document_set_id": "co_dc_ann_sup_a",
+      "official_answer": "2Q23, Digital Realty",
+      "candidate_answer": "Based on the provided input documents, there is no data available to answer the question. The documents are empty, so I cannot determine the category with the lowest power consumption, its rental revenue growth, or the relevant quarter and company name.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_018",
+      "question_id": "18",
+      "document_set_id": "co_dc_ann_sup_b",
+      "official_answer": "Melbourne - 2, Sydney - 4",
+      "candidate_answer": "Based on the input documents provided, there is no information about NEXTDC adding built capacity in calendar year 2023, nor any data about Digital Realty's data centers in specific cities. The input documents are empty (only containing the placeholders \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" with no content in between).\n\nTherefore, I cannot answer the question as there is no data available to determine which cities NEXTDC added capacity to in 2023, or how many data centers Digital Realty has in those cities.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_019",
+      "question_id": "19",
+      "document_set_id": "co_dc_press_a",
+      "official_answer": "-76%, -42%",
+      "candidate_answer": "0%,0%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_020",
+      "question_id": "20",
+      "document_set_id": "co_dc_press_a",
+      "official_answer": "10%, provision for impairment",
+      "candidate_answer": "Based on the input documents provided, there is no data available to answer the question. The documents are empty (no content between the BEGIN and END markers), so I cannot determine the operating margins for Equinix or Digital Realty, calculate the spread, or identify the driving line item.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_021",
+      "question_id": "21",
+      "document_set_id": "co_dc_press_a",
+      "official_answer": "16%",
+      "candidate_answer": "Based on the input documents provided, there is no information available about Equinix's operating margin in 4Q23. The documents are empty, so I cannot answer the question.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_022",
+      "question_id": "22",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "5000",
+      "candidate_answer": "I cannot answer this question because the input documents were not provided. The question asks for specific financial data (adjusted EBITDA and headcount for Equinix in Q3 and Q1 2023) which is not available in the given context. Without the documents, I cannot perform the calculation or provide the difference.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_023",
+      "question_id": "23",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "Equinix, $901 million",
+      "candidate_answer": "Based on the input documents provided, there is no information available to answer the question. The documents are empty, so I cannot identify the company, the quarter, or the adjusted EBITDA figure.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_024",
+      "question_id": "24",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "$204 million",
+      "candidate_answer": "I cannot answer this question because the input documents were not provided. The question references specific financial data (operating income decline, adjusted EBITDA figures) for two companies in a particular quarter, but the documents section is empty. Without the source data, I cannot identify the companies, the quarter, or calculate the difference.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_025",
+      "question_id": "25",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "Yes",
+      "candidate_answer": "Based on the input documents provided, there is no information available to answer the question. The documents are empty (no text was provided between the BEGIN and END markers), so I cannot determine whether any of Equinix's FY2023 guidance stayed the same between Q1 and Q3.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_026",
+      "question_id": "26",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "6.2 (Q3 2023) or 6.4 (Q2 2023) - both are correct and one or both is a correct answer",
+      "candidate_answer": "I need to see the input documents to answer this question. The documents were not provided in your message. Please provide the input documents so I can analyze them and find the required information.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_027",
+      "question_id": "27",
+      "document_set_id": "co_dc_dr_press",
+      "official_answer": "60.8 acres",
+      "candidate_answer": "Based solely on the input documents provided, the answer cannot be determined. The documents are empty and contain no information regarding investments, land acquisitions, or right of use agreements.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_028",
+      "question_id": "28",
+      "document_set_id": "co_dc_dr_press",
+      "official_answer": "65.8%",
+      "candidate_answer": "Based on the input documents provided, there is no information available to answer the question. The documents are empty, so I cannot determine the number of acres sold (including options) or the percentage relative to acres acquired (including right-of-use agreements) over the trailing 12 months ending 30 June 2024.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_029",
+      "question_id": "29",
+      "document_set_id": "co_dc_dr_press",
+      "official_answer": "20.8",
+      "candidate_answer": "Based on the input documents provided, there is no data available to answer the question. The documents are empty, so I cannot calculate the net acres of land acquired.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_031",
+      "question_id": "31",
+      "document_set_id": "co_dc_dr_sup",
+      "official_answer": "Adjusted Funds From Operations (AFFO) per share decreased by 7.1%",
+      "candidate_answer": "I cannot answer this question because the input documents were not provided. The question references specific financial data (Core FFO and adjusted funds from operations per share changes) that would need to be in the documents to determine the answer. Please provide the relevant documents.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_032",
+      "question_id": "32",
+      "document_set_id": "co_dc_dr_sup",
+      "official_answer": "GAAP net income per common share (diluted) decreased by 75.6%,",
+      "candidate_answer": "Based on the input documents provided, there is no information available to answer the question. The documents are empty (no text was provided between the BEGIN and END markers), so there are no financial data, lease terms, or net income figures to reference. \n\nTherefore, I cannot determine the quarters in which the weighted average remaining lease term increased by 0.2 years, nor the corresponding change in GAAP net income per common share or its percentage change. \n\nIf you can provide the relevant financial documents (e.g., 10-Q or 10-K filings), I would be happy to analyze them for you.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_033",
+      "question_id": "33",
+      "document_set_id": "co_dc_eq_history",
+      "official_answer": "Singapore Dollar",
+      "candidate_answer": "Based on the input documents provided, there are no documents or data included. Therefore, I cannot determine which currency remained a consistent percentage in the currency breakdown through all fiscal quarters of 2023. Please provide the relevant documents or data for an accurate answer.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_034",
+      "question_id": "34",
+      "document_set_id": "co_dc_eq_history",
+      "official_answer": "British Pound",
+      "candidate_answer": "Based on the input documents provided, there is no information available to answer the question. The documents are empty (they contain only the \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" markers with no content in between). Therefore, I cannot determine which currency had the most unique values in the currency breakdown through all fiscal quarters in 2023.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_035",
+      "question_id": "35",
+      "document_set_id": "co_dc_eq_history",
+      "official_answer": "Q4 of 2023",
+      "candidate_answer": "Based on the input documents provided, there is no data available to answer the question. The documents are empty, so I cannot determine which quarter had the largest number of closed deals.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_036",
+      "question_id": "36",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "1948 (round up from 1947.4)",
+      "candidate_answer": "I cannot answer this question because the input documents were not provided. The question references specific financial data (customer count, interconnections, FY22, FY23, FY24) for NEXTDC, but no documents or data were included in the prompt. Without that information, I cannot estimate the customer count.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_037",
+      "question_id": "37",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "1. Douglas Flynn\\n2. Jennifer Lambert\\n3. Stephen Smith\\n4. Stuart Davis\\n5. Dr Gregory J Clark AC\\n6. Dr Eileen Doyle",
+      "candidate_answer": "I cannot answer the question because the input documents provided are empty. There is no information about Non-Executive Directors or their board fees for FY23 to rank.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_038",
+      "question_id": "38",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "1. H1 2024, \\n2. H1 2022, \\n3. H1 2023",
+      "candidate_answer": "I cannot answer this question because no input documents were provided. The section labeled \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty, so there is no financial data about NEXTDC to analyze or rank.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_039",
+      "question_id": "39",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "Adelaide, Auckland, Darwin, Kuala Lumpur",
+      "candidate_answer": "Based on the provided documents, there is no information about data centers, their completion dates, or any cities related to them. The input documents are empty. Therefore, I cannot list any cities.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_040",
+      "question_id": "40",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "June 2024",
+      "candidate_answer": "Based on the provided documents, there is no information available. The input documents section is empty, so I cannot determine the latest proposed deadline by NEXTDC for certifying SC1, S3, and M3 to ISO 14001.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_041",
+      "question_id": "41",
+      "document_set_id": "co_pro_rel_ann",
+      "official_answer": "Q4",
+      "candidate_answer": "Based on the input documents provided, there is no information available to answer the question. The documents are empty (no content was provided between the BEGIN and END markers). Therefore, I cannot determine in which fiscal quarter of 2024 Atlassian recorded its second highest revenue.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_042",
+      "question_id": "42",
+      "document_set_id": "co_pro_rel_ann",
+      "official_answer": "Q2, 6% increase",
+      "candidate_answer": "I cannot answer the question because the input documents were not provided. The section between \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty, so there is no financial data on Atlassian's GAAP operating margins for 2023 or 2024 to compare.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_043",
+      "question_id": "43",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Annick Baumann, George Iwanyc, Ittai Kidron, Fred Lee, Sophie Lee,Shebly Seyrafi,Brent Thill,Allan Verkhovski, Patrick Walravens, Alex Zukin",
+      "candidate_answer": "I cannot answer this question because the input documents provided are empty. There is no information about Asana earnings calls or analysts to reference.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_044",
+      "question_id": "44",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "6",
+      "candidate_answer": "I cannot answer this question because the input documents provided are empty. There are no earnings call transcripts or analyst lists to compare between the two Smartsheet calls.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_045",
+      "question_id": "45",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Q4 of 2023 (Asana)",
+      "candidate_answer": "Based on the input documents provided, there are no documents or text included. Therefore, I cannot determine which earnings call Brent Thill from Jefferies was not present for. Please provide the relevant documents.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_046",
+      "question_id": "46",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "C: The operator states that the earnings call will be recorded.",
+      "candidate_answer": "A: The operator welcomes participants to the call.  \nB: The operator states the first and last names of the participant to next speak.  \nC: The operator states that the earnings call will be recorded.  \n\nSince no input documents were provided, I cannot determine which statement is *not* a key similarity. Please provide the earnings call documents to answer accurately.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_047",
+      "question_id": "47",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Berenberg Capital Markets, Piper Sandler & Co., MoffettNathanson LLC, KeyBanc Capital Markets, D. A. Davidson & Co., Robert W. Baird & Co. Inc., Citigroup Global Markets, Oppenheimer & Co. Inc., Wolfe Research LLC, Jefferies LLC",
+      "candidate_answer": "I am unable to answer this question because no input documents were provided. The section labeled \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty, so there is no information about Asana earnings calls or the analysts present.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_048",
+      "question_id": "48",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Brent John Thill, 3 times",
+      "candidate_answer": "I cannot answer this question because no input documents were provided. The section labeled \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty, so there is no transcript or data from Smartsheet earnings calls to analyze. Please provide the relevant documents.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_049",
+      "question_id": "49",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Wolfe Research LLC, SVB Securities, Wells Fargo Securities, D.A. Davidson & Co., Oppenheimer & Co. Inc., MoffettNathanson LLC",
+      "candidate_answer": "Based on the input documents provided, there are no documents or content available to analyze. The input section is empty, meaning there is no information about Smartsheet earnings calls, the analysts, or the firms they represent.\n\nTherefore, I cannot determine which firms are only present in one of the two calls. Please provide the relevant earnings call transcripts or documents for analysis.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_050",
+      "question_id": "50",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Andrew DeGasperi, Brent A. Bracelin, Jackson E. Ader, Jason Celino, Robert Simmons, Rob Oliver, Steven Enders",
+      "candidate_answer": "I cannot answer this question because no input documents were provided. The section labeled \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty, so there is no information about Asana earnings calls or participating analysts.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_051",
+      "question_id": "51",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "9",
+      "candidate_answer": "Based on the input documents provided, there are no documents or data included. Therefore, I cannot determine how many of the same analysts participated in all the 2023 earnings calls for Atlassian. Please provide the relevant earnings call transcripts or analyst lists.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_052",
+      "question_id": "52",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "6",
+      "candidate_answer": "I cannot answer the question because no input documents were provided. The section between \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty, so there are no 2023 earnings call documents for Smartsheet to analyze.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_053",
+      "question_id": "53",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Atlassian",
+      "candidate_answer": "I cannot answer the question because no input documents were provided. The section labeled \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty, so there is no information about any company's earnings calls to analyze.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_055",
+      "question_id": "55",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "1. Smartsheet\\n2. Asana",
+      "candidate_answer": "I cannot answer this question because no input documents were provided. The section labeled \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty, so there is no earnings call data, revenue figures, or company information to rank. Please provide the relevant documents.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_056",
+      "question_id": "56",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "5",
+      "candidate_answer": "I cannot answer the question because the input documents provided are empty. There is no information about Smartsheet, FQ4 2024, or any named customers to count.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_057",
+      "question_id": "57",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "Asana",
+      "candidate_answer": "Based on the provided documents, there are no companies listed. The input documents section is empty. Therefore, no companies explicitly reported on their latest total number of paid seats.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_058",
+      "question_id": "58",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "1. Q4 2024 - 10 analysts\\n2. Q2 2024 - 9 analysts\\n3. Q3 2024 - 8 analysts",
+      "candidate_answer": "Based on the provided documents, there is no information about Asana's earnings calls or the number of external analysts joining them. The input documents are empty. Therefore, I cannot provide a ranking.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_059",
+      "question_id": "59",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "Atlassian, Smartsheet",
+      "candidate_answer": "Based solely on the provided documents, there is no information about any companies, their listing dates, or any related data. Therefore, it is not possible to rank any companies.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_063",
+      "question_id": "63",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "31% year-over-year.",
+      "candidate_answer": "I cannot answer this question because the input documents provided are empty. There is no data about Atlassian's Cloud revenue or its quarterly growth figures to reference.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_064",
+      "question_id": "64",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "Q4 2024",
+      "candidate_answer": "Based solely on the input documents provided, I cannot answer the question. The documents are empty (there is no text between \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\"), so there is no information about Atlassian or its customer spending.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_060",
+      "question_id": "60",
+      "document_set_id": "co_pro_asana_rel_tran",
+      "official_answer": "9%",
+      "candidate_answer": "I cannot answer this question because no input documents were provided. The section between \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty, so there is no data about Asana's non-GAAP operating margin for the first two quarters of 2024.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_061",
+      "question_id": "61",
+      "document_set_id": "co_pro_asana_rel_tran",
+      "official_answer": "Q4 2023, 26%",
+      "candidate_answer": "Based on the provided documents, there is no information available to answer the question. The input documents are empty.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_062",
+      "question_id": "62",
+      "document_set_id": "co_pro_asana_rel_tran",
+      "official_answer": "Anne Raimondi",
+      "candidate_answer": "Based on the input documents provided, there is no information available to answer the question. The documents are empty (no text was provided between the BEGIN and END markers), so I cannot identify who answered Andrew DeGasperi\u2019s first question in the transcript for the quarter with $150.2 million in revenue.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_065",
+      "question_id": "65",
+      "document_set_id": "co_pro_ssheet_rel_tran",
+      "official_answer": "In Q2 2024, customers spending $5,000 or more grew by 14% year-over-year. In Q3 2024, it grew by 11%.",
+      "candidate_answer": "Based on the input documents provided, there is no information available to answer the question. The documents are empty (they contain only the \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" markers with no content in between). Therefore, I cannot provide the percentage growth in customers spending $5,000 or more annually in Q2 2024, nor can I compare it to Q3 2024.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_066",
+      "question_id": "66",
+      "document_set_id": "co_pro_ssheet_rel_tran",
+      "official_answer": "Q2 2024",
+      "candidate_answer": "Based on the input documents provided, there is no data available to answer the question. The documents are empty (they contain only the \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" markers with no content in between). Therefore, I cannot determine which quarter (Q1, Q2, or Q3) of fiscal year 2024 had the highest GAAP operating loss as a percentage of total revenue.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_067",
+      "question_id": "67",
+      "document_set_id": "co_pro_ssheet_rel_tran",
+      "official_answer": "GAAP net loss grew by 11.7% \\nNon-GAAP net income decreased by 12.1%",
+      "candidate_answer": "Based on the input documents provided, there is no financial data available. The documents are empty, containing only the \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" markers with no content in between.\n\nTherefore, I cannot calculate the percentage growth in GAAP net loss or the percentage decrease in non-GAAP net income between Q1 and Q2 2024. There is no information to answer the question.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_068",
+      "question_id": "68",
+      "document_set_id": "co_pro_ssheet_rel_tran",
+      "official_answer": "1. Q1 2024, \\n2. Q2 2024,  \\n3. Q3 2024",
+      "candidate_answer": "I cannot answer this question because the input documents were not provided. The section between \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty, so there is no financial data (free cash flow figures for 2024 and 2023) available to calculate the differences or rank the quarters.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_069",
+      "question_id": "69",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Afterpay, Zip",
+      "candidate_answer": "Based on the input documents provided, there are no documents or content included. Therefore, I cannot provide a list of Buy Now, Pay Later companies or their submissions.\n\nIf you can provide the relevant documents, I would be happy to list the companies in alphabetical order.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_070",
+      "question_id": "70",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Hamilton Locke",
+      "candidate_answer": "Based solely on the input documents provided, I cannot answer the question. The documents section is empty, so there is no information available about FinTech Australia's submission or any contributing organisations.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_071",
+      "question_id": "71",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Financial Counselling Victoria",
+      "candidate_answer": "Based on the provided input documents, there is no information available. The documents section is empty, containing only the \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" markers with no content in between.\n\nTherefore, I cannot determine which organization \"CHOICE\" would be most strongly aligned with, apart from the submission it appears in. There is no data to analyze.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_072",
+      "question_id": "72",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Australian Financial Complaints Authority (AFCA), Australian Securities and Investments Commission, CHOICE, Economic Abuse Reference Group, Financial Brokers of Australasia Limited, Hamilton Locke, Law Council of Australia, Zip Co.",
+      "candidate_answer": "I cannot answer the question because the input documents were not provided. The section between \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty, so there are no submissions to analyze for mentions of \"section 133BXF\" or to identify the primary organizations.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_073",
+      "question_id": "73",
+      "document_set_id": "gc_screen",
+      "official_answer": "Sameer",
+      "candidate_answer": "Based solely on the input documents provided, there is no information available to answer the question. The documents section is empty (marked only with \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\"), so there is no content regarding screen scraping, the Privacy Act review, or any related regulations.\n\nTherefore, neither Sameer nor David can be deemed \"most correct\" based on the given materials, as there is no evidence to support or refute either position. To answer accurately, you would need to provide the actual documents referenced in the question.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_074",
+      "question_id": "74",
+      "document_set_id": "gc_screen",
+      "official_answer": "Beforepay, Wagepay, Wagetap",
+      "candidate_answer": "Based on the input documents provided, there are no financial institutions listed. The documents are empty. Therefore, I cannot list any financial institutions.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_075",
+      "question_id": "75",
+      "document_set_id": "gc_wnc",
+      "official_answer": "1. the US\\n2. Australia\\n3. the UK\\n4. the Netherlands",
+      "candidate_answer": "Based solely on the input documents provided, there is no information available to answer the question. The documents are empty (no text was provided between the BEGIN and END markers), so I cannot determine the ranking of Australia, the Netherlands, the UK, and the US regarding non-compete clause coverage as cited by the Australian treasury.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_076",
+      "question_id": "76",
+      "document_set_id": "gc_wnc",
+      "official_answer": "$16,400,000",
+      "candidate_answer": "Based on the provided documents, there is no information available to answer the question. The input documents section is empty, so no data on the Australian Society of Authors' annual advance is provided.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_077",
+      "question_id": "77",
+      "document_set_id": "gc_wnc",
+      "official_answer": "211",
+      "candidate_answer": "Based on the provided documents, there is no information about co-worker non-solicitation clauses, Australian businesses, or employee counts. Therefore, I cannot answer the question.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_078",
+      "question_id": "78",
+      "document_set_id": "gc_wnc",
+      "official_answer": "Australian Chamber of Commerce and Industry, Joellen Riley Munton, Law Council of Australia. Accept alphabetical ordering with or without accounting for titles of names.",
+      "candidate_answer": "I cannot answer this question because no input documents were provided. The section labeled \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty, so there is no information about the Competition Taskforce, the 19 questions, or any submissions.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_079",
+      "question_id": "79",
+      "document_set_id": "gc_wnc",
+      "official_answer": "25",
+      "candidate_answer": "Based on the provided documents, there is no information available to answer the question. The input documents section is empty, so no judgments related to Trade Restraint in Australia between 1989 and 2012 are provided, and therefore no data on restraints deemed valid but not enforced can be extracted.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_080",
+      "question_id": "80",
+      "document_set_id": "legal_eu_ai",
+      "official_answer": "No. The AI Act does not apply to public authorities in non-EU countries.",
+      "candidate_answer": "Based only on the provided input documents, I cannot answer the question. The input documents section is empty, so there is no information available about the AI Act, the NSW government, or its application to public authorities outside the EU.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_081",
+      "question_id": "81",
+      "document_set_id": "legal_eu_ai",
+      "official_answer": "by August 2, 2026.",
+      "candidate_answer": "Based on the provided input documents, there is no information available to answer the question. The documents are empty (they contain only the \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" markers with no content in between). \n\nTherefore, I cannot determine the compliance deadline for the Austrian startup under the EU AI Act's implementation timeline.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_082",
+      "question_id": "82",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "American Economic Liberties Project.",
+      "candidate_answer": "Based on the input documents provided, there is no information available to answer the question. The documents are empty (no text was provided between the BEGIN and END markers). Therefore, I cannot determine which additional organisation was added to the \"support if amended\" list between June 18th and July 2nd, 2024.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_083",
+      "question_id": "83",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "10",
+      "candidate_answer": "I cannot answer the question because the input documents were not provided. The section labeled \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty, so there is no information about the Senate Bill from February 7th, 2024, or any amendments to it.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_084",
+      "question_id": "84",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "April 2nd, 2024.",
+      "candidate_answer": "Based on the input documents provided, there is no information available to answer the question. The documents are empty, so I cannot determine the date of the version for hearing that included the proposed amendment to define \"positive safety determination\" in section 1(c) of the Bill.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_085",
+      "question_id": "85",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "CalChamber.",
+      "candidate_answer": "Based on the input documents provided, there is no information available to answer the question. The documents are empty (they contain only the \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" markers with no content in between), and there is no reference to any Assembly Privacy and Consumer Protection hearing on June 18, nor any company positions on liability for harm or \"full shutdown\" capabilities.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_086",
+      "question_id": "86",
+      "document_set_id": "ind_ai",
+      "official_answer": "0.16%",
+      "candidate_answer": "I cannot answer this question because the input documents provided are empty. There is no information about global AI discussion or the University of New South Wales to calculate a proportion.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_087",
+      "question_id": "87",
+      "document_set_id": "ind_ai",
+      "official_answer": "10%",
+      "candidate_answer": "Based on the input documents provided, there is no information available to answer the question. The documents are empty (they contain only the \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" markers with no content in between). Therefore, I cannot determine the percentage of Australian businesses seeking AI skills in 2024 or how that compares to two years prior.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_088",
+      "question_id": "88",
+      "document_set_id": "ind_ai",
+      "official_answer": "148 companies.",
+      "candidate_answer": "I cannot answer this question because no input documents were provided. The section labeled \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty, so there is no data about Australian AI companies or their founding dates to reference. Please provide the relevant documents.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_089",
+      "question_id": "89",
+      "document_set_id": "ind_ai",
+      "official_answer": "31.8%",
+      "candidate_answer": "Based on the input documents provided, there is no information available to answer the question. The documents are empty (they contain only the \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" markers with no content in between). Therefore, I cannot determine the percentage difference between AI-related job postings and cyber security skill needs in Australia for 2022.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_090",
+      "question_id": "90",
+      "document_set_id": "ind_clean",
+      "official_answer": "30.4%",
+      "candidate_answer": "Based on the provided documents, there is no information available to answer the question. The input documents are empty.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_091",
+      "question_id": "91",
+      "document_set_id": "ind_aus_retail",
+      "official_answer": "The Iconic",
+      "candidate_answer": "Based on the input documents provided, there are no documents or text included. Therefore, I cannot identify any company or CEO mentioned in them. \n\nIf you provide the documents, I can search for the relevant quote about efficient, fast delivery.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_092",
+      "question_id": "92",
+      "document_set_id": "ind_aus_retail",
+      "official_answer": "9",
+      "candidate_answer": "Based on the input documents provided, there are no documents or content included. The section between \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty. \n\nTherefore, I cannot answer the question because there is no information about retail profiles, supermarket chains, food waste initiatives, or the author's responsibilities.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_093",
+      "question_id": "93",
+      "document_set_id": "ind_fow",
+      "official_answer": "Baby Boomer",
+      "candidate_answer": "Based solely on the provided documents, I cannot answer your question. The input documents section is empty, so there is no information about generations, age ranges, or birth years to determine which generation you belong to.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_094",
+      "question_id": "94",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "14%",
+      "candidate_answer": "Based on the input documents provided, there is no information available to answer the question. The documents are empty, so I cannot determine the percentage of American Gen-Z or millennial customers who purchased a product or service promoted by virtual influencers in 2022.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_095",
+      "question_id": "95",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "50%.",
+      "candidate_answer": "I am unable to answer the question because no input documents were provided. The section labeled \"BEGIN INPUT DOCUMENTS\" and \"END INPUT DOCUMENTS\" is empty, so there is no data on marketing employees or AI usage percentages to reference.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_096",
+      "question_id": "96",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "The Amazon Titan Image Generator.",
+      "candidate_answer": "Based on the input documents provided, there is no information available to answer the question. The document set is empty, so I cannot identify any generative AI technology or the company recognized for marketing excellence in the Ecommerce category of the 2024 CMO Survey Awards.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_097",
+      "question_id": "97",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "Content Creators",
+      "candidate_answer": "Based solely on the input documents provided, I cannot answer this question. The documents are empty, so there is no information about Carney and Quill, Brandwatch, or the groups mentioned in the question.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_098",
+      "question_id": "98",
+      "document_set_id": "mkt_gaming",
+      "official_answer": "Guidance on advertising in-game purchases, Community of Advertising Practice",
+      "candidate_answer": "Based on the input documents provided, there are no documents to analyze. Therefore, I cannot identify any advertising policy related document, its title, or the responsible organization. \n\nIf you provide the relevant documents, I can answer your question accurately.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_099",
+      "question_id": "99",
+      "document_set_id": "mkt_gaming",
+      "official_answer": "Guidance on advertising in-game purchases, No cheat-codes needed - Videogame advertising guide.",
+      "candidate_answer": "Based on the input documents provided, there are no documents available to review. The input section is empty, so I cannot provide the full titles of any documents. Please provide the relevant documents for me to answer your question.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_100",
+      "question_id": "100",
+      "document_set_id": "sur_con",
+      "official_answer": "Deloitte: 2022 Engineering and Construction Industry Outlook, ACEC Research Institute: 2021-2025 Engineering Industry Forecast.",
+      "candidate_answer": "Based on the input documents provided, there are no documents available to review. The input section is empty, meaning no documents were supplied for analysis.\n\nTherefore, I cannot identify any documents that provide outlooks for the year 2022, nor can I outline their titles or originating organizations. Please provide the relevant documents so I can assist you with your research on construction trends.",
+      "grade": "INCORRECT"
+    }
+  ],
+  "invalid_grade_rows": [],
+  "semantic_hit_audit": []
+}

@@ -1,0 +1,10 @@
+condition,policy,window,questions,prompt kept,input tokens,exact match,MRCR score,correct,gained vs middle,lost vs middle,p vs middle,exact match at 130K,exact match at 262K,exact match at 522K,exact match at 1.04M,prefix compliance,output tokens,output limit hit,retried requests,generation s/question,retrieval + packing s/question,embedding minutes,run minutes
+middle_128k,truncation: middle,131072,120/120,0.4567,126976.0,0.1917,0.2238,23/120,,,,0.3333,0.2667,0.1,0.0667,1.0,404.175,0,0,4.7171,,,14
+upgraded_128k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",131072,120/120,0.4567,126955.9083,0.3167,0.3423,38/120,21,6,0.0059,0.3667,0.3333,0.3333,0.2333,1.0,389.4583,0,0,9.6062,3.0809,1,28
+oracle_128k,"oracle: fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",131072,120/120,0.4567,126953.8833,0.3583,0.3801,43/120,27,7,0.0008,0.4333,0.2667,0.4,0.3333,1.0,394.1667,0,0,9.6405,3.0456,1,28
+bm25_recipe_128k,"bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor",131072,120/120,0.4567,126955.8667,0.2833,0.3091,34/120,20,9,0.0614,0.4,0.2,0.2667,0.2667,1.0,393.4667,0,0,9.6059,3.2725,0,28
+middle_64k,truncation: middle,65536,120/120,0.221,61439.925,0.1083,0.13,13/120,,,,0.2333,0.1333,0.0667,0.0,1.0,403.7917,0,0,4.037,,,13
+upgraded_64k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,120/120,0.2209,61411.25,0.3,0.3252,36/120,30,7,0.0002,0.4333,0.2667,0.4,0.1,1.0,404.3167,0,0,6.3662,4.1772,1,24
+oracle_64k,"oracle: fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,120/120,0.2209,61416.2167,0.3333,0.3639,40/120,34,7,0.0,0.3667,0.3333,0.3667,0.2667,1.0,386.9667,0,0,6.2338,4.2439,1,24
+middle_32k,truncation: middle,32768,120/120,0.1031,28671.975,0.0917,0.1147,11/120,,,,0.1667,0.1667,0.0333,0.0,1.0,378.8667,0,0,3.4992,,,11
+upgraded_32k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",32768,120/120,0.103,28643.1917,0.2417,0.2652,29/120,24,6,0.0014,0.1667,0.3667,0.2667,0.1667,1.0,407.7667,0,0,4.7375,2.6961,1,18

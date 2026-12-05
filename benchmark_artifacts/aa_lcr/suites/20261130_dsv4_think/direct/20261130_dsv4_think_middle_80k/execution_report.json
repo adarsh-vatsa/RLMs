@@ -1,0 +1,89 @@
+{
+  "selected_count": 100,
+  "supported_count": 100,
+  "supported_fraction": 1.0,
+  "status_counts": {
+    "ok": 100
+  },
+  "grading_pending_count": 100,
+  "quality": {},
+  "input_tokens": 7729477,
+  "output_tokens": 474132,
+  "verifier_input_tokens": 0,
+  "verifier_output_tokens": 0,
+  "attempts": 100,
+  "verifier_attempts": 0,
+  "ingest_ms": 0.0,
+  "retrieval_ms": 0.0,
+  "packing_ms": 0.0,
+  "generation_ms": 4300987.690878101,
+  "cache_verification_ms": 0.0,
+  "denominator": "supported selected examples; execution failures score zero; unresolved grading is incomplete",
+  "by_route": {
+    "direct_fit": {
+      "selected_count": 12,
+      "supported_count": 12,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 12
+      },
+      "grading_pending_count": 12,
+      "quality": {},
+      "input_tokens": 874017,
+      "output_tokens": 64804,
+      "verifier_input_tokens": 0,
+      "verifier_output_tokens": 0,
+      "attempts": 12,
+      "verifier_attempts": 0,
+      "ingest_ms": 0.0,
+      "retrieval_ms": 0.0,
+      "packing_ms": 0.0,
+      "generation_ms": 575059.0549707413,
+      "cache_verification_ms": 0.0
+    },
+    "middle_truncated": {
+      "selected_count": 88,
+      "supported_count": 88,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 88
+      },
+      "grading_pending_count": 88,
+      "quality": {},
+      "input_tokens": 6855460,
+      "output_tokens": 409328,
+      "verifier_input_tokens": 0,
+      "verifier_output_tokens": 0,
+      "attempts": 88,
+      "verifier_attempts": 0,
+      "ingest_ms": 0.0,
+      "retrieval_ms": 0.0,
+      "packing_ms": 0.0,
+      "generation_ms": 3725928.6359073594,
+      "cache_verification_ms": 0.0
+    }
+  },
+  "by_source_band": {
+    "[65536,131072)": {
+      "selected_count": 100,
+      "supported_count": 100,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 100
+      },
+      "grading_pending_count": 100,
+      "quality": {},
+      "input_tokens": 7729477,
+      "output_tokens": 474132,
+      "verifier_input_tokens": 0,
+      "verifier_output_tokens": 0,
+      "attempts": 100,
+      "verifier_attempts": 0,
+      "ingest_ms": 0.0,
+      "retrieval_ms": 0.0,
+      "packing_ms": 0.0,
+      "generation_ms": 4300987.690878101,
+      "cache_verification_ms": 0.0
+    }
+  }
+}

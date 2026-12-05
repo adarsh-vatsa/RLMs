@@ -1,0 +1,380 @@
+{
+  "run_dir": "/mmfs1/home/edogu/adarsh-rlms/benchmark_artifacts/aa_lcr/suites/20261130_dsv4_think/regrades/DeepSeek-V4-Flash-0731/direct/20261130_dsv4_think_middle_80k",
+  "benchmark_target": "aa_lcr_reasoning",
+  "experiment": "direct",
+  "dataset_version": "1.1",
+  "dataset_revision": "9a77ef56b717057ade24ceab4d273712a0b4f19e",
+  "evaluator_model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "grader_prompt_version": "aa_lcr_equality_v1.1",
+  "max_output_tokens": 81920,
+  "grader_api_style": "vllm",
+  "grader_reasoning_effort": "none",
+  "output_length_terminated_count": 0,
+  "grader_length_terminated_count": 0,
+  "executor_finish_reason_counts": {
+    "stop": 100
+  },
+  "scored_rows": 100,
+  "answer_accuracy": 0.63,
+  "valid_grade_accuracy": 0.63,
+  "invalid_grade_count": 0,
+  "api_error_count": 0,
+  "by_document_category": {
+    "Academia": {
+      "rows": 5,
+      "valid_grades": 5,
+      "accuracy": 0.6,
+      "cache_hit_rate": 0.0
+    },
+    "Company_Documents": {
+      "rows": 63,
+      "valid_grades": 63,
+      "accuracy": 0.714286,
+      "cache_hit_rate": 0.0
+    },
+    "Government_Consultations": {
+      "rows": 11,
+      "valid_grades": 11,
+      "accuracy": 0.363636,
+      "cache_hit_rate": 0.0
+    },
+    "Industry_Reports": {
+      "rows": 8,
+      "valid_grades": 8,
+      "accuracy": 0.625,
+      "cache_hit_rate": 0.0
+    },
+    "Legal": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.166667,
+      "cache_hit_rate": 0.0
+    },
+    "Marketing": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.666667,
+      "cache_hit_rate": 0.0
+    },
+    "Survey_Reports": {
+      "rows": 1,
+      "valid_grades": 1,
+      "accuracy": 1.0,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "by_route": {
+    "direct_fit": {
+      "rows": 12,
+      "valid_grades": 12,
+      "accuracy": 0.833333,
+      "cache_hit_rate": 0.0
+    },
+    "middle_truncated": {
+      "rows": 88,
+      "valid_grades": 88,
+      "accuracy": 0.602273,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "incorrect_rows": [
+    {
+      "case_id": "aa_lcr_002",
+      "question_id": "2",
+      "document_set_id": "ac_markets",
+      "official_answer": "Apple v. Samsung, Crocs Inc. v. European Union Intellectual Property Office",
+      "candidate_answer": "The documents do not contain trademark infringement cases. The relevant non-Delhi design-right cases are: Apple Inc. v Samsung Electronics Co., Ltd., Crocs Inc. v European Union Intellectual Property Office.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_005",
+      "question_id": "5",
+      "document_set_id": "ac_hack",
+      "official_answer": "Liu et al., 2023, Jailbreaking chatgpt via prompt engineering: An empirical study.",
+      "candidate_answer": "The paper to refer to is:\n\n**\u201cIgnore This Title and HackAPrompt: Exposing Systemic Vulnerabilities of LLMs through a Global Scale Prompt Hacking Competition\u201d**\n\nIt includes the \u201cCustomized Evaluator\u201d methodology for labeling LLM outputs as benign vs. malicious.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_008",
+      "question_id": "8",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "2537553",
+      "candidate_answer": "2,401,553",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_018",
+      "question_id": "18",
+      "document_set_id": "co_dc_ann_sup_b",
+      "official_answer": "Melbourne - 2, Sydney - 4",
+      "candidate_answer": "Based on NEXTDC\u2019s 1H24 report (half-year ended 31 December 2023), the cities where built capacity was added are:\n\n- **Port Hedland** \u2014 0.5 MW added \u2192 Digital Realty has **0** data centers  \n- **Melbourne** \u2014 3 MW added \u2192 Digital Realty has **2** data centers  \n- **Sydney** \u2014 4 MW added \u2192 Digital Realty has **4** data centers  \n\nAscending order by NEXTDC built capacity added:\n\n**Port Hedland \u2014 0; Melbourne \u2014 2; Sydney \u2014 4.**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_019",
+      "question_id": "19",
+      "document_set_id": "co_dc_press_a",
+      "official_answer": "-76%, -42%",
+      "candidate_answer": "2%,2%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_026",
+      "question_id": "26",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "6.2 (Q3 2023) or 6.4 (Q2 2023) - both are correct and one or both is a correct answer",
+      "candidate_answer": "6.3x",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_027",
+      "question_id": "27",
+      "document_set_id": "co_dc_dr_press",
+      "official_answer": "60.8 acres",
+      "candidate_answer": "Approximately **57.8 acres** of land were acquired or added through right-of-use agreements during the trailing 12 months ended June 30, 2024, based on the disclosed acquisitions:\n\n- Marseille MRS6 acquisition: **27 acres**\n- Marseille MRS5 right-of-use agreement: **2.7 acres**\n- Paris land purchase: **~19 acres**\n- Osaka land acquisition: **5 acres**\n- Amsterdam land acquisition: **4.1 acres**\n\n**Total: ~57.8 acres.**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_028",
+      "question_id": "28",
+      "document_set_id": "co_dc_dr_press",
+      "official_answer": "65.8%",
+      "candidate_answer": "19 acres of land were sold (the 19-acre vacant land sale in Sydney).\n\nTotal acres of land acquired, including right-of-use agreements:\n- 27 acres (MRS6) + 2.7 acres (MRS5 ROU) + 19 acres (Paris) + 5 acres (Osaka) + 4.1 acres (Amsterdam) = **57.8 acres**\n\nPercentage sold = 19 \u00f7 57.8 = **32.9%**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_029",
+      "question_id": "29",
+      "document_set_id": "co_dc_dr_press",
+      "official_answer": "20.8",
+      "candidate_answer": "Based on the explicitly reported acreage in the provided documents:\n\n**Acquired / right-of-use land:**\n- MRS5 right-of-use: 2.7 acres\n- MRS6 purchase: 27.0 acres\n- Paris land purchase: 19.0 acres\n- Osaka land purchase: 5.0 acres\n- Amsterdam land parcel: 4.1 acres\n\n**Total acquired/entered:** 57.8 acres\n\n**Land sold:**\n- Sydney vacant land sale: 19.0 acres\n\n**Net land acquired:**  \n57.8 \u2212 19.0 = **38.8 acres**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_034",
+      "question_id": "34",
+      "document_set_id": "co_dc_eq_history",
+      "official_answer": "British Pound",
+      "candidate_answer": "The currency with the most unique percentage values in the 2023 quarterly revenue breakdown was the **Euro (EUR)**.\n\nIts values across the four 2023 quarters were:\n\n- Q1 2023: **20%**\n- Q2 2023: **20%**\n- Q3 2023: **19%**\n- Q4 2023: **21%**\n\nSo it had **3 unique values** \u2014 more than any other listed currency.\n\n**Answer: Euro (EUR)**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_035",
+      "question_id": "35",
+      "document_set_id": "co_dc_eq_history",
+      "official_answer": "Q4 of 2023",
+      "candidate_answer": "Based on the quarter-specific figures provided, **Q2 2023** had the largest reported number of closed deals: **more than 4,100 deals**.\n\nFor comparison:\n- Q1 2023: approximately **4,000 deals**\n- Q1 2024: **3,800 deals**\n\nQ3 2023 and Q4 2023 quarterly closed-deal counts are not provided in the documents, so a definitive comparison across all listed quarters cannot be made. Among the quarters with disclosed counts, **Q2 2023** is the largest.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_036",
+      "question_id": "36",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "1948 (round up from 1947.4)",
+      "candidate_answer": "Using FY23 customer count of **1,820** and the FY22\u2192FY23 interconnection growth of **7%**:\n\n**1,820 \u00d7 1.07 = 1,947.4**\n\nRounded to the nearest whole number:\n\n**1,947 customers**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_043",
+      "question_id": "43",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Annick Baumann, George Iwanyc, Ittai Kidron, Fred Lee, Sophie Lee,Shebly Seyrafi,Brent Thill,Allan Verkhovski, Patrick Walravens, Alex Zukin",
+      "candidate_answer": "Based on the two Asana earnings calls, the analysts who attended only one call are:\n\n- Baumann, Annick\n- Iwanyc, George\n- Jausovec, Tim\n- Kidron, Ittai\n- Lee, Fred\n- Lee, Sophie\n- Seyrafi, Shebly\n- Thill, Brent\n- Verkhovski, Allan\n- Walravens, Patrick\n- Zukin, Alex",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_048",
+      "question_id": "48",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Brent John Thill, 3 times",
+      "candidate_answer": "Michael Bird, 2 times.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_049",
+      "question_id": "49",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Wolfe Research LLC, SVB Securities, Wells Fargo Securities, D.A. Davidson & Co., Oppenheimer & Co. Inc., MoffettNathanson LLC",
+      "candidate_answer": "Based on the analyst participant lists for the two Smartsheet earnings calls:\n\n- **Only in the Q3 FY23 call (Dec 2022):** MoffettNathanson  \n- **Only in the Q4 FY23 call (Mar 2023):** Wolfe Research, SVB Securities, William Blair, Wells Fargo, and D.A. Davidson",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_055",
+      "question_id": "55",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "1. Smartsheet\\n2. Asana",
+      "candidate_answer": "1. **Smartsheet** \u2014 $256.9M (Q4 FY2024 revenue)\n\n**Atlassian** and **Asana** are excluded from the Q4 ranking: Atlassian\u2019s provided call only cites FY2024 total revenue of $4.4B, not an explicit Q4 FY2024 revenue figure, and Asana\u2019s provided call is Q2 FY2024, not Q4.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_057",
+      "question_id": "57",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "Asana",
+      "candidate_answer": "None of the companies in the provided documents explicitly reported their latest total number of paid seats.\n\nAtlassian discussed \u201cpaid seats\u201d qualitatively (for example, a 3x increase in Cloud paid seats), but did not disclose a total paid-seat count. Smartsheet and Asana reported metrics such as users, customers, ARR, or net retention, not total paid seats.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_058",
+      "question_id": "58",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "1. Q4 2024 - 10 analysts\\n2. Q2 2024 - 9 analysts\\n3. Q3 2024 - 8 analysts",
+      "candidate_answer": "Based only on the provided documents, the sole Asana earnings call included is **Asana Q2 FY2024** (September 5, 2023), which had **9 external analysts** participating.\n\n**Ranking:**\n1. **Q2 FY2024 \u2014 9 analysts**\n\nNo other Asana quarters are provided in the documents to rank.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_062",
+      "question_id": "62",
+      "document_set_id": "co_pro_asana_rel_tran",
+      "official_answer": "Anne Raimondi",
+      "candidate_answer": "Dustin Moskovitz answered Andrew DeGasperi\u2019s first question.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_065",
+      "question_id": "65",
+      "document_set_id": "co_pro_ssheet_rel_tran",
+      "official_answer": "In Q2 2024, customers spending $5,000 or more grew by 14% year-over-year. In Q3 2024, it grew by 11%.",
+      "candidate_answer": "Based on the provided documents, the comparable Q3 FY2024 figure is clearly disclosed: customers with ACV/ARR of **$5,000 or more grew 11% year over year** (to 19,389).\n\nHowever, the supplied materials do **not** include the Q2 FY2024 growth percentage for customers spending $5,000+ annually. The Q2 call shows the dollar-based net retention rate was **121%**, while the Q3 rate was **118%** \u2014 so the documented trend was actually a decline, not an increase. A direct Q2 vs. Q3 comparison for the $5,000+ customer growth metric cannot be determined from the provided documents.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_069",
+      "question_id": "69",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Afterpay, Zip",
+      "candidate_answer": "Based on the provided documents, the submissions from Buy Now, Pay Later companies are:\n\n- **Afterpay**\n- **National Australia Bank (NAB)** \u2013 as the provider of **NAB Now Pay Later**\n- **Zip**\n\nSo, in alphabetical order, read: **Afterpay**, **National Australia Bank (NAB)**, **Zip**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_071",
+      "question_id": "71",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Financial Counselling Victoria",
+      "candidate_answer": "Good Shepherd.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_072",
+      "question_id": "72",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Australian Financial Complaints Authority (AFCA), Australian Securities and Investments Commission, CHOICE, Economic Abuse Reference Group, Financial Brokers of Australasia Limited, Hamilton Locke, Law Council of Australia, Zip Co.",
+      "candidate_answer": "The submissions that explicitly mention section 133BXF by name are from:\n\n1. CHOICE \u2013 joint consumer submission  \n2. Finance Brokers Association of Australasia  \n3. Hamilton Locke  \n4. Law Council of Australia  \n5. Zip Co Limited  \n\nListed alphabetically by primary organisation.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_073",
+      "question_id": "73",
+      "document_set_id": "gc_screen",
+      "official_answer": "Sameer",
+      "candidate_answer": "Neither Sameer nor David is entirely accurate, but **David is more correct in substance**.\n\n- Sameer is only correct in a narrow sense: there is **no specific, standalone prohibition on screen scraping** in Australian law. The Treasury discussion paper itself says screen scraping is **\u201cnot explicitly regulated.\u201d**\n\n- However, screen scraping is **not unregulated**. Existing legal frameworks can apply to how data is collected, used, stored and disclosed, including the **Privacy Act 1988**, the **ePayments Code** (for banks and other subscribers), **responsible lending laws**, and general **misleading or deceptive conduct** provisions.\n\n- David\u2019s reference to the **Privacy Act Review** is relevant but slightly imprecise: the Review was a **reform/review process** that proposed stronger privacy protections, rather than being an existing regulation that directly prohibits screen scraping. Still, the Privacy Act itself is one example of an existing framework that can apply to screen scraping practices.\n\nSo the best answer is: **David is broadly correct that Sameer\u2019s \u201cno regulation\u201d claim is wrong**, but the stronger point is not that the Privacy Act Review is a current ban\u2014it is that screen scraping operates within a range of existing legal obligations and is subject to ongoing regulatory reform.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_074",
+      "question_id": "74",
+      "document_set_id": "gc_screen",
+      "official_answer": "Beforepay, Wagepay, Wagetap",
+      "candidate_answer": "Beforepay Group Limited (Beforepay)",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_076",
+      "question_id": "76",
+      "document_set_id": "gc_wnc",
+      "official_answer": "$16,400,000",
+      "candidate_answer": "The provided documents do not contain any information about the Australian Society of Authors or any estimated total annual advance earned by that organization. The documents focus on non-compete clauses, restraint of trade, no-poach agreements, and related labour market competition issues, but the Australian Society of Authors is not mentioned anywhere in the input materials.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_078",
+      "question_id": "78",
+      "document_set_id": "gc_wnc",
+      "official_answer": "Australian Chamber of Commerce and Industry, Joellen Riley Munton, Law Council of Australia. Accept alphabetical ordering with or without accounting for titles of names.",
+      "candidate_answer": "Law Council of Australia",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_080",
+      "question_id": "80",
+      "document_set_id": "legal_eu_ai",
+      "official_answer": "No. The AI Act does not apply to public authorities in non-EU countries.",
+      "candidate_answer": "Based on the documents, the EU AI Act can apply to public authorities outside the EU in certain circumstances.\n\nThe documents state that the AI Act applies extraterritorially to:\n\n- providers placing AI systems on the EU market or putting them into service, wherever they are established;\n- deployers located in the EU; and\n- providers and deployers in third countries **if the output produced by the AI system is intended to be used in the EU**.\n\nSo if the NSW government is a provider or deployer of an AI system and its AI-generated output \u2014 such as identifying mobile devices \u2014 is used in the EU, the AI Act would generally apply.\n\nHowever, there is an explicit exception: the AI Act does **not** apply to public authorities of a third country when they are acting in the framework of international agreements concluded at national or European level for law enforcement and judicial cooperation with the EU or its Member States.\n\nSo the answer is: **Yes, generally \u2014 unless the NSW government is acting under such an international law-enforcement or judicial-cooperation agreement.** The prompt does not mention such an agreement, so on the facts given, the AI Act would likely apply.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_081",
+      "question_id": "81",
+      "document_set_id": "legal_eu_ai",
+      "official_answer": "by August 2, 2026.",
+      "candidate_answer": "The startup is **not required to fully comply with the high-risk AI system obligations at the time it places the system on the market on 1 June 2025**.\n\nUnder the EU AI Act\u2019s transitional rules:\n\n- The general high-risk obligations under **Article 6(1) and Annex I** become applicable on **2 August 2027**.\n- However, because this high-risk AI system was placed on the market **before 2 August 2026**, **Article 111(2)** grandfathers it: it only becomes subject to the full high-risk obligations if it is later subject to a **significant change in its design or intended purpose**.\n\nSo, the startup must comply **if and when such a significant change occurs after 2 August 2026**. If no significant change is made, the system placed on 1 June 2025 does not have a separate fixed compliance deadline for full high-risk compliance.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_082",
+      "question_id": "82",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "American Economic Liberties Project.",
+      "candidate_answer": "Based on the provided documents, the July 2, 2024 hearing analysis is not included, so the additional organization added to the \u201csupport if amended\u201d list cannot be identified from these materials. The June 18, 2024 list in the documents already included **American Economic Liberties Project**, **Electronic Frontier Foundation**, and **Oakland Privacy**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_083",
+      "question_id": "83",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "10",
+      "candidate_answer": "Based on the provided documents, the bill was amended **8 times** after February 7, 2024, in the Senate and Assembly combined.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_085",
+      "question_id": "85",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "CalChamber.",
+      "candidate_answer": "**Y Combinator** would disagree.\n\nIn opposing SB 1047, Y Combinator argued that liability for misuse of AI/large language models should rest with the **users who abuse the tools**, not with the developers who create them \u2014 directly contradicting the statement that the developer, not the user, should be liable.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_086",
+      "question_id": "86",
+      "document_set_id": "ind_ai",
+      "official_answer": "0.16%",
+      "candidate_answer": "10.10%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_087",
+      "question_id": "87",
+      "document_set_id": "ind_ai",
+      "official_answer": "10%",
+      "candidate_answer": "The supplied documents do not contain a direct comparison of the percentage of Australian businesses seeking AI skills in 2024 versus two years prior. So that exact figure cannot be determined from the provided materials.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_089",
+      "question_id": "89",
+      "document_set_id": "ind_ai",
+      "official_answer": "31.8%",
+      "candidate_answer": "Based on the provided documents, the 2022 proportion of Australian job postings that were AI-related was **1.2%**. However, the documents do **not** provide the 2022 proportion of Australian businesses reporting a need for cyber security skills, so the percentage difference **cannot be determined** from the given material.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_094",
+      "question_id": "94",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "14%",
+      "candidate_answer": "40%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_095",
+      "question_id": "95",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "50%.",
+      "candidate_answer": "26%",
+      "grade": "INCORRECT"
+    }
+  ],
+  "invalid_grade_rows": [],
+  "semantic_hit_audit": []
+}

@@ -1,0 +1,342 @@
+{
+  "run_dir": "/mmfs1/home/edogu/adarsh-rlms/benchmark_artifacts/aa_lcr/suites/20261130_dsv4_think/regrades/DeepSeek-V4-Flash-0731/hybrid/20261130_dsv4_think_position_recipe",
+  "benchmark_target": "aa_lcr_reasoning",
+  "experiment": "hybrid",
+  "dataset_version": "1.1",
+  "dataset_revision": "9a77ef56b717057ade24ceab4d273712a0b4f19e",
+  "evaluator_model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "grader_prompt_version": "aa_lcr_equality_v1.1",
+  "max_output_tokens": 81920,
+  "grader_api_style": "vllm",
+  "grader_reasoning_effort": "none",
+  "output_length_terminated_count": 0,
+  "grader_length_terminated_count": 0,
+  "executor_finish_reason_counts": {
+    "stop": 100
+  },
+  "scored_rows": 100,
+  "answer_accuracy": 0.67,
+  "valid_grade_accuracy": 0.67,
+  "invalid_grade_count": 0,
+  "api_error_count": 0,
+  "by_document_category": {
+    "Academia": {
+      "rows": 5,
+      "valid_grades": 5,
+      "accuracy": 0.8,
+      "cache_hit_rate": 0.0
+    },
+    "Company_Documents": {
+      "rows": 63,
+      "valid_grades": 63,
+      "accuracy": 0.761905,
+      "cache_hit_rate": 0.0
+    },
+    "Government_Consultations": {
+      "rows": 11,
+      "valid_grades": 11,
+      "accuracy": 0.272727,
+      "cache_hit_rate": 0.0
+    },
+    "Industry_Reports": {
+      "rows": 8,
+      "valid_grades": 8,
+      "accuracy": 0.625,
+      "cache_hit_rate": 0.0
+    },
+    "Legal": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.5,
+      "cache_hit_rate": 0.0
+    },
+    "Marketing": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.5,
+      "cache_hit_rate": 0.0
+    },
+    "Survey_Reports": {
+      "rows": 1,
+      "valid_grades": 1,
+      "accuracy": 1.0,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "by_route": {
+    "dense_child_packed": {
+      "rows": 100,
+      "valid_grades": 100,
+      "accuracy": 0.67,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "incorrect_rows": [
+    {
+      "case_id": "aa_lcr_003",
+      "question_id": "3",
+      "document_set_id": "ac_markets",
+      "official_answer": "Medium-sized business",
+      "candidate_answer": "Based on the documents, you are most likely to have a **small business** \u2014 typically **1 to 19 employees**.\n\nThe report notes that around **93% of Australian employing businesses are small enterprises**, and research cited in the documents suggests that only a small share of SME leaders have strong growth ambitions. Many Australian small businesses are **\u201clifestyle businesses\u201d** \u2014 they may actively pursue opportunities and operate successfully, but they are **not seeking to expand significantly**.\n\nSo, if your business is not expanding but is still actively exploiting opportunities, the most likely size is a **small business**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_007",
+      "question_id": "7",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "Nasdaq",
+      "candidate_answer": "Digital Realty trades on the **New York Stock Exchange (NYSE)**, under the ticker symbol **DLR**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_008",
+      "question_id": "8",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "2537553",
+      "candidate_answer": "2,341,997 thousand dollars.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_018",
+      "question_id": "18",
+      "document_set_id": "co_dc_ann_sup_b",
+      "official_answer": "Melbourne - 2, Sydney - 4",
+      "candidate_answer": "- Port Hedland: 0 data centers\n- Melbourne: 2 data centers\n- Sydney: 4 data centers",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_022",
+      "question_id": "22",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "5000",
+      "candidate_answer": "The provided documents do not include Equinix\u2019s total headcount/employee count for Q1 2023 or Q3 2023.\n\nI can identify Equinix\u2019s adjusted EBITDA:\n\n- Q1 2023: $944 million  \n- Q3 2023: $936 million  \n\nBut without headcount data, adjusted EBITDA per employee cannot be calculated, so the difference cannot be determined from the given documents.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_024",
+      "question_id": "24",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "$204 million",
+      "candidate_answer": "In Q2 2023, **Equinix** reported an operating income decline of about **13.5%** versus Q1 2023.\n\n- Equinix Q2 2023 Adjusted EBITDA = **$901.170M**\n- Digital Realty Q2 2023 Adjusted EBITDA = **$696.604M**\n\nDifference:  \n**$901.170M \u2212 $696.604M = $204.566M**\n\nTo the nearest million: **$205 million**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_037",
+      "question_id": "37",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "1. Douglas Flynn\\n2. Jennifer Lambert\\n3. Stephen Smith\\n4. Stuart Davis\\n5. Dr Gregory J Clark AC\\n6. Dr Eileen Doyle",
+      "candidate_answer": "Based on the provided documents, the individual FY23 Non-Executive Director board fee amounts are not included in the supplied text. Therefore, a precise ranking cannot be determined from these documents.\n\nThe FY23 Non-Executive Directors identified were: Douglas Flynn, Stuart Davis, Dr Gregory J Clark AC, Stephen Smith, Jennifer Lambert and Dr Eileen Doyle. Maria Leftakis was appointed after FY23 and is not included.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_038",
+      "question_id": "38",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "1. H1 2024, \\n2. H1 2022, \\n3. H1 2023",
+      "candidate_answer": "Using the reported revenue figures and deriving second-half totals from annual minus first-half figures, the ranking by absolute percentage change versus the same half-year in the prior year is:\n\n| Rank | Half-year | Revenue | Prior-year same half | Absolute % change |\n|---:|---|---:|---:|---:|\n| 1 | 2H23 (Jan\u2013Jun 2023) | A$202.7m | 2H22: A$146.5m | **+38.4%** |\n| 2 | 1H24 (Jul\u2013Dec 2023) | A$209.1m | 1H23: A$159.7m | **+30.9%** |\n| 3 | 1H22 (Jul\u2013Dec 2021) | A$144.5m | 1H21: A$121.6m | **+18.8%** |\n| 4 | 2H22 (Jan\u2013Jun 2022) | A$146.5m | 2H21: A$124.5m | **+17.7%** |\n| 5 | 1H23 (Jul\u2013Dec 2022) | A$159.7m | 1H22: A$144.5m | **+10.5%** |",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_040",
+      "question_id": "40",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "June 2024",
+      "candidate_answer": "August 2024",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_048",
+      "question_id": "48",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Brent John Thill, 3 times",
+      "candidate_answer": "Pinjalim Bora, 0 times.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_049",
+      "question_id": "49",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Wolfe Research LLC, SVB Securities, Wells Fargo Securities, D.A. Davidson & Co., Oppenheimer & Co. Inc., MoffettNathanson LLC",
+      "candidate_answer": "Only in the **Q3 FY23 Smartsheet call** (Dec 1, 2022):\n\n- **Oppenheimer**\n- **Credit Suisse**\n- **MoffettNathanson**\n\nOnly in the **Q4 FY23 Smartsheet call** (Mar 14, 2023):\n\n- **SVB Securities**\n- **D.A. Davidson**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_055",
+      "question_id": "55",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "1. Smartsheet\\n2. Asana",
+      "candidate_answer": "Based solely on the provided documents:\n\n1. **Smartsheet** \u2014 Q4 FY2024 revenue: **$256.9 million**  \n   _Only company with an explicit Q4 revenue figure._\n\n**Atlassian** and **Asana** are **excluded** because their Q4 revenue dollar figures are not provided in the call excerpts. Atlassian\u2019s transcript mentions full-year FY2024 revenue of $4.4 billion, but not a Q4 figure; Asana only provides Q4 revenue growth percentage, not a dollar amount.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_059",
+      "question_id": "59",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "Atlassian, Smartsheet",
+      "candidate_answer": "Based solely on the provided documents, the only company with a determinable approximate public-listing date is **Atlassian**. In the Q2 FY2024 earnings call, Scott Farquhar says Atlassian \u201cfirst went public 8 years ago\u201d as of February 2024, placing its initial public listing around **2016**.\n\nSmartsheet and Asana do not have an explicit IPO/public-listing date stated in the provided documents, so they are excluded from the ranking.\n\n**Ranking:**\n\n1. **Atlassian Corporation** \u2014 publicly listed approximately 2016.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_060",
+      "question_id": "60",
+      "document_set_id": "co_pro_asana_rel_tran",
+      "official_answer": "9%",
+      "candidate_answer": "8 percentage points.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_062",
+      "question_id": "62",
+      "document_set_id": "co_pro_asana_rel_tran",
+      "official_answer": "Anne Raimondi",
+      "candidate_answer": "Tim M. Wan (Asana\u2019s CFO) answered Andrew DeGasperi\u2019s first question in the Q4 FY2023 earnings call, the quarter with revenue of $150.2 million.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_066",
+      "question_id": "66",
+      "document_set_id": "co_pro_ssheet_rel_tran",
+      "official_answer": "Q2 2024",
+      "candidate_answer": "Q1 and Q2 of fiscal year 2024 were tied for the highest GAAP operating loss as a percentage of total revenue, both at **15%**. Q3 was **14%**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_069",
+      "question_id": "69",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Afterpay, Zip",
+      "candidate_answer": "Based on the input documents, the submissions made by Buy Now, Pay Later companies are:\n\n1. **Afterpay** \u2013 Document 16\n2. **National Australia Bank (NAB)** \u2013 Document 7, in its capacity as a BNPL provider via \u201cNAB Now Pay Later\u201d\n3. **Zip Co Limited** \u2013 Document 22\n\nAlphabetical order:\n\n- Afterpay\n- National Australia Bank (NAB)\n- Zip Co Limited",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_071",
+      "question_id": "71",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Financial Counselling Victoria",
+      "candidate_answer": "Based on the information in the documents, CHOICE would be most strongly aligned with **Financial Counselling Australia** \u2014 and also with **Financial Rights Legal Centre** and **Consumer Action Law Centre**, which are named as CHOICE\u2019s partner organisations in the Financial Counselling Victoria submission. If a single organisation is required, **Financial Counselling Australia** is the clearest answer.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_072",
+      "question_id": "72",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Australian Financial Complaints Authority (AFCA), Australian Securities and Investments Commission, CHOICE, Economic Abuse Reference Group, Financial Brokers of Australasia Limited, Hamilton Locke, Law Council of Australia, Zip Co.",
+      "candidate_answer": "The submissions that explicitly mention **section 133BXF** by name are from:\n\n1. **Australian Securities and Investments Commission** (ASIC)\n2. **CHOICE** (lead organisation for the joint consumer submission)\n3. **Economic Abuse Reference Group**\n4. **Finance Brokers Association of Australasia**\n5. **Law Council of Australia**\n6. **Zip Co Limited**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_075",
+      "question_id": "75",
+      "document_set_id": "gc_wnc",
+      "official_answer": "1. the US\\n2. Australia\\n3. the UK\\n4. the Netherlands",
+      "candidate_answer": "Based on the data cited by the Australian Treasury, the ranking from lowest to highest proportion of workers covered by non-compete clauses is:\n\n**Netherlands \u2192 United Kingdom \u2192 United States \u2192 Australia**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_076",
+      "question_id": "76",
+      "document_set_id": "gc_wnc",
+      "official_answer": "$16,400,000",
+      "candidate_answer": "Based on the documents, the average annual advance earned by Australian authors is **$4,100**. The document does not provide a total annual advance earned by the Australian Society of Authors.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_077",
+      "question_id": "77",
+      "document_set_id": "gc_wnc",
+      "official_answer": "211",
+      "candidate_answer": "101 businesses.\n\nThis is based on the ABS data cited in the ACCI submission, which found that **18% of Australian businesses** use co-worker non-solicitation clauses. Applying this to 560 businesses:\n\n**560 \u00d7 18% = 100.8**, which rounds to **101**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_078",
+      "question_id": "78",
+      "document_set_id": "gc_wnc",
+      "official_answer": "Australian Chamber of Commerce and Industry, Joellen Riley Munton, Law Council of Australia. Accept alphabetical ordering with or without accounting for titles of names.",
+      "candidate_answer": "Law Council of Australia",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_079",
+      "question_id": "79",
+      "document_set_id": "gc_wnc",
+      "official_answer": "25",
+      "candidate_answer": "Based on the empirical study cited in the material (Chia and Ramsay, covering Australian judgments from 1989 to 2012), **16 judgments** resulted in a restraint being deemed valid but not enforced.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_080",
+      "question_id": "80",
+      "document_set_id": "legal_eu_ai",
+      "official_answer": "No. The AI Act does not apply to public authorities in non-EU countries.",
+      "candidate_answer": "Based on the documents, the EU AI Act can apply to public authorities outside the EU.\n\nThe Act\u2019s territorial scope extends to:\n\n- providers and deployers of AI systems established outside the EU, **if the output produced by the AI system is used in the EU** (Docs 3, 5, 6).\n\nSo if the NSW government uses an AI system to identify mobile devices within the EU, it is acting as a deployer outside the EU whose AI output is being used in the EU. That would generally bring it within the AI Act\u2019s scope.\n\nHowever, there is an exception: AI systems used by public authorities of a third country in the framework of international cooperation or agreements for law enforcement and judicial cooperation with the EU or a Member State may be excluded, provided adequate fundamental-rights safeguards exist (Doc 6). If the NSW government\u2019s use falls under such a cooperative arrangement, it may be exempt.\n\nBased only on the documents: **generally yes, the AI Act applies to public authorities outside the EU if the AI system\u2019s output is used in the EU**, unless a specific law-enforcement cooperation exception applies.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_081",
+      "question_id": "81",
+      "document_set_id": "legal_eu_ai",
+      "official_answer": "by August 2, 2026.",
+      "candidate_answer": "Because the startup plans to place the AI system on the market on **1 June 2025**, it is doing so **before the general application date of 2 August 2026**.\n\nUnder **Article 111 of the EU AI Act**, a high-risk AI system that is already placed on the market before **2 August 2026** does **not** have to immediately comply with all high-risk obligations on that date. Instead, the obligations apply **once the system undergoes a significant change in its design or intended purpose** after that date.\n\nSo, for this Austrian startup:\n\n- **It is not required to be fully compliant on 2 August 2026** merely because the high-risk rules generally start then.\n- **It must become fully compliant only when the AI system is subject to a significant change in design or intended purpose** after 2 August 2026.\n- If the system remains unchanged, the startup is not required to retrofit it with full high-risk compliance under this transitional rule.\n- If the startup were a public authority, an absolute deadline of **2 August 2030** would apply; but as a private startup, the \u201csignificant change\u201d trigger is the key point.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_085",
+      "question_id": "85",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "CalChamber.",
+      "candidate_answer": "The company that would disagree is **Y Combinator**. In its opposition letter, Y Combinator argued that liability for misuse should fall on users, not developers: **\u201cThe responsibility for the misuse of LLMs should rest with those who abuse these tools, not with the developers who create them.\u201d** It also objected to the mandatory \u201ckill switch\u201d/full-shutdown requirement, saying it could function as a de facto ban on open-source AI.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_086",
+      "question_id": "86",
+      "document_set_id": "ind_ai",
+      "official_answer": "0.16%",
+      "candidate_answer": "10.10%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_091",
+      "question_id": "91",
+      "document_set_id": "ind_aus_retail",
+      "official_answer": "The Iconic",
+      "candidate_answer": "The company is **Witchery**. Its managing director, Simon Schofield, talks about the importance of faster online delivery and overcoming shipping and delivery delays in the 2022 retail outlook.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_092",
+      "question_id": "92",
+      "document_set_id": "ind_aus_retail",
+      "official_answer": "9",
+      "candidate_answer": "The supermarket chain profile is **Harris Farm Markets** in the 2022 Outlook, written by **Stuart Ridley**.\n\nIn the same document, Stuart Ridley also authored the **Witchery** and **Superdry** retail profiles.\n\nSo the answer is **2**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_094",
+      "question_id": "94",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "14%",
+      "candidate_answer": "40%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_095",
+      "question_id": "95",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "50%.",
+      "candidate_answer": "26%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_098",
+      "question_id": "98",
+      "document_set_id": "mkt_gaming",
+      "official_answer": "Guidance on advertising in-game purchases, Community of Advertising Practice",
+      "candidate_answer": "The least relevant document is **\u201cGuidance on advertising in-game purchases\u201d**, produced by the **Committee of Advertising Practice (CAP)** and the **Broadcast Committee of Advertising Practice (BCAP)**.\n\nThis is a UK-specific advertising guidance document and would not apply to a video game studio or publisher that publishes exclusively in Australia.",
+      "grade": "INCORRECT"
+    }
+  ],
+  "invalid_grade_rows": [],
+  "semantic_hit_audit": []
+}

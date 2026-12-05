@@ -1,0 +1,252 @@
+  [EMBED] Loading Qwen3-Embedding-0.6B (batch_size=16, max_length=8192, device=cuda, dtype=bfloat16)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 12545.68it/s]
+  [EMBED] ✓ Loaded on cuda (595M params)
+[INIT] Corpus: mrcr_v2_20261130_dsv4_upgraded_32k (domain: mrcr_v2)
+[INIT] Semantic Cache Controller ready.
+
+  [DRAGNET] Retrieved 145 candidates in 16ms
+[MRCR] 1/120 dense_child_packed ok score=0.015364916773367477
+  [DRAGNET] Retrieved 145 candidates in 17ms
+[MRCR] 2/120 dense_child_packed ok score=0.01651499831479609
+  [DRAGNET] Retrieved 145 candidates in 17ms
+[MRCR] 3/120 dense_child_packed ok score=0.04177545691906005
+  [DRAGNET] Retrieved 145 candidates in 16ms
+[MRCR] 4/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 145 candidates in 17ms
+[MRCR] 5/120 dense_child_packed ok score=0.015157256536566882
+  [DRAGNET] Retrieved 145 candidates in 17ms
+[MRCR] 6/120 dense_child_packed ok score=0.033959351685104194
+  [DRAGNET] Retrieved 145 candidates in 17ms
+[MRCR] 7/120 dense_child_packed ok score=0.01703940362087327
+  [DRAGNET] Retrieved 145 candidates in 16ms
+[MRCR] 8/120 dense_child_packed ok score=0.038729329852045254
+  [DRAGNET] Retrieved 145 candidates in 16ms
+[MRCR] 9/120 dense_child_packed ok score=0.024536925667548712
+  [DRAGNET] Retrieved 145 candidates in 17ms
+[MRCR] 10/120 dense_child_packed ok score=0.03255340793489318
+  [DRAGNET] Retrieved 145 candidates in 16ms
+[MRCR] 11/120 dense_child_packed ok score=0.05405405405405406
+  [DRAGNET] Retrieved 145 candidates in 16ms
+[MRCR] 12/120 dense_child_packed ok score=0.013311148086522463
+  [DRAGNET] Retrieved 145 candidates in 16ms
+[MRCR] 13/120 dense_child_packed ok score=0.03353658536585366
+  [DRAGNET] Retrieved 145 candidates in 16ms
+[MRCR] 14/120 dense_child_packed ok score=0.040997229916897505
+  [DRAGNET] Retrieved 145 candidates in 16ms
+[MRCR] 15/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 145 candidates in 15ms
+[MRCR] 16/120 dense_child_packed ok score=0.08592592592592592
+  [DRAGNET] Retrieved 145 candidates in 16ms
+[MRCR] 17/120 dense_child_packed ok score=0.03323375653472741
+  [DRAGNET] Retrieved 145 candidates in 16ms
+[MRCR] 18/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 145 candidates in 16ms
+[MRCR] 19/120 dense_child_packed ok score=0.040455120101137804
+  [DRAGNET] Retrieved 145 candidates in 16ms
+[MRCR] 20/120 dense_child_packed ok score=0.018464120856063786
+  [DRAGNET] Retrieved 145 candidates in 16ms
+[MRCR] 21/120 dense_child_packed ok score=0.049959382615759544
+  [DRAGNET] Retrieved 145 candidates in 16ms
+[MRCR] 22/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 145 candidates in 16ms
+[MRCR] 23/120 dense_child_packed ok score=0.045924700041373605
+  [DRAGNET] Retrieved 145 candidates in 15ms
+[MRCR] 24/120 dense_child_packed ok score=0.02031694433157253
+  [DRAGNET] Retrieved 145 candidates in 16ms
+[MRCR] 25/120 dense_child_packed ok score=0.008521516829995739
+  [DRAGNET] Retrieved 145 candidates in 16ms
+[MRCR] 26/120 dense_child_packed ok score=0.026462395543175487
+  [DRAGNET] Retrieved 145 candidates in 16ms
+[MRCR] 27/120 dense_child_packed ok score=0.018893387314439947
+  [DRAGNET] Retrieved 145 candidates in 16ms
+[MRCR] 28/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 145 candidates in 15ms
+[MRCR] 29/120 dense_child_packed ok score=0.0270848182466144
+  [DRAGNET] Retrieved 145 candidates in 17ms
+[MRCR] 30/120 dense_child_packed ok score=0.021398850802456904
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (260022 > 131072). Running this sequence through the model will result in indexing errors
+  [DRAGNET] Retrieved 291 candidates in 15ms
+[MRCR] 31/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 291 candidates in 18ms
+[MRCR] 32/120 dense_child_packed ok score=0.041474654377880185
+  [DRAGNET] Retrieved 291 candidates in 18ms
+[MRCR] 33/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 291 candidates in 17ms
+[MRCR] 34/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 291 candidates in 17ms
+[MRCR] 35/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 36/120 dense_child_packed ok score=0.029593094944512947
+  [DRAGNET] Retrieved 291 candidates in 17ms
+[MRCR] 37/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 38/120 dense_child_packed ok score=0.07786328655500227
+  [DRAGNET] Retrieved 291 candidates in 17ms
+[MRCR] 39/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 40/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 41/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 42/120 dense_child_packed ok score=0.02947845804988662
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 43/120 dense_child_packed ok score=0.031096563011456628
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 44/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 45/120 dense_child_packed ok score=0.02144177449168207
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 46/120 dense_child_packed ok score=0.028423276358747838
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 47/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 48/120 dense_child_packed ok score=0.01601507300989166
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 49/120 dense_child_packed ok score=0.0366412213740458
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 50/120 dense_child_packed ok score=0.04909560723514212
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 51/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 52/120 dense_child_packed ok score=0.040345821325648415
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 53/120 dense_child_packed ok score=0.027190332326283987
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 54/120 dense_child_packed ok score=0.08581314878892733
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 55/120 dense_child_packed ok score=0.021244309559939303
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 56/120 dense_child_packed ok score=0.019112874143526866
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 57/120 dense_child_packed ok score=0.05014245014245014
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 58/120 dense_child_packed ok score=0.012219959266802444
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 59/120 dense_child_packed ok score=0.016055045871559634
+  [DRAGNET] Retrieved 291 candidates in 16ms
+[MRCR] 60/120 dense_child_packed ok score=0.03576815341521224
+    Embedded 400/581 chunks...
+  [DRAGNET] Retrieved 581 candidates in 16ms
+[MRCR] 61/120 dense_child_packed ok score=0.04196070951745184
+  [DRAGNET] Retrieved 581 candidates in 18ms
+[MRCR] 62/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 581 candidates in 18ms
+[MRCR] 63/120 dense_child_packed ok score=0.04370402423193423
+  [DRAGNET] Retrieved 581 candidates in 17ms
+[MRCR] 64/120 dense_child_packed ok score=0.035398230088495575
+  [DRAGNET] Retrieved 581 candidates in 18ms
+[MRCR] 65/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 581 candidates in 17ms
+[MRCR] 66/120 dense_child_packed ok score=0.02302025782688766
+  [DRAGNET] Retrieved 581 candidates in 17ms
+[MRCR] 67/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 581 candidates in 17ms
+[MRCR] 68/120 dense_child_packed ok score=0.04434803567124608
+  [DRAGNET] Retrieved 581 candidates in 17ms
+[MRCR] 69/120 dense_child_packed ok score=0.024013722126929673
+  [DRAGNET] Retrieved 581 candidates in 17ms
+[MRCR] 70/120 dense_child_packed ok score=0.02768729641693811
+  [DRAGNET] Retrieved 581 candidates in 17ms
+[MRCR] 71/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 581 candidates in 16ms
+[MRCR] 72/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 581 candidates in 17ms
+[MRCR] 73/120 dense_child_packed ok score=0.03337914784999018
+  [DRAGNET] Retrieved 581 candidates in 16ms
+[MRCR] 74/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 581 candidates in 16ms
+[MRCR] 75/120 dense_child_packed ok score=0.01846647932557206
+  [DRAGNET] Retrieved 581 candidates in 17ms
+[MRCR] 76/120 dense_child_packed ok score=0.028004000571510215
+  [DRAGNET] Retrieved 581 candidates in 17ms
+[MRCR] 77/120 dense_child_packed ok score=0.03925385239253852
+  [DRAGNET] Retrieved 581 candidates in 16ms
+[MRCR] 78/120 dense_child_packed ok score=0.056074766355140186
+  [DRAGNET] Retrieved 581 candidates in 16ms
+[MRCR] 79/120 dense_child_packed ok score=0.003799392097264438
+  [DRAGNET] Retrieved 581 candidates in 17ms
+[MRCR] 80/120 dense_child_packed ok score=0.05089951733216323
+  [DRAGNET] Retrieved 581 candidates in 16ms
+[MRCR] 81/120 dense_child_packed ok score=0.028021015761821366
+  [DRAGNET] Retrieved 581 candidates in 16ms
+[MRCR] 82/120 dense_child_packed ok score=0.02942449156209433
+  [DRAGNET] Retrieved 581 candidates in 16ms
+[MRCR] 83/120 dense_child_packed ok score=0.011813349084465446
+  [DRAGNET] Retrieved 581 candidates in 17ms
+[MRCR] 84/120 dense_child_packed ok score=0.014509068167604753
+  [DRAGNET] Retrieved 581 candidates in 16ms
+[MRCR] 85/120 dense_child_packed ok score=0.042028985507246375
+  [DRAGNET] Retrieved 581 candidates in 16ms
+[MRCR] 86/120 dense_child_packed ok score=0.04177545691906005
+  [DRAGNET] Retrieved 581 candidates in 17ms
+[MRCR] 87/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 581 candidates in 17ms
+[MRCR] 88/120 dense_child_packed ok score=0.016286644951140065
+  [DRAGNET] Retrieved 581 candidates in 16ms
+[MRCR] 89/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 581 candidates in 16ms
+[MRCR] 90/120 dense_child_packed ok score=0.03182711198428291
+    Embedded 400/1161 chunks...
+    Embedded 800/1161 chunks...
+  [DRAGNET] Retrieved 1161 candidates in 16ms
+[MRCR] 91/120 dense_child_packed ok score=0.025336500395882817
+  [DRAGNET] Retrieved 1161 candidates in 19ms
+[MRCR] 92/120 dense_child_packed ok score=0.022922636103151862
+  [DRAGNET] Retrieved 1161 candidates in 18ms
+[MRCR] 93/120 dense_child_packed ok score=0.018234165067178502
+  [DRAGNET] Retrieved 1161 candidates in 18ms
+[MRCR] 94/120 dense_child_packed ok score=0.018434343434343435
+  [DRAGNET] Retrieved 1161 candidates in 18ms
+[MRCR] 95/120 dense_child_packed ok score=0.03430531732418525
+  [DRAGNET] Retrieved 1161 candidates in 18ms
+[MRCR] 96/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 1161 candidates in 18ms
+[MRCR] 97/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 1161 candidates in 18ms
+[MRCR] 98/120 dense_child_packed ok score=0.03835751167937054
+  [DRAGNET] Retrieved 1161 candidates in 18ms
+[MRCR] 99/120 dense_child_packed ok score=0.027262813522355506
+  [DRAGNET] Retrieved 1161 candidates in 17ms
+[MRCR] 100/120 dense_child_packed ok score=0.07272727272727272
+  [DRAGNET] Retrieved 1161 candidates in 17ms
+[MRCR] 101/120 dense_child_packed ok score=0.008406078241189783
+  [DRAGNET] Retrieved 1161 candidates in 17ms
+[MRCR] 102/120 dense_child_packed ok score=0.006941001487357461
+  [DRAGNET] Retrieved 1161 candidates in 17ms
+[MRCR] 103/120 dense_child_packed ok score=0.03367003367003367
+  [DRAGNET] Retrieved 1161 candidates in 16ms
+[MRCR] 104/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 1161 candidates in 18ms
+[MRCR] 105/120 dense_child_packed ok score=0.022508038585209004
+  [DRAGNET] Retrieved 1161 candidates in 17ms
+[MRCR] 106/120 dense_child_packed ok score=0.03391812865497076
+  [DRAGNET] Retrieved 1161 candidates in 16ms
+[MRCR] 107/120 dense_child_packed ok score=0.012527634487840826
+  [DRAGNET] Retrieved 1161 candidates in 18ms
+[MRCR] 108/120 dense_child_packed ok score=0.005439005439005439
+  [DRAGNET] Retrieved 1161 candidates in 17ms
+[MRCR] 109/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 1161 candidates in 16ms
+[MRCR] 110/120 dense_child_packed ok score=0.04159132007233273
+  [DRAGNET] Retrieved 1161 candidates in 17ms
+[MRCR] 111/120 dense_child_packed ok score=0.014009339559706471
+  [DRAGNET] Retrieved 1161 candidates in 17ms
+[MRCR] 112/120 dense_child_packed ok score=0.026058631921824105
+  [DRAGNET] Retrieved 1161 candidates in 16ms
+[MRCR] 113/120 dense_child_packed ok score=0.06624605678233439
+  [DRAGNET] Retrieved 1161 candidates in 16ms
+[MRCR] 114/120 dense_child_packed ok score=0.016362786348761104
+  [DRAGNET] Retrieved 1161 candidates in 17ms
+[MRCR] 115/120 dense_child_packed ok score=0.03875968992248062
+  [DRAGNET] Retrieved 1161 candidates in 17ms
+[MRCR] 116/120 dense_child_packed ok score=0.021595092024539877
+  [DRAGNET] Retrieved 1161 candidates in 16ms
+[MRCR] 117/120 dense_child_packed ok score=0.05351875263379688
+  [DRAGNET] Retrieved 1161 candidates in 16ms
+[MRCR] 118/120 dense_child_packed ok score=0.013888888888888888
+  [DRAGNET] Retrieved 1161 candidates in 16ms
+[MRCR] 119/120 dense_child_packed ok score=1.0
+  [DRAGNET] Retrieved 1161 candidates in 17ms
+[MRCR] 120/120 dense_child_packed ok score=0.016286644951140065
+[MRCR] Results: benchmark_artifacts/mrcr_v2/suites/20261130_dsv4/hybrid/20261130_dsv4_upgraded_32k

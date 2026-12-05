@@ -1,0 +1,278 @@
+{
+  "run_dir": "/mmfs1/home/edogu/adarsh-rlms/benchmark_artifacts/aa_lcr/suites/20261130_dsv4_think/regrades/DeepSeek-V4-Flash-0731/hybrid/20261130_dsv4_think_upgraded_repeat3",
+  "benchmark_target": "aa_lcr_reasoning",
+  "experiment": "hybrid",
+  "dataset_version": "1.1",
+  "dataset_revision": "9a77ef56b717057ade24ceab4d273712a0b4f19e",
+  "evaluator_model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "grader_prompt_version": "aa_lcr_equality_v1.1",
+  "max_output_tokens": 81920,
+  "grader_api_style": "vllm",
+  "grader_reasoning_effort": "none",
+  "output_length_terminated_count": 0,
+  "grader_length_terminated_count": 0,
+  "executor_finish_reason_counts": {
+    "stop": 100
+  },
+  "scored_rows": 100,
+  "answer_accuracy": 0.75,
+  "valid_grade_accuracy": 0.75,
+  "invalid_grade_count": 0,
+  "api_error_count": 0,
+  "by_document_category": {
+    "Academia": {
+      "rows": 5,
+      "valid_grades": 5,
+      "accuracy": 1.0,
+      "cache_hit_rate": 0.0
+    },
+    "Company_Documents": {
+      "rows": 63,
+      "valid_grades": 63,
+      "accuracy": 0.825397,
+      "cache_hit_rate": 0.0
+    },
+    "Government_Consultations": {
+      "rows": 11,
+      "valid_grades": 11,
+      "accuracy": 0.454545,
+      "cache_hit_rate": 0.0
+    },
+    "Industry_Reports": {
+      "rows": 8,
+      "valid_grades": 8,
+      "accuracy": 0.625,
+      "cache_hit_rate": 0.0
+    },
+    "Legal": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.5,
+      "cache_hit_rate": 0.0
+    },
+    "Marketing": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.666667,
+      "cache_hit_rate": 0.0
+    },
+    "Survey_Reports": {
+      "rows": 1,
+      "valid_grades": 1,
+      "accuracy": 1.0,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "by_route": {
+    "dense_child_packed": {
+      "rows": 100,
+      "valid_grades": 100,
+      "accuracy": 0.75,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "incorrect_rows": [
+    {
+      "case_id": "aa_lcr_006",
+      "question_id": "6",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "5597456",
+      "candidate_answer": "The difference in total stockholders\u2019 equity at June 30, 2023 is:\n\n- Digital Realty (NYSE: DLR): $17,621,456 thousand\n- Equinix (Nasdaq: EQIX): $12,024,109 thousand\n\nDifference: **$5,597,347 thousand**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_008",
+      "question_id": "8",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "2537553",
+      "candidate_answer": "2,341,997",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_018",
+      "question_id": "18",
+      "document_set_id": "co_dc_ann_sup_b",
+      "official_answer": "Melbourne - 2, Sydney - 4",
+      "candidate_answer": "Port Hedland (0.5 MW added by NEXTDC): **0** Digital Realty data centers  \nMelbourne (3 MW added by NEXTDC): **2** Digital Realty data centers  \nSydney (4 MW added by NEXTDC): **4** Digital Realty data centers",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_022",
+      "question_id": "22",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "5000",
+      "candidate_answer": "Equinix adjusted EBITDA per employee:\n\n- **Q1 2023:** $944M / 12,348 employees = **$76,000** (rounded to nearest thousand)\n- **Q3 2023:** $936M / 13,046 employees = **$72,000** (rounded to nearest thousand)\n\nDifference: **$76,000 \u2212 $72,000 = $4,000**\n\nQ1 2023 was higher by **$4,000 per employee**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_024",
+      "question_id": "24",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "$204 million",
+      "candidate_answer": "Company A is **Equinix** in **Q2 2023**, where operating income declined from $384M to $332M, a **13.5% decline**.\n\n- Equinix Q2 2023 Adjusted EBITDA: **$901M**\n- Digital Realty Q2 2023 Adjusted EBITDA: **$697M**\n\nDifference: **$901M \u2212 $697M = $205M** (rounded to the nearest million).\n\n**Answer: $205 million**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_026",
+      "question_id": "26",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "6.2 (Q3 2023) or 6.4 (Q2 2023) - both are correct and one or both is a correct answer",
+      "candidate_answer": "The matching period is **Equinix Q3 2023**. For **Digital Realty** in the same quarter, the reported **net debt-to-adjusted EBITDA ratio** was **6.3x**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_038",
+      "question_id": "38",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "1. H1 2024, \\n2. H1 2022, \\n3. H1 2023",
+      "candidate_answer": "Using the reported figures and deriving the six-month totals where needed, the ranking by absolute percentage change in total revenue versus the same half-year in the prior year is:\n\n| Rank | Half-year period | Revenue | Prior-year same half | Change |\n|---:|---|---:|---:|---:|\n| 1 | 2H23 | A$202.7m | A$146.5m | +38.4% |\n| 2 | 1H24 | A$209.1m | A$159.7m | +30.9% |\n| 3 | 1H22 | A$144.5m | A$121.6m | +18.8% |\n| 4 | 2H22 | A$146.5m | A$124.5m | +17.7% |\n| 5 | 1H23 | A$159.7m | A$144.5m | +10.5% |\n\nDerived figures:  \n- 2H23 = FY23 revenue A$362.4m \u2212 1H23 revenue A$159.7m = A$202.7m  \n- 2H22 = FY22 revenue A$291.0m \u2212 1H22 revenue A$144.5m = A$146.5m  \n- 2H21 = FY21 revenue A$246.1m \u2212 1H21 revenue A$121.6m = A$124.5m",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_040",
+      "question_id": "40",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "June 2024",
+      "candidate_answer": "August 2024",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_049",
+      "question_id": "49",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Wolfe Research LLC, SVB Securities, Wells Fargo Securities, D.A. Davidson & Co., Oppenheimer & Co. Inc., MoffettNathanson LLC",
+      "candidate_answer": "Based on the two Smartsheet earnings call transcripts, the analyst firms present in only **one** of the calls are:\n\n**Only in the Q3 FY23 call (Dec. 1, 2022):**\n- Oppenheimer\n- MoffettNathanson\n- Credit Suisse\n\n**Only in the Q4 FY23 call (Mar. 14, 2023):**\n- Wells Fargo\n- D.A. Davidson\n- SVB Securities\n- Citi\n\n*Note: If you treat MoffettNathanson and SVB Securities as the same research operation, that combined firm would appear in both calls and would not be \u201cone-call-only.\u201d*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_063",
+      "question_id": "63",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "31% year-over-year.",
+      "candidate_answer": "49% \u2014 the Q1 FY23 Cloud revenue growth rate referenced as the earlier figure before deceleration.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_066",
+      "question_id": "66",
+      "document_set_id": "co_pro_ssheet_rel_tran",
+      "official_answer": "Q2 2024",
+      "candidate_answer": "Q1 and Q2 of fiscal year 2024 were tied for the highest GAAP operating loss as a percentage of total revenue:\n\n- Q1 FY24: **15%** of total revenue  \n- Q2 FY24: **15%** of total revenue  \n- Q3 FY24: **14%** of total revenue",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_069",
+      "question_id": "69",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Afterpay, Zip",
+      "candidate_answer": "Based on the input documents, the submissions made by Buy Now, Pay Later companies are:\n\n1. **Afterpay** \u2013 Document 16  \n2. **NAB** (as provider of NAB Now Pay Later) \u2013 Document 7  \n3. **Zip** \u2013 Document 22",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_071",
+      "question_id": "71",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Financial Counselling Victoria",
+      "candidate_answer": "Good Shepherd would be most strongly aligned with CHOICE, apart from the joint submission CHOICE appears in.\n\nGood Shepherd\u2019s separate submission closely mirrors CHOICE\u2019s key positions, including:\n\n- requiring verification of customer income;\n- removing the presumption that BNPL products under $2,000 meet a customer\u2019s requirements and objectives;\n- requiring comprehensive credit checks / Consumer Credit Liability Information;\n- requiring BNPL providers to publicly disclose their lending regime and suitability assessment policies.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_072",
+      "question_id": "72",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Australian Financial Complaints Authority (AFCA), Australian Securities and Investments Commission, CHOICE, Economic Abuse Reference Group, Financial Brokers of Australasia Limited, Hamilton Locke, Law Council of Australia, Zip Co.",
+      "candidate_answer": "The submissions that explicitly mention **section 133BXF** are from:\n\n- Australian Securities and Investments Commission (ASIC)\n- Economic Abuse Reference Group (EARG)\n- Finance Brokers Association of Australia (FBAA)\n- Law Council of Australia\n- Zip Co",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_073",
+      "question_id": "73",
+      "document_set_id": "gc_screen",
+      "official_answer": "Sameer",
+      "candidate_answer": "David is more correct, but with an important nuance.\n\nSameer is only right in a narrow sense: the Treasury discussion paper says screen scraping is **not explicitly regulated** and there is **no specific regulation** or outright ban on it yet. However, that does not mean screen scraping occurs in a regulatory vacuum.\n\nDavid is more correct because there are existing legal frameworks that apply to screen scraping, including:\n\n- The **Privacy Act 1988**, which regulates how personal information collected through screen scraping is handled.\n- The **Privacy Act Review**, which proposes reforms\u2014such as a \u201cfair and reasonable\u201d test, privacy impact assessments, and removing the small business exemption\u2014that would affect screen scraping.\n- The **ePayments Code**, which can affect consumer protections if login details are shared.\n- Responsible lending obligations under the **National Consumer Credit Protection Act 2009**.\n- General consumer and misleading-conduct provisions.\n\nSo Sameer\u2019s claim that \u201cthere is no regulation against screen scraping\u201d is overbroad. David is more correct: screen scraping is not the subject of a specific ban, but it is captured by broader privacy, consumer, and credit laws\u2014and the Privacy Act Review is one example.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_076",
+      "question_id": "76",
+      "document_set_id": "gc_wnc",
+      "official_answer": "$16,400,000",
+      "candidate_answer": "Based on the provided documents, the figure given is an **average advance of $4,100 per year** earned by Australian authors, not a \u201ctotal annual advance\u201d earned by the Australian Society of Authors itself. The documents do not provide a total annual advance figure for the ASA.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_078",
+      "question_id": "78",
+      "document_set_id": "gc_wnc",
+      "official_answer": "Australian Chamber of Commerce and Industry, Joellen Riley Munton, Law Council of Australia. Accept alphabetical ordering with or without accounting for titles of names.",
+      "candidate_answer": "Australian Chamber of Commerce and Industry, Law Council of Australia",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_080",
+      "question_id": "80",
+      "document_set_id": "legal_eu_ai",
+      "official_answer": "No. The AI Act does not apply to public authorities in non-EU countries.",
+      "candidate_answer": "Based on the documents, the EU AI Act **can apply extraterritorially to public authorities outside the EU**, but there is an important exception.\n\nUnder Article 2(1)(c), the AI Act applies to:\n\n> \u201cproviders and users of AI systems that are located in a third country, where the output produced by the system is used in the Union.\u201d\n\nSo an Australian public authority such as the NSW government could in principle be caught if its AI system\u2019s output is used in the EU.\n\nHowever, Article 2(4) specifically excludes:\n\n> \u201cpublic authorities in a third country \u2026 where those authorities or organisations use AI systems in the framework of international agreements for law enforcement and judicial cooperation with the Union or with one or more Member States.\u201d\n\nBecause the NSW government is using AI to identify wanted criminals \u2014 a law enforcement purpose \u2014 the AI Act would **not apply** if that use is under an international law-enforcement/judicial-cooperation agreement with the EU or an EU Member State. If no such agreement applies, then the AI Act could apply extraterritorially.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_081",
+      "question_id": "81",
+      "document_set_id": "legal_eu_ai",
+      "official_answer": "by August 2, 2026.",
+      "candidate_answer": "The startup\u2019s system is placed on the market on **1 June 2025**, which is **before 2 August 2026**. Under the EU AI Act\u2019s transitional rules in **Article 111**, high-risk AI systems already placed on the market before **2 August 2026** are not required to comply with the full high-risk obligations merely as of the general application date.\n\nInstead, the startup must **fully comply with the high-risk AI Act obligations once the system undergoes a \u201csignificant change\u201d in its design** after that date. If the system does **not** undergo a significant change, it remains covered by the grandfathering transition and does not need to be retro-fitted solely because it was already on the market.\n\nSo the key compliance trigger for this startup is: **the date on which a significant design change is made after 2 August 2026**. The 2 August 2030 deadline for public authorities does not apply here, because the startup is a private entity.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_082",
+      "question_id": "82",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "American Economic Liberties Project.",
+      "candidate_answer": "None \u2014 the \u201csupport if amended\u201d list remained the same between June 18 and July 2, 2024: American Economic Liberties Project, Electronic Frontier Foundation, and Oakland Privacy.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_086",
+      "question_id": "86",
+      "document_set_id": "ind_ai",
+      "official_answer": "0.16%",
+      "candidate_answer": "10.10%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_090",
+      "question_id": "90",
+      "document_set_id": "ind_clean",
+      "official_answer": "30.4%",
+      "candidate_answer": "32.1 percentage points (32.1%).",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_092",
+      "question_id": "92",
+      "document_set_id": "ind_aus_retail",
+      "official_answer": "9",
+      "candidate_answer": "6 other retail profiles in the same document were written by the same author: Elk, Mirvac, BBQ Galore, Toys \u2018R\u2019 Us, Witchery, and Superdry.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_094",
+      "question_id": "94",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "14%",
+      "candidate_answer": "40%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_098",
+      "question_id": "98",
+      "document_set_id": "mkt_gaming",
+      "official_answer": "Guidance on advertising in-game purchases, Community of Advertising Practice",
+      "candidate_answer": "The least relevant advertising policy document for a video game studio or publisher operating exclusively in Australia is:\n\n**Title:** *Guidance on advertising in-game purchases*\n\n**Organisation responsible:** The Committee of Advertising Practice (CAP) and the Broadcast Committee of Advertising Practice (BCAP) \u2014 the UK advertising standard-setting bodies.",
+      "grade": "INCORRECT"
+    }
+  ],
+  "invalid_grade_rows": [],
+  "semantic_hit_audit": []
+}

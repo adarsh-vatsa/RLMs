@@ -1,0 +1,238 @@
+{
+  "run_dir": "/mmfs1/home/edogu/adarsh-rlms/benchmark_artifacts/aa_lcr/suites/20261130_dsv4_think/regrades/DeepSeek-V4-Flash-0731/direct/20261130_dsv4_think_full",
+  "benchmark_target": "aa_lcr_reasoning",
+  "experiment": "direct",
+  "dataset_version": "1.1",
+  "dataset_revision": "9a77ef56b717057ade24ceab4d273712a0b4f19e",
+  "evaluator_model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "grader_prompt_version": "aa_lcr_equality_v1.1",
+  "max_output_tokens": 81920,
+  "grader_api_style": "vllm",
+  "grader_reasoning_effort": "none",
+  "output_length_terminated_count": 0,
+  "grader_length_terminated_count": 0,
+  "executor_finish_reason_counts": {
+    "stop": 100
+  },
+  "scored_rows": 100,
+  "answer_accuracy": 0.8,
+  "valid_grade_accuracy": 0.8,
+  "invalid_grade_count": 0,
+  "api_error_count": 0,
+  "by_document_category": {
+    "Academia": {
+      "rows": 5,
+      "valid_grades": 5,
+      "accuracy": 1.0,
+      "cache_hit_rate": 0.0
+    },
+    "Company_Documents": {
+      "rows": 63,
+      "valid_grades": 63,
+      "accuracy": 0.809524,
+      "cache_hit_rate": 0.0
+    },
+    "Government_Consultations": {
+      "rows": 11,
+      "valid_grades": 11,
+      "accuracy": 0.818182,
+      "cache_hit_rate": 0.0
+    },
+    "Industry_Reports": {
+      "rows": 8,
+      "valid_grades": 8,
+      "accuracy": 0.75,
+      "cache_hit_rate": 0.0
+    },
+    "Legal": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.5,
+      "cache_hit_rate": 0.0
+    },
+    "Marketing": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.833333,
+      "cache_hit_rate": 0.0
+    },
+    "Survey_Reports": {
+      "rows": 1,
+      "valid_grades": 1,
+      "accuracy": 1.0,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "by_route": {
+    "direct_fit": {
+      "rows": 100,
+      "valid_grades": 100,
+      "accuracy": 0.8,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "incorrect_rows": [
+    {
+      "case_id": "aa_lcr_008",
+      "question_id": "8",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "2537553",
+      "candidate_answer": "2316421",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_018",
+      "question_id": "18",
+      "document_set_id": "co_dc_ann_sup_b",
+      "official_answer": "Melbourne - 2, Sydney - 4",
+      "candidate_answer": "Ascending by NEXTDC built capacity added:\n\n- **Port Hedland (0.5 MW added):** 0 data centers  \n- **Melbourne (3 MW added):** 2 data centers  \n- **Sydney (4 MW added):** 4 data centers",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_022",
+      "question_id": "22",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "5000",
+      "candidate_answer": "Equinix adjusted EBITDA per employee:\n\n- **Q1 2023:** Adjusted EBITDA \u2248 $944 million; headcount = 12,348 \u2192 \u2248 $76,000 per employee  \n- **Q3 2023:** Adjusted EBITDA \u2248 $936 million; headcount = 13,046 \u2192 \u2248 $72,000 per employee  \n\nDifference = **$72,000 - $76,000 = -$4,000**\n\n**Final answer: -$4,000** (i.e., a $4,000 decrease from Q1 to Q3 2023).",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_026",
+      "question_id": "26",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "6.2 (Q3 2023) or 6.4 (Q2 2023) - both are correct and one or both is a correct answer",
+      "candidate_answer": "The best match is Equinix Q3 2023 (45% adjusted EBITDA margin and 56 major projects underway). For the same quarter, Digital Realty\u2019s reported net debt-to-Adjusted EBITDA ratio was **6.3x**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_038",
+      "question_id": "38",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "1. H1 2024, \\n2. H1 2022, \\n3. H1 2023",
+      "candidate_answer": "Using the reported/derived half-year revenue figures, the ranking from largest to smallest absolute year-on-year percentage change is:\n\n| Rank | Half-year comparison | Current revenue | Prior-year same half | Change |\n|---|---:|---:|---:|---:|\n| 1 | 2H23 vs 2H22 | $202.7m | $146.5m | **+38.4%** |\n| 2 | 1H24 vs 1H23 | $209.1m | $159.7m | **+30.9%** |\n| 3 | 1H22 vs 1H21 | $144.5m | $121.6m | **+18.8%** |\n| 4 | 2H22 vs 2H21 | $146.5m | $124.5m | **+17.7%** |\n| 5 | 1H23 vs 1H22 | $159.7m | $144.5m | **+10.5%** |\n\nDerived figures used:\n\n- 2H23 = FY23 total revenue $362.4m \u2212 1H23 revenue $159.7m = $202.7m  \n- 2H22 = FY22 total revenue $291.0m \u2212 1H22 revenue $144.5m = $146.5m  \n- 2H21 = FY21 total revenue $246.1m \u2212 1H21 revenue $121.6m = $124.5m  \n\nIf restricting only to explicitly reported first-half periods, the order is: **1H24 (+30.9%), 1H22 (+18.8%), 1H23 (+10.5%)**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_040",
+      "question_id": "40",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "June 2024",
+      "candidate_answer": "August 2024.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_047",
+      "question_id": "47",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Berenberg Capital Markets, Piper Sandler & Co., MoffettNathanson LLC, KeyBanc Capital Markets, D. A. Davidson & Co., Robert W. Baird & Co. Inc., Citigroup Global Markets, Oppenheimer & Co. Inc., Wolfe Research LLC, Jefferies LLC",
+      "candidate_answer": "The firms with analysts present on both Asana earnings calls, in alphabetical order:\n\n- Berenberg Capital Markets\n- Citigroup Global Markets\n- Credit Suisse\n- D.A. Davidson\n- Jefferies\n- KeyBanc Capital Markets\n- MoffettNathanson (listed as SVB MoffettNathanson on one call)\n- Oppenheimer & Co.\n- Piper Sandler & Co.\n- Robert W. Baird & Co.\n- Wolfe Research",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_049",
+      "question_id": "49",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Wolfe Research LLC, SVB Securities, Wells Fargo Securities, D.A. Davidson & Co., Oppenheimer & Co. Inc., MoffettNathanson LLC",
+      "candidate_answer": "In the Smartsheet earnings calls:\n\n- **Only on the Q3 FY23 call (December 1, 2022):**  \n  **Oppenheimer**, **Credit Suisse**, and **MoffettNathanson**\n\n- **Only on the Q4 FY23 call (March 14, 2023):**  \n  **SVB Securities** and **D.A. Davidson**\n\nAll other analyst firms appeared on both calls.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_059",
+      "question_id": "59",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "Atlassian, Smartsheet",
+      "candidate_answer": "Based solely on the provided documents:\n\n1. **Atlassian** \u2014 The only company for which an approximate public listing date can be determined. In Atlassian\u2019s Q2 FY2024 earnings call, Scott Farquhar said, *\u201cWhen we first went public 8 years ago\u2026\u201d* on a call dated February 1, 2024, implying Atlassian has been publicly listed for approximately **8 years**.\n\n**Smartsheet** and **Asana** are **excluded** because the documents do not provide enough information to determine their approximate public listing dates. Smartsheet is only described as having Mike Arntz \u201csince before the IPO,\u201d and Asana is only referenced as being public/\u201csince going public,\u201d with no date provided.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_060",
+      "question_id": "60",
+      "document_set_id": "co_pro_asana_rel_tran",
+      "official_answer": "9%",
+      "candidate_answer": "8 percentage points.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_066",
+      "question_id": "66",
+      "document_set_id": "co_pro_ssheet_rel_tran",
+      "official_answer": "Q2 2024",
+      "candidate_answer": "Q1 and Q2 of fiscal year 2024 were tied for the highest GAAP operating loss as a percentage of total revenue at **15%**. Q3 was **14%**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_067",
+      "question_id": "67",
+      "document_set_id": "co_pro_ssheet_rel_tran",
+      "official_answer": "GAAP net loss grew by 11.7% \\nNon-GAAP net income decreased by 12.1%",
+      "candidate_answer": "GAAP net loss grew **11.7%** from Q1 to Q2 FY2024.\n\nNon-GAAP net income decreased **12.0%** over the same period.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_072",
+      "question_id": "72",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Australian Financial Complaints Authority (AFCA), Australian Securities and Investments Commission, CHOICE, Economic Abuse Reference Group, Financial Brokers of Australasia Limited, Hamilton Locke, Law Council of Australia, Zip Co.",
+      "candidate_answer": "The submissions that explicitly mention **section 133BXF** are from:\n\n1. **Australian Financial Complaints Authority (AFCA)**  \n2. **Australian Securities and Investments Commission (ASIC)**  \n3. **CHOICE** (joint consumer submission)  \n4. **Economic Abuse Reference Group (EARG)**  \n5. **Finance Brokers Association of Australasia (FBAA)**  \n6. **Hamilton Locke**  \n7. **Law Council of Australia**  \n8. **Zip Co Limited**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_078",
+      "question_id": "78",
+      "document_set_id": "gc_wnc",
+      "official_answer": "Australian Chamber of Commerce and Industry, Joellen Riley Munton, Law Council of Australia. Accept alphabetical ordering with or without accounting for titles of names.",
+      "candidate_answer": "Australian Chamber of Commerce and Industry, Law Council of Australia",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_080",
+      "question_id": "80",
+      "document_set_id": "legal_eu_ai",
+      "official_answer": "No. The AI Act does not apply to public authorities in non-EU countries.",
+      "candidate_answer": "Based on the documents, the EU AI Act does **not automatically exempt public authorities outside the EU** just because they are public authorities. The key points are:\n\n1. **Extraterritorial scope**: The AI Act applies to providers and deployers of AI systems established in a third country **if the output produced by the AI system is intended to be used in the EU**.  \n   > \u201cproviders and deployers of AI systems who are established or otherwise located in a third country, if the output produced by the AI system is intended to be used in the EU\u201d \u2014 Doc 3.\n\n2. **Limited public-authority exception**: The documents include an exception for third-country public authorities **only where they use AI systems in the framework of international agreements for law enforcement and judicial cooperation with the EU or one or more Member States**.  \n   > \u201cThis Regulation shall not apply to public authorities in a third country nor to international organisations \u2026 where those authorities or organisations use AI systems in the framework of international agreements for law enforcement and judicial cooperation with the Union or with one or more Member States.\u201d \u2014 Doc 2, Article 2(4).\n\nSo in the NSW example:\n\n- If the NSW government is using AI to identify wanted criminals **under an international law-enforcement/judicial-cooperation agreement with the EU or an EU Member State**, the AI Act would not apply to that use.\n- If no such agreement is involved, the NSW government could be covered if it is a provider or deployer of an AI system whose output is intended to be used in the EU.\n\nThe documents do not provide enough factual detail to determine whether the NSW use falls within that international-agreement exception.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_081",
+      "question_id": "81",
+      "document_set_id": "legal_eu_ai",
+      "official_answer": "by August 2, 2026.",
+      "candidate_answer": "Because the system is being placed on the market on **1 June 2025**\u2014before the EU AI Act\u2019s general application date of **2 August 2026**\u2014the startup does **not** have to comply immediately from that general application date.\n\nUnder the transition rule in **Article 111**, high-risk AI systems under **Article 6(2) / Annex III** that were already placed on the market before **2 August 2026** must comply with the AI Act only if they undergo a **significant change in design or intended purpose** after that date.\n\nSo the startup is required to fully comply **only when and if it makes a significant change to the system after 2 August 2026**. If the system remains unchanged, there is no fixed compliance deadline for this pre-existing system under this transition arrangement.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_082",
+      "question_id": "82",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "American Economic Liberties Project.",
+      "candidate_answer": "No additional organization was added. The \"support if amended\" list remained the same between the June 18 and July 2, 2024 hearings: American Economic Liberties Project, Electronic Frontier Foundation, and Oakland Privacy.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_086",
+      "question_id": "86",
+      "document_set_id": "ind_ai",
+      "official_answer": "0.16%",
+      "candidate_answer": "10.10%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_090",
+      "question_id": "90",
+      "document_set_id": "ind_clean",
+      "official_answer": "30.4%",
+      "candidate_answer": "32.1%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_094",
+      "question_id": "94",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "14%",
+      "candidate_answer": "40%",
+      "grade": "INCORRECT"
+    }
+  ],
+  "invalid_grade_rows": [],
+  "semantic_hit_audit": []
+}

@@ -1,0 +1,278 @@
+{
+  "run_dir": "/mmfs1/home/edogu/adarsh-rlms/benchmark_artifacts/aa_lcr/suites/20261130_dsv4_think/regrades/gpt-5.6-luna/hybrid/20261130_dsv4_think_upgraded_32k",
+  "benchmark_target": "aa_lcr_reasoning",
+  "experiment": "hybrid",
+  "dataset_version": "1.1",
+  "dataset_revision": "9a77ef56b717057ade24ceab4d273712a0b4f19e",
+  "evaluator_model": "openai/gpt-5.6-luna",
+  "grader_prompt_version": "aa_lcr_equality_v1.1",
+  "max_output_tokens": 81920,
+  "grader_api_style": "openai",
+  "grader_reasoning_effort": "medium",
+  "output_length_terminated_count": 0,
+  "grader_length_terminated_count": 0,
+  "executor_finish_reason_counts": {
+    "stop": 100
+  },
+  "scored_rows": 100,
+  "answer_accuracy": 0.75,
+  "valid_grade_accuracy": 0.75,
+  "invalid_grade_count": 0,
+  "api_error_count": 0,
+  "by_document_category": {
+    "Academia": {
+      "rows": 5,
+      "valid_grades": 5,
+      "accuracy": 0.8,
+      "cache_hit_rate": 0.0
+    },
+    "Company_Documents": {
+      "rows": 63,
+      "valid_grades": 63,
+      "accuracy": 0.809524,
+      "cache_hit_rate": 0.0
+    },
+    "Government_Consultations": {
+      "rows": 11,
+      "valid_grades": 11,
+      "accuracy": 0.545455,
+      "cache_hit_rate": 0.0
+    },
+    "Industry_Reports": {
+      "rows": 8,
+      "valid_grades": 8,
+      "accuracy": 0.75,
+      "cache_hit_rate": 0.0
+    },
+    "Legal": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.5,
+      "cache_hit_rate": 0.0
+    },
+    "Marketing": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.666667,
+      "cache_hit_rate": 0.0
+    },
+    "Survey_Reports": {
+      "rows": 1,
+      "valid_grades": 1,
+      "accuracy": 1.0,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "by_route": {
+    "dense_child_packed": {
+      "rows": 100,
+      "valid_grades": 100,
+      "accuracy": 0.75,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "incorrect_rows": [
+    {
+      "case_id": "aa_lcr_005",
+      "question_id": "5",
+      "document_set_id": "ac_hack",
+      "official_answer": "Liu et al., 2023, Jailbreaking chatgpt via prompt engineering: An empirical study.",
+      "candidate_answer": "The paper to refer to is **_\u201cAegis: A New Benchmark for LLM Safety\u201d_** \u2014 its content-safety taxonomy is where the **\u201cBenign content\u201d** label/category is defined.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_007",
+      "question_id": "7",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "Nasdaq",
+      "candidate_answer": "Digital Realty trades on the **New York Stock Exchange (NYSE)** under the ticker **DLR**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_018",
+      "question_id": "18",
+      "document_set_id": "co_dc_ann_sup_b",
+      "official_answer": "Melbourne - 2, Sydney - 4",
+      "candidate_answer": "Port Hedland: 0 data centers  \nMelbourne: 2 data centers  \nSydney: 4 data centers",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_020",
+      "question_id": "20",
+      "document_set_id": "co_dc_press_a",
+      "official_answer": "10%, provision for impairment",
+      "candidate_answer": "4% \u2014 Equinix\u2019s operating margin rose from about 16.4% in Q4 2023 to about 20.2% in Q2 2024, a spread of roughly 3.8 percentage points, rounded to 4%. The main driver was the **gain on sale of assets**, specifically the gain from contributing the Silicon Valley 12 xScale asset to the Americas xScale joint venture.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_022",
+      "question_id": "22",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "5000",
+      "candidate_answer": "Using the reported figures:\n\n- **Q1 2023:** Adjusted EBITDA = $944M; headcount = 12,348  \n  $944M / 12,348 \u2248 **$76,000** per employee\n\n- **Q3 2023:** Adjusted EBITDA = $936M; headcount \u2248 12,735  \n  $936M / 12,735 \u2248 **$73,000** per employee\n\nDifference: **$76,000 \u2212 $73,000 = $3,000**\n\n**Final answer: $3,000**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_024",
+      "question_id": "24",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "$204 million",
+      "candidate_answer": "Company A is **Equinix** in Q2 2023: adjusted EBITDA = **$901 million**.  \nCompany B is **Digital Realty** in Q2 2023: adjusted EBITDA = **$655 million**.\n\nDifference: **$901M \u2212 $655M = $246M**.\n\n**Answer: $246 million**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_026",
+      "question_id": "26",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "6.2 (Q3 2023) or 6.4 (Q2 2023) - both are correct and one or both is a correct answer",
+      "candidate_answer": "6.3",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_047",
+      "question_id": "47",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Berenberg Capital Markets, Piper Sandler & Co., MoffettNathanson LLC, KeyBanc Capital Markets, D. A. Davidson & Co., Robert W. Baird & Co. Inc., Citigroup Global Markets, Oppenheimer & Co. Inc., Wolfe Research LLC, Jefferies LLC",
+      "candidate_answer": "The analyst firms present on both Asana earnings calls are:\n\n- Berenberg Capital Markets\n- Citigroup Global Markets\n- Credit Suisse\n- D.A. Davidson\n- Jefferies\n- KeyBanc Capital Markets\n- MoffettNathanson / SVB MoffettNathanson\n- Oppenheimer\n- Piper Sandler\n- Robert W. Baird\n- Wolfe Research",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_048",
+      "question_id": "48",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Brent John Thill, 3 times",
+      "candidate_answer": "Pinjalim Bora, 2 times.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_049",
+      "question_id": "49",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Wolfe Research LLC, SVB Securities, Wells Fargo Securities, D.A. Davidson & Co., Oppenheimer & Co. Inc., MoffettNathanson LLC",
+      "candidate_answer": "As labeled in the two Smartsheet transcripts, the analyst firms present on only one of the two calls are:\n\n**Only on the Q3 FY23 call (Dec. 1, 2022):**\n- Oppenheimer & Co.\n- MoffettNathanson\n- Credit Suisse\n\n**Only on the Q4 FY23 call (Mar. 14, 2023):**\n- Wolfe Research\n- SVB Securities\n- Wells Fargo Securities\n- D.A. Davidson & Co.\n\nAnalyst firms present on both calls include Jefferies, Canaccord Genuity, JPMorgan, RBC Capital Markets, Truist, Needham, William Blair, Guggenheim, and Morgan Stanley.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_055",
+      "question_id": "55",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "1. Smartsheet\\n2. Asana",
+      "candidate_answer": "Based on the provided documents:\n\n- **Asana** reported Q4 fiscal 2024 revenue of **$171.1 million**.\n- **Atlassian** and **Smartsheet** do not have their Q4 2024 revenue figures provided in the excerpts \u2014 Atlassian cites FY2024 total revenue of $4.4 billion, and Smartsheet cites ARR of $1.031 billion, not quarterly revenue.\n\nSo the ranking is:\n\n1. **Asana \u2014 $171.1 million**\n2. Atlassian \u2014 excluded (Q4 revenue not provided)\n3. Smartsheet \u2014 excluded (Q4 revenue not provided)",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_059",
+      "question_id": "59",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "Atlassian, Smartsheet",
+      "candidate_answer": "Based solely on the provided documents, only **Atlassian** has a determinable approximate public-listing date.\n\n- **Atlassian** \u2013 In its Q2 FY2024 earnings call, the company says \u201cwe first went public 8 years ago\u201d as of February 2024, implying an approximate public listing date of **2016**.  \n- **Asana** and **Smartsheet** are mentioned in the documents, but no approximate public-listing date is provided, so they are excluded from the ranking.\n\n**Ranking (descending by public-listing time):**\n\n1. **Atlassian** \u2013 publicly listed approx. 2016  \n2. No other companies can be ranked based on the provided documents.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_066",
+      "question_id": "66",
+      "document_set_id": "co_pro_ssheet_rel_tran",
+      "official_answer": "Q2 2024",
+      "candidate_answer": "Q1 and Q2 of fiscal year 2024 were tied for the highest GAAP operating loss as a percentage of total revenue, at **(15%)** each. Q3 was **(14%)**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_069",
+      "question_id": "69",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Afterpay, Zip",
+      "candidate_answer": "The submissions made by Buy Now, Pay Later companies are:\n\n1. **Afterpay** \u2013 Document 16  \n2. **NAB** (via \u201cNAB Now Pay Later\u201d) \u2013 Document 7  \n3. **Zip** \u2013 Document 22  \n\nIf you mean only dedicated BNPL providers, read **Afterpay** and **Zip**; **NAB** is a bank that also offers a BNPL product.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_071",
+      "question_id": "71",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Financial Counselling Victoria",
+      "candidate_answer": "Consumer Action Law Centre (CALC) would be the organisation CHOICE is most strongly aligned with, apart from the submission that mentions CHOICE. In Document 1, CHOICE is named alongside the Consumer Action Law Centre as a partner consumer advocacy body, and CALC\u2019s own submission reflects similarly strong consumer-protection positions.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_072",
+      "question_id": "72",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Australian Financial Complaints Authority (AFCA), Australian Securities and Investments Commission, CHOICE, Economic Abuse Reference Group, Financial Brokers of Australasia Limited, Hamilton Locke, Law Council of Australia, Zip Co.",
+      "candidate_answer": "Among the stakeholder submissions, the documents that explicitly mention **section 133BXF** are from:\n\n- **ASIC** \u2013 Australian Securities and Investments Commission\n- **Economic Abuse Reference Group (EARG)**\n\nAlphabetically: **ASIC, Economic Abuse Reference Group (EARG)**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_076",
+      "question_id": "76",
+      "document_set_id": "gc_wnc",
+      "official_answer": "$16,400,000",
+      "candidate_answer": "Based on the provided documents, the average advance earned by Australian authors is **$4,100 in a year**. The documents do not provide a \u201ctotal annual advance\u201d for the Australian Society of Authors itself.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_077",
+      "question_id": "77",
+      "document_set_id": "gc_wnc",
+      "official_answer": "211",
+      "candidate_answer": "Using the ABS figure cited in the Issues Paper, **about 12.5%** of businesses use co-worker non-solicitation clauses.\n\nExpected number:\n\n\\(560 \\times 0.125 = 70\\)\n\nSo we would expect **70 businesses**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_080",
+      "question_id": "80",
+      "document_set_id": "legal_eu_ai",
+      "official_answer": "No. The AI Act does not apply to public authorities in non-EU countries.",
+      "candidate_answer": "It depends on the specific facts, but under the documents:\n\n- The EU AI Act has extraterritorial scope: it can apply to providers and deployers in third countries if the AI system\u2019s **output is used in the EU** (Doc 2 Recital 11; Doc 3; Doc 5).\n- \u201cDeployers\u201d expressly include **public authorities**, agencies or other bodies (Doc 3), so a public authority outside the EU, such as the NSW government, is not automatically excluded.\n- However, there is a specific carve-out: the AI Act does **not** apply to public authorities of a third country or international organisations when acting in the framework of **international agreements for law enforcement and judicial cooperation** with the EU or its Member States (Doc 2 Recital 11; Doc 6).\n\nSo: **yes, the AI Act can apply to public authorities outside the EU**, but **not if** the NSW government is acting under a relevant international law-enforcement/judicial-cooperation agreement with the EU or an EU Member State. The fact that the AI identifies mobile devices within the EU alone is not enough; the key question is whether the output is used in the EU and whether the law-enforcement cooperation exception applies.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_081",
+      "question_id": "81",
+      "document_set_id": "legal_eu_ai",
+      "official_answer": "by August 2, 2026.",
+      "candidate_answer": "Because the high-risk AI system is placed on the market on **1 June 2025**\u2014i.e. **before 2 August 2026**\u2014the transition rule in **Article 111** applies.\n\nFor this startup, as a **private provider**, the Act\u2019s high-risk obligations are triggered only when the AI system is subject to a **significant change in its design**. So the startup would be required to fully comply with the EU AI Act\u2019s high-risk obligations **once such a significant design change occurs**, not merely on the general application date.\n\n*(If the provider/deployer were a public authority, the backstop deadline would be 2 August 2030, but that does not apply here.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_082",
+      "question_id": "82",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "American Economic Liberties Project.",
+      "candidate_answer": "Oakland Privacy",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_086",
+      "question_id": "86",
+      "document_set_id": "ind_ai",
+      "official_answer": "0.16%",
+      "candidate_answer": "10.10%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_092",
+      "question_id": "92",
+      "document_set_id": "ind_aus_retail",
+      "official_answer": "9",
+      "candidate_answer": "4 other retail profiles. The Harris Farm profile is by Stuart Ridley, and the same author also wrote the Mirvac, BBQ Galore, Witchery, and Superdry profiles in that document.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_094",
+      "question_id": "94",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "14%",
+      "candidate_answer": "40%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_096",
+      "question_id": "96",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "The Amazon Titan Image Generator.",
+      "candidate_answer": "Based on the CMO Survey Awards, **Amazon** is the winner in the E-commerce category. However, the provided documents do **not cite a specific generative AI technology associated with Amazon**, so that technology cannot be identified from the document set.",
+      "grade": "INCORRECT"
+    }
+  ],
+  "invalid_grade_rows": [],
+  "semantic_hit_audit": []
+}

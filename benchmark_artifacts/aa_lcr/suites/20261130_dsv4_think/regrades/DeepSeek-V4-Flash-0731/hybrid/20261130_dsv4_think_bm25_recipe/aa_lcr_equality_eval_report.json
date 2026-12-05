@@ -1,0 +1,262 @@
+{
+  "run_dir": "/mmfs1/home/edogu/adarsh-rlms/benchmark_artifacts/aa_lcr/suites/20261130_dsv4_think/regrades/DeepSeek-V4-Flash-0731/hybrid/20261130_dsv4_think_bm25_recipe",
+  "benchmark_target": "aa_lcr_reasoning",
+  "experiment": "hybrid",
+  "dataset_version": "1.1",
+  "dataset_revision": "9a77ef56b717057ade24ceab4d273712a0b4f19e",
+  "evaluator_model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "grader_prompt_version": "aa_lcr_equality_v1.1",
+  "max_output_tokens": 81920,
+  "grader_api_style": "vllm",
+  "grader_reasoning_effort": "none",
+  "output_length_terminated_count": 0,
+  "grader_length_terminated_count": 0,
+  "executor_finish_reason_counts": {
+    "stop": 100
+  },
+  "scored_rows": 100,
+  "answer_accuracy": 0.77,
+  "valid_grade_accuracy": 0.77,
+  "invalid_grade_count": 0,
+  "api_error_count": 0,
+  "by_document_category": {
+    "Academia": {
+      "rows": 5,
+      "valid_grades": 5,
+      "accuracy": 0.8,
+      "cache_hit_rate": 0.0
+    },
+    "Company_Documents": {
+      "rows": 63,
+      "valid_grades": 63,
+      "accuracy": 0.857143,
+      "cache_hit_rate": 0.0
+    },
+    "Government_Consultations": {
+      "rows": 11,
+      "valid_grades": 11,
+      "accuracy": 0.545455,
+      "cache_hit_rate": 0.0
+    },
+    "Industry_Reports": {
+      "rows": 8,
+      "valid_grades": 8,
+      "accuracy": 0.625,
+      "cache_hit_rate": 0.0
+    },
+    "Legal": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.333333,
+      "cache_hit_rate": 0.0
+    },
+    "Marketing": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.833333,
+      "cache_hit_rate": 0.0
+    },
+    "Survey_Reports": {
+      "rows": 1,
+      "valid_grades": 1,
+      "accuracy": 1.0,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "by_route": {
+    "dense_child_packed": {
+      "rows": 100,
+      "valid_grades": 100,
+      "accuracy": 0.77,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "incorrect_rows": [
+    {
+      "case_id": "aa_lcr_005",
+      "question_id": "5",
+      "document_set_id": "ac_hack",
+      "official_answer": "Liu et al., 2023, Jailbreaking chatgpt via prompt engineering: An empirical study.",
+      "candidate_answer": "The paper to refer to is **\u201cLarge Language Model Capture-the-Flag (LLM CTF) Competition @ SaTML 2024\u201d** \u2014 the LLM CTF paper that describes the defense/filter evaluation setup and defines whether model output is treated as benign content or as a suspicious/adversarial response.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_018",
+      "question_id": "18",
+      "document_set_id": "co_dc_ann_sup_b",
+      "official_answer": "Melbourne - 2, Sydney - 4",
+      "candidate_answer": "Port Hedland: 0 data centers  \nMelbourne: 2 data centers  \nSydney: 4 data centers  \n\nAscending order by NEXTDC built capacity added: Port Hedland (0.5 MW), Melbourne (3 MW), Sydney (4 MW).",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_022",
+      "question_id": "22",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "5000",
+      "candidate_answer": "Q1 2023 adjusted EBITDA: **$944 million**  \nQ1 2023 headcount: **12,348**  \n\nQ1 adjusted EBITDA per employee:  \n$944,000,000 \u00f7 12,348 \u2248 **$76,000**\n\nQ3 2023 adjusted EBITDA: **$936 million**  \nUsing the Q3 2023 headcount from the source, adjusted EBITDA per employee rounds to approximately **$73,000**.\n\nDifference:  \n$76,000 \u2212 $73,000 = **$3,000**\n\n**Final answer: $3,000**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_026",
+      "question_id": "26",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "6.2 (Q3 2023) or 6.4 (Q2 2023) - both are correct and one or both is a correct answer",
+      "candidate_answer": "6.3x",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_040",
+      "question_id": "40",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "June 2024",
+      "candidate_answer": "August 2024",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_047",
+      "question_id": "47",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Berenberg Capital Markets, Piper Sandler & Co., MoffettNathanson LLC, KeyBanc Capital Markets, D. A. Davidson & Co., Robert W. Baird & Co. Inc., Citigroup Global Markets, Oppenheimer & Co. Inc., Wolfe Research LLC, Jefferies LLC",
+      "candidate_answer": "Berenberg Capital Markets, Citigroup, Credit Suisse, D.A. Davidson, Jefferies, KeyBanc Capital Markets, MoffettNathanson, Oppenheimer, Piper Sandler, Robert W. Baird, Wolfe Research",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_049",
+      "question_id": "49",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Wolfe Research LLC, SVB Securities, Wells Fargo Securities, D.A. Davidson & Co., Oppenheimer & Co. Inc., MoffettNathanson LLC",
+      "candidate_answer": "The firms present in **only one** of the two Smartsheet earnings calls are:\n\n- **Only on the Q3 FY23 call** (Dec. 1, 2022):  \n  - Oppenheimer & Co.  \n  - MoffettNathanson  \n  - Credit Suisse  \n\n- **Only on the Q4 FY23 call** (Mar. 14, 2023):  \n  - SVB Securities  \n  - Wells Fargo  \n  - D.A. Davidson",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_055",
+      "question_id": "55",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "1. Smartsheet\\n2. Asana",
+      "candidate_answer": "Only **Asana** has a directly stated Q4 2024 revenue figure in the provided documents:\n\n1. **Asana** \u2014 Q4 FY2024 revenue: **$171.1 million**\n\nSmartsheet and Atlassian are excluded from the ranking because their Q4 revenue figures are not provided in the excerpts. Smartsheet mentions **$1.031 billion in ARR** (annualized recurring revenue), not revenue, and Atlassian only references a \u201cfirst $1 billion revenue quarter\u201d without giving a stated Q4 figure.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_059",
+      "question_id": "59",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "Atlassian, Smartsheet",
+      "candidate_answer": "Based solely on the provided documents, only **Atlassian** has a clear approximate public-listing date.\n\n- In the Atlassian Q2 FY2024 earnings call, Scott Farquhar says: **\u201cWhen we first went public 8 years ago\u2026\u201d** as of February 1, 2024. This implies Atlassian was publicly listed around **early 2016**.\n\nAsana and Smartsheet are discussed as public companies, but the documents do not provide approximate listing dates for them, so they must be excluded from the ranking.\n\n**Ranking:**\n\n1. **Atlassian** \u2014 publicly listed approximately 2016  \n   *(No other companies can be ranked based solely on the provided documents.)*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_066",
+      "question_id": "66",
+      "document_set_id": "co_pro_ssheet_rel_tran",
+      "official_answer": "Q2 2024",
+      "candidate_answer": "Q1 and Q2 of fiscal year 2024 were tied for the highest GAAP operating loss as a percentage of total revenue, at **15%**. Q3 was **14%**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_069",
+      "question_id": "69",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Afterpay, Zip",
+      "candidate_answer": "The submissions from Buy Now Pay Later providers are:\n\n1. **Afterpay** \u2014 Document 16  \n2. **NAB** (National Australia Bank, as a BNPL provider via \u201cNAB Now Pay Later\u201d) \u2014 Document 7  \n3. **Zip** (Zip Co Limited) \u2014 Document 22",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_072",
+      "question_id": "72",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Australian Financial Complaints Authority (AFCA), Australian Securities and Investments Commission, CHOICE, Economic Abuse Reference Group, Financial Brokers of Australasia Limited, Hamilton Locke, Law Council of Australia, Zip Co.",
+      "candidate_answer": "The submissions that explicitly mention **section 133BXF** by name are from:\n\n1. **Australian Securities and Investments Commission (ASIC)**\n2. **Consumer Action Law Centre**\n3. **Economic Abuse Reference Group**\n4. **Law Council of Australia**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_073",
+      "question_id": "73",
+      "document_set_id": "gc_screen",
+      "official_answer": "Sameer",
+      "candidate_answer": "David is more correct.\n\nSameer is only partly right in a narrow sense: there is no specific ban on screen scraping. But screen scraping is not \u201cunregulated\u201d overall. The documents explain that while screen scraping is not explicitly regulated, existing legal frameworks apply to it\u2014including the **Privacy Act 1988**, consumer credit laws, the **ePayments Code**, and potentially misleading-conduct provisions.\n\nEven David\u2019s example is broadly relevant: the Privacy Act Review and OAIC submissions confirm that privacy laws protect personal information collected through screen scraping, and the CDR is a regulated alternative. So David is more accurate: screen scraping operates within a web of existing regulation, even if there is no dedicated screen-scraping prohibition yet.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_077",
+      "question_id": "77",
+      "document_set_id": "gc_wnc",
+      "official_answer": "211",
+      "candidate_answer": "101 businesses.\n\nCalculation:  \n560 \u00d7 18% = 100.8, rounded to the nearest whole number = **101**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_078",
+      "question_id": "78",
+      "document_set_id": "gc_wnc",
+      "official_answer": "Australian Chamber of Commerce and Industry, Joellen Riley Munton, Law Council of Australia. Accept alphabetical ordering with or without accounting for titles of names.",
+      "candidate_answer": "Australian Chamber of Commerce and Industry, Law Council of Australia",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_080",
+      "question_id": "80",
+      "document_set_id": "legal_eu_ai",
+      "official_answer": "No. The AI Act does not apply to public authorities in non-EU countries.",
+      "candidate_answer": "Based on the documents, it depends on the circumstances.\n\nThe AI Act generally applies extraterritorially to providers and deployers outside the EU if the AI system\u2019s output is used in the EU. So a third-country public authority like the NSW government could, in principle, be caught by the Act when its AI system affects or produces outputs used in the EU.\n\nHowever, the documents also state an express exclusion: the AI Act does **not** apply to public authorities of a third country when they use AI systems in the framework of international agreements for law enforcement and judicial cooperation with the EU or with one or more Member States.\n\nTherefore:\n\n- If the NSW government is acting under such an international agreement with the EU or a Member State for law enforcement cooperation, the AI Act likely does **not** apply.\n- If it is not acting under such an agreement, the AI Act **could** apply because the AI system\u2019s output is being used in or affects the EU.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_081",
+      "question_id": "81",
+      "document_set_id": "legal_eu_ai",
+      "official_answer": "by August 2, 2026.",
+      "candidate_answer": "Because the system is being **placed on the market on 1 June 2025** \u2014 i.e. **before 2 August 2026** \u2014 it falls under the transition rule in **Article 111(2)** of the EU AI Act.\n\nUnder that rule, high-risk AI systems already on the market/put into service before **2 August 2026** do **not** have to comply immediately on a fixed \u201cfull compliance\u201d date. Instead, the startup only becomes subject to the high-risk obligations when the system undergoes a **significant change in design or intended purpose** after that date.\n\nSo the answer is:\n\n**There is no fixed compliance date in 2026 or 2027 for this system**; full compliance under the AI Act is triggered by a **significant modification** of the high-risk AI system. If no significant change occurs, the existing system may continue to be used without needing to meet the full high-risk obligations. (If the provider were a public authority, the deadline would instead be 2 August 2030, but that does not apply to a private startup.)",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_082",
+      "question_id": "82",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "American Economic Liberties Project.",
+      "candidate_answer": "Q8 Empowering Change",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_085",
+      "question_id": "85",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "CalChamber.",
+      "candidate_answer": "Y Combinator would disagree. In the June 18 Assembly Privacy and Consumer Protection analysis, Y Combinator opposed SB 1047, arguing that \u201cthe responsibility for the misuse of LLMs should rest with those who abuse these tools, not with the developers who create them.\u201d It also objected to the mandatory \u201ckill switch\u201d / full-shutdown requirement as a potential de facto ban on open-source AI.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_086",
+      "question_id": "86",
+      "document_set_id": "ind_ai",
+      "official_answer": "0.16%",
+      "candidate_answer": "10.10%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_090",
+      "question_id": "90",
+      "document_set_id": "ind_clean",
+      "official_answer": "30.4%",
+      "candidate_answer": "32.1%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_092",
+      "question_id": "92",
+      "document_set_id": "ind_aus_retail",
+      "official_answer": "9",
+      "candidate_answer": "The supermarket chain profile is **Harris Farm Markets** (\u201cRe-purpose, recycle, repeat\u201d), written by **Stuart Ridley**.\n\nIn the same document, Stuart Ridley is credited with **7 other retail profiles** (excluding the Harris Farm Markets profile).",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_094",
+      "question_id": "94",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "14%",
+      "candidate_answer": "40%",
+      "grade": "INCORRECT"
+    }
+  ],
+  "invalid_grade_rows": [],
+  "semantic_hit_audit": []
+}

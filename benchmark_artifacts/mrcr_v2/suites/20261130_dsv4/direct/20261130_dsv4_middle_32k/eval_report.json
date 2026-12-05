@@ -1,0 +1,104 @@
+{
+  "selected_count": 120,
+  "supported_count": 120,
+  "supported_fraction": 1.0,
+  "status_counts": {
+    "ok": 120
+  },
+  "mean_mrcr_score": 0.11470652872536374,
+  "exact_match_accuracy": 0.09166666666666666,
+  "prefix_compliance_rate": 1.0,
+  "input_tokens": 3440637,
+  "output_tokens": 45464,
+  "ingest_ms": 0.0,
+  "retrieval_ms": 0.0,
+  "generation_ms": 419899.0667629987,
+  "metric_scale": "0_to_1",
+  "quality_denominator": "supported_examples_including_execution_failures_as_zero",
+  "source_band_tokenizer": "executor_full_rendered_prompt",
+  "by_route": {
+    "middle_truncated": {
+      "selected_count": 120,
+      "supported_count": 120,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 120
+      },
+      "mean_mrcr_score": 0.11470652872536374,
+      "exact_match_accuracy": 0.09166666666666666,
+      "prefix_compliance_rate": 1.0,
+      "input_tokens": 3440637,
+      "output_tokens": 45464,
+      "ingest_ms": 0.0,
+      "retrieval_ms": 0.0,
+      "generation_ms": 419899.0667629987
+    }
+  },
+  "by_source_length_band": {
+    "[131072,262144)": {
+      "selected_count": 30,
+      "supported_count": 30,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 30
+      },
+      "mean_mrcr_score": 0.1952925767265582,
+      "exact_match_accuracy": 0.16666666666666666,
+      "prefix_compliance_rate": 1.0,
+      "input_tokens": 860160,
+      "output_tokens": 10036,
+      "ingest_ms": 0.0,
+      "retrieval_ms": 0.0,
+      "generation_ms": 93113.07704821229
+    },
+    "[262144,524288)": {
+      "selected_count": 30,
+      "supported_count": 30,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 30
+      },
+      "mean_mrcr_score": 0.05827600778272275,
+      "exact_match_accuracy": 0.03333333333333333,
+      "prefix_compliance_rate": 1.0,
+      "input_tokens": 860160,
+      "output_tokens": 12822,
+      "ingest_ms": 0.0,
+      "retrieval_ms": 0.0,
+      "generation_ms": 117757.89623335004
+    },
+    "[524288,1048576)": {
+      "selected_count": 30,
+      "supported_count": 30,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 30
+      },
+      "mean_mrcr_score": 0.019728445892387456,
+      "exact_match_accuracy": 0.0,
+      "prefix_compliance_rate": 1.0,
+      "input_tokens": 860160,
+      "output_tokens": 10925,
+      "ingest_ms": 0.0,
+      "retrieval_ms": 0.0,
+      "generation_ms": 101229.70012016594
+    },
+    "[65536,131072)": {
+      "selected_count": 30,
+      "supported_count": 30,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 30
+      },
+      "mean_mrcr_score": 0.18552908449978658,
+      "exact_match_accuracy": 0.16666666666666666,
+      "prefix_compliance_rate": 1.0,
+      "input_tokens": 860157,
+      "output_tokens": 11681,
+      "ingest_ms": 0.0,
+      "retrieval_ms": 0.0,
+      "generation_ms": 107798.39336127043
+    }
+  },
+  "planned_count": 120
+}

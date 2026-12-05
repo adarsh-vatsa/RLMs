@@ -1,0 +1,143 @@
+{
+  "selected_count": 221,
+  "supported_count": 221,
+  "supported_fraction": 1.0,
+  "status_counts": {
+    "ok": 221
+  },
+  "grading_pending_count": 0,
+  "quality": {
+    "accuracy": 0.47058823529411764
+  },
+  "input_tokens": 24610494,
+  "output_tokens": 442,
+  "verifier_input_tokens": 0,
+  "verifier_output_tokens": 0,
+  "attempts": 221,
+  "verifier_attempts": 0,
+  "ingest_ms": 323796.8235369772,
+  "retrieval_ms": 2212.8535378724337,
+  "packing_ms": 135741.75332859159,
+  "generation_ms": 1291382.27083534,
+  "cache_verification_ms": 0.0,
+  "denominator": "supported selected examples; execution failures score zero; unresolved grading is incomplete",
+  "by_route": {
+    "dense_child_packed": {
+      "selected_count": 87,
+      "supported_count": 87,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 87
+      },
+      "grading_pending_count": 0,
+      "quality": {
+        "accuracy": 0.5747126436781609
+      },
+      "input_tokens": 11400496,
+      "output_tokens": 174,
+      "verifier_input_tokens": 0,
+      "verifier_output_tokens": 0,
+      "attempts": 87,
+      "verifier_attempts": 0,
+      "ingest_ms": 323796.8235369772,
+      "retrieval_ms": 2212.8535378724337,
+      "packing_ms": 135741.75332859159,
+      "generation_ms": 611106.0494314879,
+      "cache_verification_ms": 0.0
+    },
+    "direct_fit": {
+      "selected_count": 134,
+      "supported_count": 134,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 134
+      },
+      "grading_pending_count": 0,
+      "quality": {
+        "accuracy": 0.40298507462686567
+      },
+      "input_tokens": 13209998,
+      "output_tokens": 268,
+      "verifier_input_tokens": 0,
+      "verifier_output_tokens": 0,
+      "attempts": 134,
+      "verifier_attempts": 0,
+      "ingest_ms": 0.0,
+      "retrieval_ms": 0.0,
+      "packing_ms": 0.0,
+      "generation_ms": 680276.2214038521,
+      "cache_verification_ms": 0.0
+    }
+  },
+  "by_source_band": {
+    "[131072,262144)": {
+      "selected_count": 87,
+      "supported_count": 87,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 87
+      },
+      "grading_pending_count": 0,
+      "quality": {
+        "accuracy": 0.5747126436781609
+      },
+      "input_tokens": 11400496,
+      "output_tokens": 174,
+      "verifier_input_tokens": 0,
+      "verifier_output_tokens": 0,
+      "attempts": 87,
+      "verifier_attempts": 0,
+      "ingest_ms": 323796.8235369772,
+      "retrieval_ms": 2212.8535378724337,
+      "packing_ms": 135741.75332859159,
+      "generation_ms": 611106.0494314879,
+      "cache_verification_ms": 0.0
+    },
+    "[32768,65536)": {
+      "selected_count": 9,
+      "supported_count": 9,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 9
+      },
+      "grading_pending_count": 0,
+      "quality": {
+        "accuracy": 0.5555555555555556
+      },
+      "input_tokens": 558396,
+      "output_tokens": 18,
+      "verifier_input_tokens": 0,
+      "verifier_output_tokens": 0,
+      "attempts": 9,
+      "verifier_attempts": 0,
+      "ingest_ms": 0.0,
+      "retrieval_ms": 0.0,
+      "packing_ms": 0.0,
+      "generation_ms": 27622.269980609417,
+      "cache_verification_ms": 0.0
+    },
+    "[65536,131072)": {
+      "selected_count": 125,
+      "supported_count": 125,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 125
+      },
+      "grading_pending_count": 0,
+      "quality": {
+        "accuracy": 0.392
+      },
+      "input_tokens": 12651602,
+      "output_tokens": 250,
+      "verifier_input_tokens": 0,
+      "verifier_output_tokens": 0,
+      "attempts": 125,
+      "verifier_attempts": 0,
+      "ingest_ms": 0.0,
+      "retrieval_ms": 0.0,
+      "packing_ms": 0.0,
+      "generation_ms": 652653.9514232427,
+      "cache_verification_ms": 0.0
+    }
+  }
+}

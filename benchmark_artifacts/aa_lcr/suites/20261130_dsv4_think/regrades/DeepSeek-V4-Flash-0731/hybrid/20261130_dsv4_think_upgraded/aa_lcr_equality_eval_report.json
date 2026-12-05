@@ -1,0 +1,254 @@
+{
+  "run_dir": "/mmfs1/home/edogu/adarsh-rlms/benchmark_artifacts/aa_lcr/suites/20261130_dsv4_think/regrades/DeepSeek-V4-Flash-0731/hybrid/20261130_dsv4_think_upgraded",
+  "benchmark_target": "aa_lcr_reasoning",
+  "experiment": "hybrid",
+  "dataset_version": "1.1",
+  "dataset_revision": "9a77ef56b717057ade24ceab4d273712a0b4f19e",
+  "evaluator_model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "grader_prompt_version": "aa_lcr_equality_v1.1",
+  "max_output_tokens": 81920,
+  "grader_api_style": "vllm",
+  "grader_reasoning_effort": "none",
+  "output_length_terminated_count": 0,
+  "grader_length_terminated_count": 0,
+  "executor_finish_reason_counts": {
+    "stop": 100
+  },
+  "scored_rows": 100,
+  "answer_accuracy": 0.78,
+  "valid_grade_accuracy": 0.78,
+  "invalid_grade_count": 0,
+  "api_error_count": 0,
+  "by_document_category": {
+    "Academia": {
+      "rows": 5,
+      "valid_grades": 5,
+      "accuracy": 0.8,
+      "cache_hit_rate": 0.0
+    },
+    "Company_Documents": {
+      "rows": 63,
+      "valid_grades": 63,
+      "accuracy": 0.84127,
+      "cache_hit_rate": 0.0
+    },
+    "Government_Consultations": {
+      "rows": 11,
+      "valid_grades": 11,
+      "accuracy": 0.545455,
+      "cache_hit_rate": 0.0
+    },
+    "Industry_Reports": {
+      "rows": 8,
+      "valid_grades": 8,
+      "accuracy": 0.75,
+      "cache_hit_rate": 0.0
+    },
+    "Legal": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.5,
+      "cache_hit_rate": 0.0
+    },
+    "Marketing": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.833333,
+      "cache_hit_rate": 0.0
+    },
+    "Survey_Reports": {
+      "rows": 1,
+      "valid_grades": 1,
+      "accuracy": 1.0,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "by_route": {
+    "dense_child_packed": {
+      "rows": 100,
+      "valid_grades": 100,
+      "accuracy": 0.78,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "incorrect_rows": [
+    {
+      "case_id": "aa_lcr_002",
+      "question_id": "2",
+      "document_set_id": "ac_markets",
+      "official_answer": "Apple v. Samsung, Crocs Inc. v. European Union Intellectual Property Office",
+      "candidate_answer": "The documents do not actually describe three trademark infringement cases; they describe design/design-patent infringement cases. The two non-Delhi cases are:\n\nApple Inc. v Samsung Electronics Co., Ltd., Crocs Inc. v European Union Intellectual Property Office\n\nThe third mentioned case, Crocs Inc. v Liberty Shoes, is excluded because it was heard in the Delhi High Court.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_018",
+      "question_id": "18",
+      "document_set_id": "co_dc_ann_sup_b",
+      "official_answer": "Melbourne - 2, Sydney - 4",
+      "candidate_answer": "Port Hedland: 0 data centers (NEXTDC added 0.5 MW)  \nMelbourne: 2 data centers (NEXTDC added 3 MW)  \nSydney: 4 data centers (NEXTDC added 4 MW)",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_019",
+      "question_id": "19",
+      "document_set_id": "co_dc_press_a",
+      "official_answer": "-76%, -42%",
+      "candidate_answer": "Yes \u2014 Equinix\u2019s 2024 guidance for non-recurring capital expenditures, including xScale-related capital expenditures, changed from **$2.570\u2013$2.800B** initially to **$2.623\u2013$2.853B** in Q2 2024.\n\n- Lower bound: (2.623 \u2212 2.570) / 2.570 = 2.06% \u2192 **2%**\n- Upper bound: (2.853 \u2212 2.800) / 2.800 = 1.89% \u2192 **2%**\n\n**2%, 2%**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_022",
+      "question_id": "22",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "5000",
+      "candidate_answer": "Equinix adjusted EBITDA per employee:\n\n- **Q1 2023:** Adjusted EBITDA \u2248 $944 million; headcount = 12,348  \n  $944,000,000 \u00f7 12,348 \u2248 **$76,000** per employee\n\n- **Q3 2023:** Adjusted EBITDA \u2248 $936 million; headcount = 13,046  \n  $936,000,000 \u00f7 13,046 \u2248 **$72,000** per employee\n\nDifference: **$76,000 \u2212 $72,000 = $4,000**\n\nEquinix\u2019s adjusted EBITDA per employee was **$4,000 lower in Q3 2023 than in Q1 2023**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_026",
+      "question_id": "26",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "6.2 (Q3 2023) or 6.4 (Q2 2023) - both are correct and one or both is a correct answer",
+      "candidate_answer": "The matching description points to **Equinix\u2019s Q3 2023** results. For **Digital Realty\u2019s Q3 2023**, the reported net debt-to-Adjusted EBITDA ratio was **6.3x**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_040",
+      "question_id": "40",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "June 2024",
+      "candidate_answer": "August 2024",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_048",
+      "question_id": "48",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Brent John Thill, 3 times",
+      "candidate_answer": "John Stephen DiFucci, 3 times; Brent John Thill, 3 times.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_049",
+      "question_id": "49",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Wolfe Research LLC, SVB Securities, Wells Fargo Securities, D.A. Davidson & Co., Oppenheimer & Co. Inc., MoffettNathanson LLC",
+      "candidate_answer": "Only on the **Q3 FY2023 Smartsheet call** (Dec 1, 2022):\n\n- Oppenheimer & Co.\n- MoffettNathanson\n- Credit Suisse\n\nOnly on the **Q4 FY2023 Smartsheet call** (Mar 14, 2023):\n\n- SVB Securities\n- Wells Fargo Securities\n- D.A. Davidson\n- Citi",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_059",
+      "question_id": "59",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "Atlassian, Smartsheet",
+      "candidate_answer": "Based solely on the provided documents, the only company with a determinable approximate public-listing date is **Atlassian**.\n\n- **Atlassian** \u2013 On its February 1, 2024 earnings call, Scott Farquhar said: *\u201cWhen we first went public 8 years ago\u2026\u201d*  \n  This indicates Atlassian has been publicly listed for approximately **8 years** as of that call.\n\n- **Smartsheet** \u2013 The documents mention Smartsheet\u2019s IPO and its first Analyst Day in 2018, but they do **not** provide an approximate public-listing date.\n\n- **Asana** \u2013 The documents reference being public / since going public, but do **not** provide an approximate listing date.\n\nTherefore, the ranking, excluding companies without a determinable listing date, is:\n\n1. **Atlassian**  \n2. **Smartsheet** \u2013 excluded, cannot determine approximate listing date  \n3. **Asana** \u2013 excluded, cannot determine approximate listing date",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_063",
+      "question_id": "63",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "31% year-over-year.",
+      "candidate_answer": "32%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_066",
+      "question_id": "66",
+      "document_set_id": "co_pro_ssheet_rel_tran",
+      "official_answer": "Q2 2024",
+      "candidate_answer": "Across Q1, Q2, and Q3 of fiscal year 2024, **Q1 and Q2 were tied** for the highest GAAP operating loss as a percentage of total revenue, each at **15%**. Q3 was **14%**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_069",
+      "question_id": "69",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Afterpay, Zip",
+      "candidate_answer": "Based on the provided submissions, the Buy Now, Pay Later (BNPL) providers are:\n\n1. **Afterpay** \u2013 Document 16  \n2. **National Australia Bank (NAB)** \u2013 as operator of *NAB Now Pay Later* \u2013 Document 7  \n3. **Zip** \u2013 Document 22",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_072",
+      "question_id": "72",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Australian Financial Complaints Authority (AFCA), Australian Securities and Investments Commission, CHOICE, Economic Abuse Reference Group, Financial Brokers of Australasia Limited, Hamilton Locke, Law Council of Australia, Zip Co.",
+      "candidate_answer": "The submissions that explicitly mention section 133BXF are from:\n\n1. Australian Securities and Investments Commission (ASIC)\n2. Economic Abuse Reference Group (EARG)\n3. Finance Brokers Association of Australia (FBAA)\n4. Hamilton Locke\n5. Law Council of Australia\n6. Zip Co",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_073",
+      "question_id": "73",
+      "document_set_id": "gc_screen",
+      "official_answer": "Sameer",
+      "candidate_answer": "David is more correct.\n\nWhile the discussion paper notes that screen scraping is **not explicitly regulated** \u2014 meaning there is no specific ban or bespoke licensing regime for screen scraping itself \u2014 that does not mean screen scraping is entirely unregulated.\n\nExisting legal frameworks apply to the practice and to the handling of data obtained through it:\n\n- The **Privacy Act 1988** contains protections for personal information collected through screen scraping. The OAIC submission confirms this: \u201cThe Privacy Act 1988 contains protections for the personal information of individuals who engage with an APP entity, including through screen scraping.\u201d\n- The **Privacy Act Review** is one example of broader reform relevant to screen scraping, including proposals such as the \u201cfair and reasonable\u201d test for handling personal information.\n- Other laws may also apply, including the **ePayments Code**, **NCCP Act** responsible lending obligations, and misleading or deceptive conduct provisions.\n\nSo Sameer\u2019s statement that there is \u201cno regulation against screen scraping\u201d is too absolute. David is correct that screen scraping is subject to existing legal and privacy frameworks, even though there is no specific ban on the practice.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_076",
+      "question_id": "76",
+      "document_set_id": "gc_wnc",
+      "official_answer": "$16,400,000",
+      "candidate_answer": "Based on the documents, the estimated average advance earned by Australian authors is **$4,100 per year**. The documents do not provide a total annual advance figure for the Australian Society of Authors itself.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_078",
+      "question_id": "78",
+      "document_set_id": "gc_wnc",
+      "official_answer": "Australian Chamber of Commerce and Industry, Joellen Riley Munton, Law Council of Australia. Accept alphabetical ordering with or without accounting for titles of names.",
+      "candidate_answer": "Australian Chamber of Commerce and Industry, Law Council of Australia",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_080",
+      "question_id": "80",
+      "document_set_id": "legal_eu_ai",
+      "official_answer": "No. The AI Act does not apply to public authorities in non-EU countries.",
+      "candidate_answer": "Based only on the documents, the EU AI Act **can apply to public authorities outside the EU**, but there is an important exception.\n\nUnder Article 2(1)(c), the AI Act applies to providers and deployers located in a third country where the **output produced by the AI system is used in the EU**. So a NSW government AI system that identifies mobile devices within the EU could fall within the AI Act\u2019s extraterritorial scope.\n\nHowever, Article 2(4) provides that the AI Act does **not** apply to public authorities of a third country where those authorities use AI systems **in the framework of international agreements for law enforcement and judicial cooperation with the EU or one or more Member States**.\n\nTherefore, the NSW government AI system would be covered unless it is being used under such a law-enforcement international agreement with the EU or a Member State.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_081",
+      "question_id": "81",
+      "document_set_id": "legal_eu_ai",
+      "official_answer": "by August 2, 2026.",
+      "candidate_answer": "Under the EU AI Act\u2019s implementation timeline, the startup is **not required to fully comply on 2 August 2026** just because that is the general applicability date.\n\nBecause the high-risk AI system is **placed on the market on 1 June 2025**\u2014i.e. **before 2 August 2026**\u2014the transitional rule in **Article 111(2)** applies. For such \u201cexisting\u201d high-risk AI systems, the Act\u2019s obligations apply **only if the system undergoes a significant change in design after 2 August 2026**.\n\nSo the startup would become fully obligated:\n\n- **when it makes a significant design change to the high-risk AI system after 2 August 2026**, or\n- if it is not a public authority, it is **not** subject to the later 2030 deadline that applies to public-authority providers/deployers.\n\nIn short: **compliance is triggered by a significant design change after 2 August 2026**, not by the system\u2019s initial placement on the market on 1 June 2025. The 2027 date for Article 6(1)/Annex I concerns product-related high-risk AI systems, not this type of employee-performance evaluation system.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_082",
+      "question_id": "82",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "American Economic Liberties Project.",
+      "candidate_answer": "No additional organization was added. The \u201csupport if amended\u201d list remained the same on July 2, 2024 as it was on June 18, 2024: American Economic Liberties Project, Electronic Frontier Foundation, and Oakland Privacy.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_086",
+      "question_id": "86",
+      "document_set_id": "ind_ai",
+      "official_answer": "0.16%",
+      "candidate_answer": "10.10%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_090",
+      "question_id": "90",
+      "document_set_id": "ind_clean",
+      "official_answer": "30.4%",
+      "candidate_answer": "32.1%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_099",
+      "question_id": "99",
+      "document_set_id": "mkt_gaming",
+      "official_answer": "Guidance on advertising in-game purchases, No cheat-codes needed - Videogame advertising guide.",
+      "candidate_answer": "The two documents you should review are:\n\n1. **Guidance on advertising in-game purchases**\n2. **Monetization Models in The Gaming Industry: A Comparative Analysis of In-Game Purchases, Subscriptions, And Free-To-Play Strategies**",
+      "grade": "INCORRECT"
+    }
+  ],
+  "invalid_grade_rows": [],
+  "semantic_hit_audit": []
+}

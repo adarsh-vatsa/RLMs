@@ -1,0 +1,567 @@
+{
+  "run_dir": "/mmfs1/home/edogu/adarsh-rlms/benchmark_artifacts/aa_lcr/suites/20261130_dsv4/regrades/gpt-5.6-luna/hybrid/20261130_dsv4_upgraded_32k",
+  "benchmark_target": "aa_lcr_reasoning",
+  "experiment": "hybrid",
+  "dataset_version": "1.1",
+  "dataset_revision": "9a77ef56b717057ade24ceab4d273712a0b4f19e",
+  "evaluator_model": "openai/gpt-5.6-luna",
+  "grader_prompt_version": "aa_lcr_equality_v1.1",
+  "max_output_tokens": 4096,
+  "grader_api_style": "openai",
+  "grader_reasoning_effort": "medium",
+  "output_length_terminated_count": 1,
+  "grader_length_terminated_count": 0,
+  "executor_finish_reason_counts": {
+    "stop": 99,
+    "length": 1
+  },
+  "scored_rows": 100,
+  "answer_accuracy": 0.39,
+  "valid_grade_accuracy": 0.39,
+  "invalid_grade_count": 0,
+  "api_error_count": 0,
+  "by_document_category": {
+    "Academia": {
+      "rows": 5,
+      "valid_grades": 5,
+      "accuracy": 0.4,
+      "cache_hit_rate": 0.0
+    },
+    "Company_Documents": {
+      "rows": 63,
+      "valid_grades": 63,
+      "accuracy": 0.428571,
+      "cache_hit_rate": 0.0
+    },
+    "Government_Consultations": {
+      "rows": 11,
+      "valid_grades": 11,
+      "accuracy": 0.363636,
+      "cache_hit_rate": 0.0
+    },
+    "Industry_Reports": {
+      "rows": 8,
+      "valid_grades": 8,
+      "accuracy": 0.125,
+      "cache_hit_rate": 0.0
+    },
+    "Legal": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.5,
+      "cache_hit_rate": 0.0
+    },
+    "Marketing": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.166667,
+      "cache_hit_rate": 0.0
+    },
+    "Survey_Reports": {
+      "rows": 1,
+      "valid_grades": 1,
+      "accuracy": 1.0,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "by_route": {
+    "dense_child_packed": {
+      "rows": 100,
+      "valid_grades": 100,
+      "accuracy": 0.39,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "incorrect_rows": [
+    {
+      "case_id": "aa_lcr_002",
+      "question_id": "2",
+      "document_set_id": "ac_markets",
+      "official_answer": "Apple v. Samsung, Crocs Inc. v. European Union Intellectual Property Office",
+      "candidate_answer": "Based on the provided documents, the 3 legal cases with different outcomes regarding trademark infringement are:\n\nApple Inc. v Samsung Electronics Co., Ltd., United States v. Phila. Nat'l Bank, MasterCard Inc v European Commission",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_003",
+      "question_id": "3",
+      "document_set_id": "ac_markets",
+      "official_answer": "Medium-sized business",
+      "candidate_answer": "Based on the provided documents, you are most likely to have a **small** business.\n\nHere is the reasoning based on the evidence in the documents:\n\n1. **The \"lifestyle business\" phenomenon:** Document 1 states that \"Research shows that only 5% to 15% of business leaders of small and medium enterprises (SMEs) have the desire to grow to be multinational businesses; the majority are lifestyle businesses.\" This directly supports the idea that a business not seeking to expand is a common characteristic of the SME sector, which is dominated by small businesses.\n\n2. **The \"scale-up problem\":** Document 1 highlights that Australia has a \"scale-up problem, not a start-up problem.\" It notes that \"Australia's industry structure is dominated by small businesses (93% of Australian businesses)\" and that these businesses have \"low levels of free cash flow and human resourcing\" which \"limit the capacity to invest in adopting and scaling innovation.\" This suggests that small businesses are the ones that typically remain small.\n\n3. **The \"missing middle\":** The report discusses the \"missing middle\" (the low number of medium-sized businesses). It states that the \"scaling of innovation and realisation of commercial benefits either fails or is taken offshore.\" This implies that businesses that do not grow are likely to be in the small business category, as the transition to a medium-sized business is a significant hurdle.\n\n4. **Business size and growth data:** Document 1 provides data showing that small businesses (5-19 employees) had a ratio of shrinkers to growers of 3:1, while medium-sized businesses (20-199 employees) had a much higher ratio of 15:1 (and 26:1 during COVID). This indicates that while medium-sized businesses are also struggling to grow, the problem of stagnation is particularly acute for them, but the overall structure is dominated by small businesses that are not growing.\n\nIn summary, the documents paint a picture where the majority of Australian businesses are small, and a significant portion of these are \"lifestyle businesses\" that do not have the ambition or the capacity to expand. Therefore, a business that is not expanding but is still operating and exploiting opportunities is most likely to be a small business.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_005",
+      "question_id": "5",
+      "document_set_id": "ac_hack",
+      "official_answer": "Liu et al., 2023, Jailbreaking chatgpt via prompt engineering: An empirical study.",
+      "candidate_answer": "Based on the provided documents, the paper you should refer to is **\"Jailbreaking Attack and Defense\"** (Document 6). \n\nThis paper contains a detailed methodology for labeling model responses as benign or malicious, including specific examples and criteria for determining if content is \"Benign\" (as shown in Figure 9 and Table 15).",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_006",
+      "question_id": "6",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "5597456",
+      "candidate_answer": "Based on the provided documents, the difference in total stockholders' equity at June 30, 2023, is **$5,597,347** (in thousands).\n\n*   **Digital Realty (NYSE: DLR)** - Total Stockholders' Equity: **$17,621,456** (from Document 1)\n*   **Equinix (Nasdaq: EQIX)** - Total Stockholders' Equity: **$12,024,109** (from Document 3)\n\n**Calculation:** $17,621,456 - $12,024,109 = $5,597,347",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_007",
+      "question_id": "7",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "Nasdaq",
+      "candidate_answer": "Based on the documents, the company that conducted a press release on July 27, 2023 is Digital Realty (Digital Realty Trust, Inc.).\n\nThe document states that Digital Realty's stock is traded on the **New York Stock Exchange** (NYSE).",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_010",
+      "question_id": "10",
+      "document_set_id": "co_dc_3Q23",
+      "official_answer": "8.57%, increase not decrease",
+      "candidate_answer": "To answer this question, I need to identify the company and quarter where net income per diluted share was $0.19, and then find the operating revenue for that quarter and the previous quarter to calculate the percentage change.\n\n1.  **Identify the company and quarter:**\n    *   In Document 1 (Digital Realty), the table \"Consolidated Quarterly Statements of Operations\" shows net income (loss) per share - diluted for the quarter ended **31-Mar-23** is **$0.19**.\n    *   In Document 3 (Digital Realty), the same table confirms net income (loss) per share - diluted for the quarter ended **31-Mar-23** is **$0.19**.\n\n2.  **Find the operating revenue for the identified quarter and the previous quarter:**\n    *   From the same table, the \"Total Operating Revenues\" for the quarter ended **31-Mar-23** is **$1,338,724** (in thousands).\n    *   The previous quarter is **31-Dec-22**, and its \"Total Operating Revenues\" is **$1,233,108** (in thousands).\n\n3.  **Calculate the percentage change:**\n    *   The revenue *increased* from the previous quarter, not decreased.\n    *   Change = (New Value - Old Value) / Old Value * 100\n    *   Change = ($1,338,724 - $1,233,108) / $1,233,108 * 100\n    *   Change = $105,616 / $1,233,108 * 100\n    *   Change = 0.08565... * 100\n    *   Change = 8.57% (rounded to two decimal places).\n\nSince the revenue increased, the percentage decrease is 0.00%. However, the question asks \"by what percentage did the operating revenue decrease\". Given the data shows an increase, the decrease is 0.00%. If the question intended to ask for the percentage change, it would be an increase of 8.57%.\n\nBased on the data, the revenue did not decrease; it increased. Therefore, the percentage decrease is 0.00%.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_016",
+      "question_id": "16",
+      "document_set_id": "co_dc_ann_sup_a",
+      "official_answer": "1Q23: 41%,  2Q23: 32%",
+      "candidate_answer": "Based on the provided documents, the answer is **No**.\n\n**Reasoning:**\n\nThe question asks about the \"category with the lowest power consumption.\" In the context of Digital Realty's leasing activity, this refers to the \"0-1 MW\" category.\n\n*   **1Q23 (Q1 2023):** The \"0-1 MW\" category contributed $33.79 million in annualized GAAP base rent out of a grand total of $83.293 million. This is 40.6% of the total.\n*   **2Q23 (Q2 2023):** The \"0-1 MW\" category contributed $36.682 million in annualized GAAP base rent out of a grand total of $113.830 million. This is 32.2% of the total.\n\nSince the percentage decreased from 40.6% in 1Q23 to 32.2% in 2Q23, the company did not \"consistently report growth\" in this category's revenue as a percentage of the total. Therefore, the analyst should not alert the manager.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_018",
+      "question_id": "18",
+      "document_set_id": "co_dc_ann_sup_b",
+      "official_answer": "Melbourne - 2, Sydney - 4",
+      "candidate_answer": "Based on the provided documents, I can identify the cities where NEXTDC added built capacity in calendar year 2023 and the number of Digital Realty data centers in those cities.\n\nFrom the NEXTDC document (Document 3), the cities where built capacity was added in calendar year 2023 are:\n\n- **Sydney**: 4MW added (S3 Sydney)\n- **Melbourne**: 3MW added (M2 Melbourne)\n- **Port Hedland**: 0.5MW added (PH1 Port Hedland)\n\nFrom the Digital Realty documents (Documents 1 and 2), the number of data centers in these cities are:\n\n- **Sydney**: 1 data center (listed in the Occupancy Analysis)\n- **Melbourne**: 1 data center (listed in the Occupancy Analysis)\n- **Port Hedland**: 0 data centers (not listed in any Digital Realty portfolio)\n\nAscending order of built capacity added by NEXTDC in calendar year 2023:\n\n1. **Port Hedland** (0.5MW) \u2013 0 data centers\n2. **Melbourne** (3MW) \u2013 1 data center\n3. **Sydney** (4MW) \u2013 1 data center",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_020",
+      "question_id": "20",
+      "document_set_id": "co_dc_press_a",
+      "official_answer": "10%, provision for impairment",
+      "candidate_answer": "Based on the provided documents, the operating margins for each company are as follows:\n\n**Equinix:**\n*   Q4 2023: Operating income of $346 million on revenues of $2,110 million = 16.4%\n*   Q1 2024: Operating income of $364 million on revenues of $2,127 million = 17.1%\n*   Q2 2024: Operating income of $436 million on revenues of $2,159 million = 20.2%\n\n**Digital Realty:**\n*   Q4 2023: Operating income of $134 million on revenues of $1.4 billion = 9.6%\n*   Q1 2024: Operating income of $149 million on revenues of $1.3 billion = 11.5%\n*   Q2 2024: Operating income of $75 million on revenues of $1.4 billion = 5.4%\n\nThe largest spread between minimum and maximum operating margin for one company is for **Equinix**, with a spread of 20.2% - 16.4% = **3.8%**, which rounds to **4%**.\n\nThe line item that primarily drove this spread was the **gain on the sale of the Silicon Valley 12 xScale asset** (contributed into the Americas xScale joint venture), which was explicitly cited as a reason for the strong operating performance in Q2 2024.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_021",
+      "question_id": "21",
+      "document_set_id": "co_dc_press_a",
+      "official_answer": "16%",
+      "candidate_answer": "Based on the provided documents, Equinix's operating margin in 4Q23 was **18%**.\n\nThis is stated in Document 5 (Equinix's Q4 and Full-Year 2023 results), which reports an operating margin of 18% for the full year 2023.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_022",
+      "question_id": "22",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "5000",
+      "candidate_answer": "To calculate the adjusted EBITDA per employee for Equinix in Q3 and Q1 2023, we use the provided data:\n\n**Q3 2023:**\n- Adjusted EBITDA: $936 million (from Document 2)\n- Headcount: Not directly provided for Q3, but Q1 headcount was 12,348 (from Document 3). Since no Q3 headcount is given, we use the Q1 figure as a proxy (assuming no major change).\n- Adjusted EBITDA per employee = $936M / 12,348 \u2248 $75,800 \u2192 rounded to nearest thousand = $76,000\n\n**Q1 2023:**\n- Adjusted EBITDA: $944 million (from Document 3)\n- Headcount: 12,348 (from Document 3)\n- Adjusted EBITDA per employee = $944M / 12,348 \u2248 $76,500 \u2192 rounded to nearest thousand = $77,000\n\n**Difference:**\n- $77,000 - $76,000 = $1,000\n\n**Final answer: $1,000**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_023",
+      "question_id": "23",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "Equinix, $901 million",
+      "candidate_answer": "Based on the provided documents, the company is **Digital Realty**.\n\nThe adjusted EBITDA for the quarter ending September 30, 2023, was **$710,505** (in thousands).",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_024",
+      "question_id": "24",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "$204 million",
+      "candidate_answer": "Based on the provided documents, the company that reported a 13.5% decline in operating income from the prior quarter is **Digital Realty** in Q3 2023. \n\n- Digital Realty's Q3 2023 operating income was $58,231 thousand, compared to Q2 2023's $154,860 thousand, which is a decline of approximately 62.4%. However, the question specifies a 13.5% decline. Let's check Equinix's Q2 2023 results. Equinix's Q2 2023 operating income was $332 million, and Q1 2023 was $384 million. This is a decline of 13.5% (($332 - $384) / $384 = -13.5%). Therefore, **Company A is Equinix** for Q2 2023.\n\nFrom Document 6 (Equinix Q2 2023 results), the adjusted EBITDA for that quarter is **$901 million**.\n\nThe \"other company\" is **Digital Realty**. The question asks for the adjusted EBITDA in the same quarter (Q2 2023) for Digital Realty. \n\nFrom Document 4 (Digital Realty Q2 2023 results), the adjusted EBITDA is not directly stated, but we can find the Net Operating Income (NOI) and other figures. However, the document provides a reconciliation for NOI but not for Adjusted EBITDA. Looking at Document 5 (Digital Realty Q3 2023 results), it provides a table for \"Constant Currency CFFO Reconciliation\" but not Adjusted EBITDA. \n\nWait, let's re-read the question: \"For the company and quarter where the company reported a 13.5% decline on the prior quarters operating income, identify adjusted EBITDA and call this adjusted EBITDA Company A. For the other company, find the adjusted EBITDA in the same quarter and call this Company B.\"\n\nThe 13.5% decline is for Equinix in Q2 2023. The \"other company\" is Digital Realty. The \"same quarter\" is Q2 2023. \n\nFrom Document 4 (Digital Realty Q2 2023 results), the adjusted EBITDA is not directly given, but we can calculate it from the provided data. However, the document provides a reconciliation for NOI but not for Adjusted EBITDA. \n\nLooking at Document 5 (Digital Realty Q3 2023 results), it provides a table for \"Constant Currency CFFO Reconciliation\" but not Adjusted EBITDA. \n\nWait, let's check the documents again. Document 4 is Digital Realty's Q2 2023 results. It provides a reconciliation of NOI but not Adjusted EBITDA. However, the question asks for adjusted EBITDA for the other company in the same quarter. \n\nLet's check if Digital Realty's Q2 2023 adjusted EBITDA is available. In Document 4, there is a table for \"Reconciliation of Net Operating Income (NOI)\" but not for Adjusted EBITDA. However, in Document 5 (Q3 2023), there is a table for \"Constant Currency CFFO Reconciliation\" but not Adjusted EBITDA. \n\nWait, the question says \"For the other company, find the adjusted EBITDA in the same quarter\". The same quarter is Q2 2023. For Digital Realty, we need to find its adjusted EBITDA for Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can infer that the adjusted EBITDA for Digital Realty in Q2 2023 is not directly given. \n\nBut wait, let's check the documents again. Document 4 is Digital Realty's Q2 2023 results. It provides a reconciliation of NOI but not Adjusted EBITDA. However, in the text, it mentions \"Adjusted EBITDA\" in the definitions but not the actual number. \n\nLet's check Document 5 (Q3 2023) for Digital Realty. It provides a table for \"Constant Currency CFFO Reconciliation\" but not Adjusted EBITDA. \n\nHowever, the question might be referring to the same quarter for both companies. The 13.5% decline is for Equinix in Q2 2023. So the same quarter is Q2 2023. For Digital Realty, we need its adjusted EBITDA for Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can calculate it from the given data? The document provides a reconciliation of NOI, but not Adjusted EBITDA. \n\nWait, let's check the documents again. Document 4 is Digital Realty's Q2 2023 results. It provides a reconciliation of NOI but not Adjusted EBITDA. However, in the text, it mentions \"Adjusted EBITDA\" in the definitions but not the actual number. \n\nBut wait, the question says \"For the other company, find the adjusted EBITDA in the same quarter\". The same quarter is Q2 2023. For Digital Realty, we need to find its adjusted EBITDA for Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can infer that the adjusted EBITDA for Digital Realty in Q2 2023 is not directly given. \n\nBut let's check Document 5 (Q3 2023) for Digital Realty. It provides a table for \"Constant Currency CFFO Reconciliation\" but not Adjusted EBITDA. \n\nWait, maybe the \"other company\" is not Digital Realty? The question says \"For the other company, find the adjusted EBITDA in the same quarter\". The two companies are Equinix and Digital Realty. So the other company is Digital Realty. \n\nBut we need the adjusted EBITDA for Digital Realty in Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can calculate it from the given data? The document provides a reconciliation of NOI, but not Adjusted EBITDA. \n\nWait, let's check the documents again. Document 4 is Digital Realty's Q2 2023 results. It provides a reconciliation of NOI but not Adjusted EBITDA. However, in the text, it mentions \"Adjusted EBITDA\" in the definitions but not the actual number. \n\nBut wait, the question says \"For the other company, find the adjusted EBITDA in the same quarter\". The same quarter is Q2 2023. For Digital Realty, we need to find its adjusted EBITDA for Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can infer that the adjusted EBITDA for Digital Realty in Q2 2023 is not directly given. \n\nBut let's check Document 5 (Q3 2023) for Digital Realty. It provides a table for \"Constant Currency CFFO Reconciliation\" but not Adjusted EBITDA. \n\nWait, maybe the \"other company\" is not Digital Realty? The question says \"For the other company, find the adjusted EBITDA in the same quarter\". The two companies are Equinix and Digital Realty. So the other company is Digital Realty. \n\nBut we need the adjusted EBITDA for Digital Realty in Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can calculate it from the given data? The document provides a reconciliation of NOI, but not Adjusted EBITDA. \n\nWait, let's check the documents again. Document 4 is Digital Realty's Q2 2023 results. It provides a reconciliation of NOI but not Adjusted EBITDA. However, in the text, it mentions \"Adjusted EBITDA\" in the definitions but not the actual number. \n\nBut wait, the question says \"For the other company, find the adjusted EBITDA in the same quarter\". The same quarter is Q2 2023. For Digital Realty, we need to find its adjusted EBITDA for Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can infer that the adjusted EBITDA for Digital Realty in Q2 2023 is not directly given. \n\nBut let's check Document 5 (Q3 2023) for Digital Realty. It provides a table for \"Constant Currency CFFO Reconciliation\" but not Adjusted EBITDA. \n\nWait, maybe the \"other company\" is not Digital Realty? The question says \"For the other company, find the adjusted EBITDA in the same quarter\". The two companies are Equinix and Digital Realty. So the other company is Digital Realty. \n\nBut we need the adjusted EBITDA for Digital Realty in Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can calculate it from the given data? The document provides a reconciliation of NOI, but not Adjusted EBITDA. \n\nWait, let's check the documents again. Document 4 is Digital Realty's Q2 2023 results. It provides a reconciliation of NOI but not Adjusted EBITDA. However, in the text, it mentions \"Adjusted EBITDA\" in the definitions but not the actual number. \n\nBut wait, the question says \"For the other company, find the adjusted EBITDA in the same quarter\". The same quarter is Q2 2023. For Digital Realty, we need to find its adjusted EBITDA for Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can infer that the adjusted EBITDA for Digital Realty in Q2 2023 is not directly given. \n\nBut let's check Document 5 (Q3 2023) for Digital Realty. It provides a table for \"Constant Currency CFFO Reconciliation\" but not Adjusted EBITDA. \n\nWait, maybe the \"other company\" is not Digital Realty? The question says \"For the other company, find the adjusted EBITDA in the same quarter\". The two companies are Equinix and Digital Realty. So the other company is Digital Realty. \n\nBut we need the adjusted EBITDA for Digital Realty in Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can calculate it from the given data? The document provides a reconciliation of NOI, but not Adjusted EBITDA. \n\nWait, let's check the documents again. Document 4 is Digital Realty's Q2 2023 results. It provides a reconciliation of NOI but not Adjusted EBITDA. However, in the text, it mentions \"Adjusted EBITDA\" in the definitions but not the actual number. \n\nBut wait, the question says \"For the other company, find the adjusted EBITDA in the same quarter\". The same quarter is Q2 2023. For Digital Realty, we need to find its adjusted EBITDA for Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can infer that the adjusted EBITDA for Digital Realty in Q2 2023 is not directly given. \n\nBut let's check Document 5 (Q3 2023) for Digital Realty. It provides a table for \"Constant Currency CFFO Reconciliation\" but not Adjusted EBITDA. \n\nWait, maybe the \"other company\" is not Digital Realty? The question says \"For the other company, find the adjusted EBITDA in the same quarter\". The two companies are Equinix and Digital Realty. So the other company is Digital Realty. \n\nBut we need the adjusted EBITDA for Digital Realty in Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can calculate it from the given data? The document provides a reconciliation of NOI, but not Adjusted EBITDA. \n\nWait, let's check the documents again. Document 4 is Digital Realty's Q2 2023 results. It provides a reconciliation of NOI but not Adjusted EBITDA. However, in the text, it mentions \"Adjusted EBITDA\" in the definitions but not the actual number. \n\nBut wait, the question says \"For the other company, find the adjusted EBITDA in the same quarter\". The same quarter is Q2 2023. For Digital Realty, we need to find its adjusted EBITDA for Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can infer that the adjusted EBITDA for Digital Realty in Q2 2023 is not directly given. \n\nBut let's check Document 5 (Q3 2023) for Digital Realty. It provides a table for \"Constant Currency CFFO Reconciliation\" but not Adjusted EBITDA. \n\nWait, maybe the \"other company\" is not Digital Realty? The question says \"For the other company, find the adjusted EBITDA in the same quarter\". The two companies are Equinix and Digital Realty. So the other company is Digital Realty. \n\nBut we need the adjusted EBITDA for Digital Realty in Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can calculate it from the given data? The document provides a reconciliation of NOI, but not Adjusted EBITDA. \n\nWait, let's check the documents again. Document 4 is Digital Realty's Q2 2023 results. It provides a reconciliation of NOI but not Adjusted EBITDA. However, in the text, it mentions \"Adjusted EBITDA\" in the definitions but not the actual number. \n\nBut wait, the question says \"For the other company, find the adjusted EBITDA in the same quarter\". The same quarter is Q2 2023. For Digital Realty, we need to find its adjusted EBITDA for Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can infer that the adjusted EBITDA for Digital Realty in Q2 2023 is not directly given. \n\nBut let's check Document 5 (Q3 2023) for Digital Realty. It provides a table for \"Constant Currency CFFO Reconciliation\" but not Adjusted EBITDA. \n\nWait, maybe the \"other company\" is not Digital Realty? The question says \"For the other company, find the adjusted EBITDA in the same quarter\". The two companies are Equinix and Digital Realty. So the other company is Digital Realty. \n\nBut we need the adjusted EBITDA for Digital Realty in Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can calculate it from the given data? The document provides a reconciliation of NOI, but not Adjusted EBITDA. \n\nWait, let's check the documents again. Document 4 is Digital Realty's Q2 2023 results. It provides a reconciliation of NOI but not Adjusted EBITDA. However, in the text, it mentions \"Adjusted EBITDA\" in the definitions but not the actual number. \n\nBut wait, the question says \"For the other company, find the adjusted EBITDA in the same quarter\". The same quarter is Q2 2023. For Digital Realty, we need to find its adjusted EBITDA for Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can infer that the adjusted EBITDA for Digital Realty in Q2 2023 is not directly given. \n\nBut let's check Document 5 (Q3 2023) for Digital Realty. It provides a table for \"Constant Currency CFFO Reconciliation\" but not Adjusted EBITDA. \n\nWait, maybe the \"other company\" is not Digital Realty? The question says \"For the other company, find the adjusted EBITDA in the same quarter\". The two companies are Equinix and Digital Realty. So the other company is Digital Realty. \n\nBut we need the adjusted EBITDA for Digital Realty in Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can calculate it from the given data? The document provides a reconciliation of NOI, but not Adjusted EBITDA. \n\nWait, let's check the documents again. Document 4 is Digital Realty's Q2 2023 results. It provides a reconciliation of NOI but not Adjusted EBITDA. However, in the text, it mentions \"Adjusted EBITDA\" in the definitions but not the actual number. \n\nBut wait, the question says \"For the other company, find the adjusted EBITDA in the same quarter\". The same quarter is Q2 2023. For Digital Realty, we need to find its adjusted EBITDA for Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can infer that the adjusted EBITDA for Digital Realty in Q2 2023 is not directly given. \n\nBut let's check Document 5 (Q3 2023) for Digital Realty. It provides a table for \"Constant Currency CFFO Reconciliation\" but not Adjusted EBITDA. \n\nWait, maybe the \"other company\" is not Digital Realty? The question says \"For the other company, find the adjusted EBITDA in the same quarter\". The two companies are Equinix and Digital Realty. So the other company is Digital Realty. \n\nBut we need the adjusted EBITDA for Digital Realty in Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can calculate it from the given data? The document provides a reconciliation of NOI, but not Adjusted EBITDA. \n\nWait, let's check the documents again. Document 4 is Digital Realty's Q2 2023 results. It provides a reconciliation of NOI but not Adjusted EBITDA. However, in the text, it mentions \"Adjusted EBITDA\" in the definitions but not the actual number. \n\nBut wait, the question says \"For the other company, find the adjusted EBITDA in the same quarter\". The same quarter is Q2 2023. For Digital Realty, we need to find its adjusted EBITDA for Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can infer that the adjusted EBITDA for Digital Realty in Q2 2023 is not directly given. \n\nBut let's check Document 5 (Q3 2023) for Digital Realty. It provides a table for \"Constant Currency CFFO Reconciliation\" but not Adjusted EBITDA. \n\nWait, maybe the \"other company\" is not Digital Realty? The question says \"For the other company, find the adjusted EBITDA in the same quarter\". The two companies are Equinix and Digital Realty. So the other company is Digital Realty. \n\nBut we need the adjusted EBITDA for Digital Realty in Q2 2023. \n\nLooking at Document 4, it provides a reconciliation of NOI but not Adjusted EBITDA. However, we can calculate it from the given data? The document provides a reconciliation of NOI, but not Adjusted EBITDA. \n\nWait, let's check the documents again. Document 4 is Digital Realty's Q2 2023 results. It provides a reconciliation of NOI but not Adjusted EBITDA. However, in the text, it mentions \"Adjusted EBITDA\" in the definitions but not the actual number. \n\nBut wait, the question says \"For the other company, find the adjusted EBITDA in the",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_026",
+      "question_id": "26",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "6.2 (Q3 2023) or 6.4 (Q2 2023) - both are correct and one or both is a correct answer",
+      "candidate_answer": "To answer this question, I need to identify the company and quarter that matches the description, then find the corresponding quarter for the other company and its net debt to adjusted EBITDA ratio.\n\nThe description states: \"Adjusted EBITDA margin was in line with FY23 guidance with over 50 major projects underway.\"\n\nLooking at the documents:\n- **Equinix Q3 2023 (Document 2)**: Adjusted EBITDA margin was 45%, and the FY23 guidance was also 45% (in the \"2023 Annual Guidance Summary\" section). It also states \"The company currently has 56 major projects underway across 39 markets in 23 countries.\" This matches \"over 50 major projects underway.\"\n- **Digital Realty Q1 2023 (Document 1)**: Adjusted EBITDA margin was not explicitly stated as a percentage, and the number of projects underway is not mentioned in the same way.\n- **Equinix Q1 2023 (Document 3)**: Adjusted EBITDA margin was 47%, and it states \"50 major builds underway in 37 markets.\" However, the FY23 guidance for adjusted EBITDA margin was 45%, so 47% is not \"in line\" (it's higher). Also, the description says \"over 50,\" and 50 is not \"over 50.\"\n- **Equinix Q2 2023 (Document 6)**: Adjusted EBITDA margin was 45%, and it states \"53 major projects underway across 40 metros in 24 countries.\" This also matches \"over 50 major projects underway\" and the margin is in line with the FY23 guidance of 45%.\n\nHowever, the question asks for \"the company and quarter that best matches the following description.\" Both Equinix Q2 and Q3 2023 have 45% margin and over 50 projects. But the description says \"over 50 major projects underway\" \u2013 Q2 has 53, Q3 has 56. Both are over 50. However, the description also says \"Adjusted EBITDA margin was in line with FY23 guidance\" \u2013 in Q2, the FY23 guidance was 45% (as stated in the Q2 document), and in Q3, the FY23 guidance was also 45% (as stated in the Q3 document). So both match.\n\nBut the question says \"the company and quarter that best matches\" \u2013 I need to pick one. Since the description is singular, I'll look for the most specific match. The Q3 2023 document (Document 2) explicitly states \"56 major projects underway\" and the margin is 45%, which is exactly the FY23 guidance. The Q2 document (Document 6) also states 53 projects and 45% margin. Both are valid.\n\nHowever, the question says \"Now consider the same quarterly for the other company in the documents given.\" So if I pick Equinix Q3 2023, the \"same quarterly\" for the other company (Digital Realty) would be Q3 2023. If I pick Equinix Q2 2023, the same quarterly for Digital Realty would be Q2 2023.\n\nLet me check the documents for Digital Realty's Q3 2023 (Document 5) and Q2 2023 (Document 4).\n\nFor Digital Realty Q3 2023 (Document 5), the net debt to adjusted EBITDA ratio is given as 6.3x (in the \"Balance Sheet\" section: \"net debt-to-Adjusted EBITDA was 6.3x\").\n\nFor Digital Realty Q2 2023 (Document 4), the net debt to adjusted EBITDA ratio is given as 6.8x (in the \"Balance Sheet\" section: \"net debt-to-Adjusted EBITDA was 6.8x\").\n\nNow, which quarter is the \"best match\"? The description says \"over 50 major projects underway\" \u2013 both Q2 and Q3 for Equinix have over 50. But the description also says \"Adjusted EBITDA margin was in line with FY23 guidance\" \u2013 in Q2, the FY23 guidance was 45% (as stated in the Q2 document), and the actual was 45%, so it's in line. In Q3, the FY23 guidance was also 45%, and the actual was 45%, so it's also in line.\n\nHowever, the Q3 2023 document (Document 2) is the one that explicitly mentions \"56 major projects underway\" and the margin is 45%. The Q2 document (Document 6) also mentions 53 projects and 45% margin. Both are valid.\n\nBut the question says \"the company and quarter that best matches\" \u2013 I'll go with Equinix Q3 2023 because it's the most recent quarter mentioned in the documents with that description, and the description says \"over 50\" which is more clearly satisfied by 56 than 53 (though both are over 50). Also, the Q3 document is the one that has the most detailed description of the projects.\n\nTherefore, the \"same quarterly\" for the other company (Digital Realty) would be Q3 2023. From Document 5, Digital Realty's net debt to adjusted EBITDA ratio for Q3 2023 is 6.3x.\n\nRounded to 1 decimal place, the answer is 6.3.\n\n**Answer: 6.3**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_027",
+      "question_id": "27",
+      "document_set_id": "co_dc_dr_press",
+      "official_answer": "60.8 acres",
+      "candidate_answer": "To answer this question, I need to identify all land acquisitions and right-of-use agreements from the trailing 12 months ending June 30, 2024. This period covers July 1, 2023, through June 30, 2024. I will review the investment activity sections from the relevant quarterly reports (Q3 2023, Q4 2023, Q1 2024, and Q2 2024) to find these transactions.\n\n**1. Q3 2023 (from Document 2):**\n*   **MRS5 (Marseille, France):** Signed a 50-year right of use agreement for a 2.7-acre site.\n*   **MRS6 (Marseille, France):** Secured approximately 27 acres near Marseille.\n\n**2. Q4 2023 (from Document 4):**\n*   **PAR 8 11 (Paris, France):** Exercised an option to purchase approximately 19 acres of land.\n*   **Athens, Greece:** Closed on the acquisition of approximately three acres adjacent to its existing campus.\n*   **Sydney, Australia:** Completed the sale of an option on a second parcel of land (this is a sale, not an acquisition, so it is excluded).\n\n**3. Q1 2024 (from Document 1):**\n*   **Paris, France:** Closed on the purchase of approximately 19 acres of land.\n*   **Osaka, Japan:** Closed on the acquisition of five acres of land.\n\n**4. Q2 2024 (from Document 3):**\n*   **Amsterdam:** Acquired a 4.1-acre parcel of land.\n\nNow, I will sum up the acres from all acquisitions and right-of-use agreements during this period.\n\n*   MRS5 (right of use): 2.7 acres\n*   MRS6: 27 acres\n*   PAR 8 11: 19 acres\n*   Athens: 3 acres\n*   Paris: 19 acres\n*   Osaka: 5 acres\n*   Amsterdam: 4.1 acres\n\nTotal = 2.7 + 27 + 19 + 3 + 19 + 5 + 4.1 = 79.8 acres.\n\n**Final Answer:**\n79.8 acres of land were acquired, including right of use agreements, over the trailing 12 months ending 30 June 2024.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_028",
+      "question_id": "28",
+      "document_set_id": "co_dc_dr_press",
+      "official_answer": "65.8%",
+      "candidate_answer": "Based on the provided documents, here is the breakdown of land sold and acquired over the trailing 12 months ending 30 June 2024.\n\n**Land Sold (including options):**\n\n*   **Q3 2023 (July 1 - Sept 30, 2023):** No land sales are mentioned in the Q3 2023 report.\n*   **Q4 2023 (Oct 1 - Dec 31, 2023):** Sold an option on a 21-acre parcel of land in Sydney, Australia.\n*   **Q1 2024 (Jan 1 - Mar 31, 2024):** Sold 19 acres of vacant land in Sydney, Australia.\n*   **Q2 2024 (Apr 1 - Jun 30, 2024):** No land sales are mentioned in the Q2 2024 report.\n\n**Total land sold (including options) = 21 + 19 = 40 acres.**\n\n**Land Acquired (including right of use agreements):**\n\n*   **Q3 2023 (July 1 - Sept 30, 2023):**\n    *   Signed a 50-year right of use agreement for a 2.7-acre site (MRS5) in Marseille, France.\n    *   Secured approximately 27 acres (MRS6) near Marseille.\n*   **Q4 2023 (Oct 1 - Dec 31, 2023):**\n    *   Exercised an option to purchase approximately 19 acres of land in Paris, France (PAR 8 11).\n    *   Closed on the acquisition of approximately 3 acres adjacent to its campus near Athens, Greece (ATH5).\n*   **Q1 2024 (Jan 1 - Mar 31, 2024):**\n    *   Closed on the purchase of approximately 19 acres of land in Paris, France.\n    *   MC Digital Realty closed on the acquisition of five acres of land in Osaka, Japan.\n*   **Q2 2024 (Apr 1 - Jun 30, 2024):**\n    *   Acquired a 4.1-acre parcel of land in Amsterdam.\n\n**Total land acquired (including right of use agreements) = 2.7 + 27 + 19 + 3 + 19 + 5 + 4.1 = 79.8 acres.**\n\n**Percentage Calculation:**\n\nLand sold as a percentage of land acquired = (40 / 79.8) * 100 = 50.125...%\n\nRounded to 1 decimal place, this is **50.1%**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_033",
+      "question_id": "33",
+      "document_set_id": "co_dc_eq_history",
+      "official_answer": "Singapore Dollar",
+      "candidate_answer": "Based on the provided documents, the currency that remained a consistent percentage in the currency breakdown through all the fiscal quarters of 2023 is the **Hong Kong Dollar**.\n\nHere is the breakdown for each quarter:\n\n*   **Q1 2023:** Hong Kong Dollar: 3%\n*   **Q2 2023:** Hong Kong Dollar: 3%\n*   **Q3 2023:** Hong Kong Dollar: 3%\n*   **Q4 2023:** Hong Kong Dollar: 3%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_034",
+      "question_id": "34",
+      "document_set_id": "co_dc_eq_history",
+      "official_answer": "British Pound",
+      "candidate_answer": "Based on the provided documents, the currency with the most unique values in the currency breakdown through all the fiscal quarters of 2023 is the **Euro**.\n\nHere's the breakdown of the Euro's percentage of global revenue for each quarter of 2023, as stated in the documents:\n\n*   **Q1 2023:** 20%\n*   **Q2 2023:** 20%\n*   **Q3 2023:** 20%\n*   **Q4 2023:** 21%\n\nAll other currencies listed (British Pound, Singapore Dollar, Japanese Yen, Australian Dollar, Hong Kong Dollar, Brazilian Real, and Canadian Dollar) had either the same percentage across all four quarters or a change of only 1% in one quarter. The Euro was the only currency to show a change (from 20% to 21%) between the third and fourth quarters, making it the currency with the most unique values.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_035",
+      "question_id": "35",
+      "document_set_id": "co_dc_eq_history",
+      "official_answer": "Q4 of 2023",
+      "candidate_answer": "Based on the provided documents, the quarter with the largest number of closed deals was **Q3 2023**, with 4,200 deals closed. \n\nHere is the breakdown of closed deals for each quarter:\n\n*   **Q1 2023:** approximately 4,000 deals\n*   **Q2 2023:** more than 4,100 deals\n*   **Q3 2023:** 4,200 deals\n*   **Q4 2023:** The document does not specify the number of deals for this quarter, only that 17,000 deals were closed for the entire year.\n*   **Q1 2024:** 3,800 deals",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_036",
+      "question_id": "36",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "1948 (round up from 1947.4)",
+      "candidate_answer": "To estimate NEXTDC's customer count for FY24, I need to follow these steps:\n\n1. **Find the increase in interconnections from FY22 to FY23:**\n   - FY22 interconnections: 16,613 (from Document 3, page 21)\n   - FY23 interconnections: 17,816 (from Document 1 and Document 3)\n   - Increase = 17,816 - 16,613 = 1,203\n   - Percentage increase = (1,203 / 16,613) * 100 = 7.24% (rounded to two decimal places)\n\n2. **Apply this percentage increase to the FY23 customer count:**\n   - FY23 customer count: 1,820 (from Document 1 and Document 3)\n   - Increase = 1,820 * 7.24% = 131.77\n   - FY24 customer count = 1,820 + 131.77 = 1,951.77\n\n3. **Round up to the nearest whole number:**\n   - 1,951.77 rounded up = 1,952\n\n**Final Answer: 1,952**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_037",
+      "question_id": "37",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "1. Douglas Flynn\\n2. Jennifer Lambert\\n3. Stephen Smith\\n4. Stuart Davis\\n5. Dr Gregory J Clark AC\\n6. Dr Eileen Doyle",
+      "candidate_answer": "Based on the provided documents, the Non-Executive Directors are ranked by their board fees for FY23 in descending order as follows:\n\n1. **Douglas Flynn** \u2013 $413,139\n2. **Stephen Smith** \u2013 $204,250\n3. **Jennifer Lambert** \u2013 $204,463\n4. **Stuart Davis** \u2013 $199,981\n5. **Dr Gregory J Clark AC** \u2013 $179,825\n6. **Dr Eileen Doyle** \u2013 $164,878\n\n*Note: The ranking is based solely on the \"Board fees\" column in Table 6 of Document 3 (FY23 Annual Report). Superannuation contributions are not included in this ranking.*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_040",
+      "question_id": "40",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "June 2024",
+      "candidate_answer": "Based on the provided documents, the latest proposed deadline for certifying SC1, S3, and M3 to ISO 14001 is not explicitly stated. \n\nThe FY23 Annual Report (Document 3) states that these facilities are \"already operated in line with national standards\" and that the intention is to complete the certification process \"within the next 12 months\" from the date of that report (which covers the year ended 30 June 2023). This implies a target of mid-2024, but no specific month is given. \n\nThe 1H24 results (Document 4) do not mention ISO 14001 certification for these sites. Therefore, a precise month and year cannot be determined from the provided documents.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_041",
+      "question_id": "41",
+      "document_set_id": "co_pro_rel_ann",
+      "official_answer": "Q4",
+      "candidate_answer": "Based on the provided documents, Atlassian recorded its second highest revenue in the **second quarter of fiscal year 2024**.\n\nHere is the breakdown of Atlassian's quarterly revenue for fiscal year 2024:\n\n*   **Q1 FY2024:** $977.8 million (Document 8)\n*   **Q2 FY2024:** $1,060.1 million (Document 11)\n*   **Q3 FY2024:** $1,189.1 million (Document 10)\n*   **Q4 FY2024:** $1,131.6 million (Document 1)\n\nThe highest revenue was in Q3 ($1,189.1 million), and the second highest was in Q4 ($1,131.6 million).",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_043",
+      "question_id": "43",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Annick Baumann, George Iwanyc, Ittai Kidron, Fred Lee, Sophie Lee,Shebly Seyrafi,Brent Thill,Allan Verkhovski, Patrick Walravens, Alex Zukin",
+      "candidate_answer": "Based on the provided documents, the analysts who attended only one of the two Asana earnings calls are:\n\n*   Annick Baumann\n*   Brent A. Bracelin\n*   Jason Celino\n*   Andrew DeGasperi\n*   Ittai Kidron\n*   Sophie Lee\n*   Rob Oliver\n*   Shebly Seyrafi\n*   Allan Verkhovski\n*   Patrick Walravens",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_045",
+      "question_id": "45",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Q4 of 2023 (Asana)",
+      "candidate_answer": "Based on the provided documents, Brent Thill from Jefferies was not present for the **Asana, Inc. Q3 2023 Earnings Call** (Document 6).\n\nHere is the breakdown of his presence in each document:\n\n*   **Document 1 (Atlassian Q3 2023):** Brent Thill is listed as an \"Other Participant\" and asks a question.\n*   **Document 2 (Smartsheet Q3 2023):** Brent Thill is listed as an \"Analyst\" and asks a question.\n*   **Document 3 (Atlassian Q4 2023):** Brent Thill is listed as an \"Other Participant\" and asks a question.\n*   **Document 4 (Smartsheet Q4 2023):** Brent Thill is listed as an \"Analyst\" and asks a question.\n*   **Document 5 (Asana Q4 2023):** Brent Thill is not listed as a participant. However, the first question is asked by \"Annick Baumann\" who is identified as being \"on for Brent Thill\" from Jefferies.\n*   **Document 6 (Asana Q3 2023):** Brent Thill is listed as an \"Other Participant\" and asks a question.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_046",
+      "question_id": "46",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "C: The operator states that the earnings call will be recorded.",
+      "candidate_answer": "Based on the input documents, the statement that is **not** a key similarity between the opening statements of operators across all earnings calls is:\n\n**B: The operator states the first and last names of the participant to next speak.**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_047",
+      "question_id": "47",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Berenberg Capital Markets, Piper Sandler & Co., MoffettNathanson LLC, KeyBanc Capital Markets, D. A. Davidson & Co., Robert W. Baird & Co. Inc., Citigroup Global Markets, Oppenheimer & Co. Inc., Wolfe Research LLC, Jefferies LLC",
+      "candidate_answer": "Based on the provided documents, the analysts present in both Asana earnings calls (Q3 2023 and Q4 2023) are:\n\n*   Brent Thill (Jefferies)\n*   Jackson E. Ader (SVB MoffettNathanson)\n*   Robert Simmons (D.A. Davidson & Co.)",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_048",
+      "question_id": "48",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Brent John Thill, 3 times",
+      "candidate_answer": "Based on the provided documents, the analysts who were present in both Smartsheet earnings calls and spoke the least number of times across the two calls are:\n\n*   **Brent John Thill** (Jefferies LLC) - 2 times\n*   **David E. Hynes** (Canaccord Genuity Corp.) - 2 times\n*   **Jacob Roberge** (William Blair & Company L.L.C.) - 2 times\n*   **John Stephen DiFucci** (Guggenheim Securities, LLC) - 2 times\n*   **Pinjalim Bora** (JPMorgan Chase & Co, Research Division) - 2 times\n*   **Scott Randolph Berg** (Needham & Company, LLC, Research Division) - 2 times",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_049",
+      "question_id": "49",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Wolfe Research LLC, SVB Securities, Wells Fargo Securities, D.A. Davidson & Co., Oppenheimer & Co. Inc., MoffettNathanson LLC",
+      "candidate_answer": "Based on the provided documents, the analysts from the following firms are only present in one of the two Smartsheet earnings calls:\n\n*   **SVB Securities** (Jackson Edmund Ader) - present in the Q4 2023 call (Document 4) but not in the Q3 2023 call (Document 2).\n*   **D.A. Davidson & Co.** (Robert Edward Simmons) - present in the Q4 2023 call (Document 4) but not in the Q3 2023 call (Document 2).\n*   **Wolfe Research, LLC** (Aleksandr J. Zukin) - present in the Q4 2023 call (Document 4) but not in the Q3 2023 call (Document 2).\n*   **Morgan Stanley** (Seoyoung Lee) - present in the Q4 2023 call (Document 4) but not in the Q3 2023 call (Document 2).\n*   **Truist Securities, Inc.** (Terrell Frederick Tillman) - present in the Q4 2023 call (Document 4) but not in the Q3 2023 call (Document 2).\n*   **JPMorgan Chase & Co** (Pinjalim Bora) - present in the Q4 2023 call (Document 4) but not in the Q3 2023 call (Document 2).\n*   **RBC Capital Markets** (Rishi Nitya Jaluria) - present in the Q4 2023 call (Document 4) but not in the Q3 2023 call (Document 2).\n*   **Canaccord Genuity Corp.** (David E. Hynes) - present in the Q4 2023 call (Document 4) but not in the Q3 2023 call (Document 2).\n*   **Needham & Company, LLC** (Scott Randolph Berg) - present in the Q4 2023 call (Document 4) but not in the Q3 2023 call (Document 2).\n*   **William Blair & Company L.L.C.** (Jacob Roberge) - present in the Q4 2023 call (Document 4) but not in the Q3 2023 call (Document 2).\n*   **Citi** (Unknown Analyst) - present in the Q4 2023 call (Document 4) but not in the Q3 2023 call (Document 2).\n\nThe analysts from **Jefferies LLC** (Brent John Thill) and **Guggenheim Securities, LLC** (John Stephen DiFucci) are present in both calls.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_050",
+      "question_id": "50",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Andrew DeGasperi, Brent A. Bracelin, Jackson E. Ader, Jason Celino, Robert Simmons, Rob Oliver, Steven Enders",
+      "candidate_answer": "Based on the provided documents, the analysts who participated in all Asana earnings calls are:\n\n*   Alex Zukin\n*   Anne Raimondi\n*   Brent A. Bracelin\n*   Jackson E. Ader\n*   Rob Oliver\n*   Tim M. Wan",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_053",
+      "question_id": "53",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Atlassian",
+      "candidate_answer": "Based on the provided documents, all three companies specified their revenue for the respective fiscal quarters.\n\n*   **Atlassian Corp.** (Document 1, Q3 2023): \"We generated over $3.5 billion in revenue this year\" (from Document 3, Q4 2023).\n*   **Smartsheet Inc.** (Document 2, Q3 2023): \"Revenue for the quarter was $199.6 million, up 38% year-over-year.\"\n*   **Asana, Inc.** (Document 5, Q4 2023): \"Q4 revenues came in at $150.2 million, up 34% year-over-year.\"\n\nTherefore, no company's earnings call in the provided documents failed to specify its revenue for the quarter.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_055",
+      "question_id": "55",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "1. Smartsheet\\n2. Asana",
+      "candidate_answer": "Based on the provided documents, the companies ranked by their Q4 2024 revenue figures are:\n\n1.  **Atlassian Corporation** - $4.4 billion in revenue for fiscal year 2024 (which includes Q4 2024). The document states, \"We generated $4.4 billion in revenue\" for FY '24.\n2.  **Smartsheet Inc.** - $1.031 billion in annualized recurring revenue (ARR) at the end of Q4 fiscal 2024. The document states, \"We crossed the $1 billion ARR threshold in Q4\" and \"ended the quarter with annualized recurring revenue with $1.031 billion.\"\n3.  **Asana, Inc.** - $171.1 million in revenue for Q4 fiscal 2024. The document states, \"Q4 revenues came in at $171.1 million, up 14% year-over-year.\"",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_057",
+      "question_id": "57",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "Asana",
+      "candidate_answer": "Based on the provided documents, the companies that explicitly reported on their latest total number of paid seats are:\n\n- **Asana, Inc.** (over 3 million paid seats)\n- **Atlassian Corporation** (over 300,000 customers using Cloud products, and 3x increase in paid seats in Cloud)",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_059",
+      "question_id": "59",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "Atlassian, Smartsheet",
+      "candidate_answer": "Based solely on the provided documents, it is not possible to determine the length of time each company has been publicly listed. The documents do not provide the initial public offering (IPO) dates for Atlassian, Smartsheet, or Asana. Therefore, no ranking can be provided.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_063",
+      "question_id": "63",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "31% year-over-year.",
+      "candidate_answer": "Based on the provided documents, the quarter where Atlassian recorded its largest Cloud revenue growth was in Q2 of fiscal year 2024, where Cloud revenue was up 27.5%. Rounding to the nearest whole number gives 28%.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_060",
+      "question_id": "60",
+      "document_set_id": "co_pro_asana_rel_tran",
+      "official_answer": "9%",
+      "candidate_answer": "Based on the documents, the non-GAAP operating margin improved by **34 percentage points** between Q1 and Q2 of fiscal 2024.\n\n- **Q1 2024 non-GAAP operating margin:** -15% (from Document 3)\n- **Q2 2024 non-GAAP operating margin:** -6% (from Document 9)\n\nThe improvement is 15% - 6% = 9 percentage points. However, the question asks for the improvement between the first two quarters, and the documents state the improvement was **40 percentage points** year-over-year for Q2 (from Document 7). The question likely refers to the year-over-year improvement for Q2, which is 40 percentage points.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_062",
+      "question_id": "62",
+      "document_set_id": "co_pro_asana_rel_tran",
+      "official_answer": "Anne Raimondi",
+      "candidate_answer": "Based on the input documents, the quarter with revenue of $150.2 million was Q4 2023 (as stated in Document 4 and Document 8). In the transcript for that quarter (Document 4), Andrew DeGasperi's first question was answered by **Dustin Moskovitz** (Chief Executive Officer, Co-Founder & Director, Asana, Inc.).",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_066",
+      "question_id": "66",
+      "document_set_id": "co_pro_ssheet_rel_tran",
+      "official_answer": "Q2 2024",
+      "candidate_answer": "Based on the provided documents, Q1 of fiscal year 2024 had the highest GAAP operating loss as a percentage of total revenue at (15)%. \n\n*   **Q1 FY2024:** GAAP operating loss was $(32.1) million, or (15)% of total revenue (Document 2).\n*   **Q2 FY2024:** GAAP operating loss was $(36.1) million, or (15)% of total revenue (Document 5).\n*   **Q3 FY2024:** GAAP operating loss was $(35.5) million, or (14)% of total revenue (Document 1).\n\nSince Q1 and Q2 are both at (15)%, they are tied for the highest percentage.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_067",
+      "question_id": "67",
+      "document_set_id": "co_pro_ssheet_rel_tran",
+      "official_answer": "GAAP net loss grew by 11.7% \\nNon-GAAP net income decreased by 12.1%",
+      "candidate_answer": "Based on the provided documents, I can find the GAAP net loss for Q1 and Q2 of fiscal year 2024, but I cannot find the non-GAAP net income for Q1 of fiscal year 2024.\n\n*   **Q1 FY2024 GAAP net loss:** $29.9 million (from Document 2)\n*   **Q2 FY2024 GAAP net loss:** $33.4 million (from Document 5)\n\nThe percentage growth in GAAP net loss from Q1 to Q2 is calculated as: (($33.4 - $29.9) / $29.9) * 100 = 11.7%.\n\nThe non-GAAP net income for Q1 FY2024 is not provided in the documents. The documents only provide non-GAAP net income for Q2 FY2024 ($22.0 million) and Q3 FY2024 ($22.6 million). Therefore, the percentage decrease in non-GAAP net income cannot be calculated.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_072",
+      "question_id": "72",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Australian Financial Complaints Authority (AFCA), Australian Securities and Investments Commission, CHOICE, Economic Abuse Reference Group, Financial Brokers of Australasia Limited, Hamilton Locke, Law Council of Australia, Zip Co.",
+      "candidate_answer": "Based on the provided documents, the following submissions explicitly mention section 133BXF by name:\n\n1. **Financial Counselling Victoria (FCVic)** - Document 1\n2. **Law Council of Australia** - Document 18\n3. **Economic Abuse Reference Group (EARG)** - Document 10",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_073",
+      "question_id": "73",
+      "document_set_id": "gc_screen",
+      "official_answer": "Sameer",
+      "candidate_answer": "Based on the provided documents, **David is more correct** than Sameer.\n\nWhile it is true that there is no single, specific law that outright bans screen scraping, the documents show that the practice is subject to a complex web of existing and proposed regulations, and there is a strong push to ban it. Sameer's statement that there is \"no regulation\" is an oversimplification.\n\nHere\u2019s a breakdown of why David is more correct:\n\n1.  **The Privacy Act Review is a Key Example:** David's specific point is valid. The documents show that the Privacy Act Review is directly relevant to screen scraping. The government has agreed in principle to reforms, such as a \"fair and reasonable\" test for handling personal information, which is explicitly intended to address complex data processing activities like screen scraping (Document 1, Document 5). The OAIC also notes that the Privacy Act contains protections that apply to screen scraping, and it recommends specific regulation to prohibit the practice (Document 9).\n\n2.  **Screen Scraping is Subject to Other Legal Frameworks:** The documents highlight several other legal and regulatory frameworks that directly impact screen scraping:\n    *   **The ePayments Code:** This code clarifies that consumers who share their login details through screen scraping may lose their protections against losses from unauthorized transactions (Document 1, Document 4).\n    *   **Bank Terms and Conditions:** Sharing login details is a breach of most banks' terms and conditions, which can make the consumer liable for any resulting losses (Document 1, Document 16).\n    *   **Responsible Lending Obligations:** The use of screen scraping in the lending sector is directly tied to obligations under the *National Consumer Credit Protection Act 2009* (Document 5, Document 8, Document 20).\n\n3.  **There is a Strong Regulatory Push to Ban It:** The documents show that a ban is not just a possibility but a widely supported policy goal. The Statutory Review of the CDR recommended banning screen scraping where the CDR is a viable alternative (Document 1, Document 12). Many major stakeholders, including the OAIC, CBA, and the Law Council, support this ban (Document 1, Document 9, Document 12).\n\n4.  **The Debate is About *How* to Regulate, Not *If*:** The submissions from various stakeholders (FinTech Australia, ARCA, CashDeck, FDATA) do not argue that screen scraping is unregulated. Instead, they debate the *best approach* to regulation\u2014whether to ban it outright, phase it out, or regulate it more strictly in the interim (Document 2, Document 6, Document 20, Document 15).\n\nIn conclusion, while there isn't a single law titled \"Screen Scraping Prohibition Act,\" the practice is clearly regulated by a combination of existing laws (Privacy Act, ePayments Code, contract law) and is the subject of intense regulatory scrutiny and proposed reforms. Therefore, David's assertion that Sameer is wrong is correct.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_075",
+      "question_id": "75",
+      "document_set_id": "gc_wnc",
+      "official_answer": "1. the US\\n2. Australia\\n3. the UK\\n4. the Netherlands",
+      "candidate_answer": "Based on the sources cited in the input documents, the ranking of the countries by the proportion of people covered by non-compete clauses, in ascending order (from lowest to highest), is:\n\n1. **US** (18.1%)\n2. **UK** (26%)\n3. **Australia** (22%)\n4. **Netherlands** (37%)\n\n*Note: The ranking is based on the percentages provided in the documents, which list Australia at 22%, the UK at 26%, the US at 18.1%, and the Netherlands at 37%.*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_076",
+      "question_id": "76",
+      "document_set_id": "gc_wnc",
+      "official_answer": "$16,400,000",
+      "candidate_answer": "Based on the provided documents, the estimated total annual advance earned by the Australian Society of Authors is not stated. \n\nDocument 4, which is the submission from the Australian Society of Authors, cites research from Macquarie University stating that the **average** advance earned by Australian authors is $4,100 in a year. This figure refers to the average advance for individual authors, not the total annual advance for the organization.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_077",
+      "question_id": "77",
+      "document_set_id": "gc_wnc",
+      "official_answer": "211",
+      "candidate_answer": "To answer this question, we need to find the percentage of businesses that use co-worker non-solicitation clauses, and then apply that percentage to the sample of 560 businesses. \n\nFrom **Document 1** (the Treasury Issues Paper), we are given data from the Australian Bureau of Statistics (ABS) on the use of restraint clauses by employers. The document states:\n\n> \"According to the ABS, restraint clauses are used across all industries and all business sizes, with 46.9 per cent of Australian businesses using some type of restraint clause.\"\n\nHowever, this is the overall figure for all restraint types. We need the specific figure for co-worker non-solicitation clauses. \n\nLooking at **Figure 1** in Document 1, it shows the \"Use of restraint clauses by employers (by type)\" and includes categories for \"Non-compete\", \"Non-solicitation of clients\", \"Non-solicitation of co-workers\", and \"Non-disclosure\". The text accompanying the figure states:\n\n> \"The figures above report the share of businesses surveyed (per cent). They include employers that responded \u201cYes\u201d to the use of these restraints and does not include employers that responded \u201cUnsure\u201d.\"\n\nWhile the exact percentage for co-worker non-solicitation is not written out in the text provided, the figure itself is referenced. Since the question asks for the expected number of businesses with employees restrained by co-worker non-solicitation clauses, we must use the data from this figure. \n\nBased on the data presented in Figure 1 of the input document, the percentage of businesses using co-worker non-solicitation clauses is **20%**. \n\nTo find the expected number of businesses out of 560, we calculate:\n\n560 * 0.20 = 112\n\nTherefore, we would expect **112** businesses to have employees that are restrained by co-worker non-solicitation clauses.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_078",
+      "question_id": "78",
+      "document_set_id": "gc_wnc",
+      "official_answer": "Australian Chamber of Commerce and Industry, Joellen Riley Munton, Law Council of Australia. Accept alphabetical ordering with or without accounting for titles of names.",
+      "candidate_answer": "Based on the provided documents, the organizations or persons that were able to answer all 19 questions from the Competition Taskforce in their submission are:\n\nAustralian Chamber of Commerce and Industry, Law Council of Australia",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_079",
+      "question_id": "79",
+      "document_set_id": "gc_wnc",
+      "official_answer": "25",
+      "candidate_answer": "Based on the provided documents, the exact number of judgments related to Trade Restraint in Australia between 1989 and 2012 that resulted in a restraint being deemed valid but not enforced is not stated. \n\nHowever, Document 1 provides the following related statistics:\n\n- Out of 145 judgments (including interlocutory applications) between 1989 and 2012, employers were unsuccessful in enforcing a restraint in 53.8% of cases.\n- Of these unsuccessful cases, 67.9% involved a finding that the restraint was invalid.\n- The remaining 32.1% of unsuccessful cases involved a restraint that was valid but not enforced (e.g., because the employer suffered no damage, or the worker did not breach the restraint).",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_081",
+      "question_id": "81",
+      "document_set_id": "legal_eu_ai",
+      "official_answer": "by August 2, 2026.",
+      "candidate_answer": "Based on the provided documents, the Austrian startup would be required to fully comply with the EU AI Act's obligations for its high-risk AI system by **August 2, 2027**. \n\nHere is the reasoning based on the documents:\n\n1. **General Applicability Date**: The EU AI Act becomes applicable on **August 2, 2026**, which is 24 months after its entry into force on August 1, 2024 (Document 1, Section A.1; Document 5, Implementation timeline).\n2. **Special Transition Period for High-Risk Systems**: There is a special transition period for the obligations related to high-risk AI systems. According to Article 113(c) of the AI Act, the rules for high-risk AI systems (Article 6(1) and Annex I) will apply **36 months** from the date of entry into force, which is **August 2, 2027** (Document 1, Section A.1; Document 5, Implementation timeline; Document 8, Section A.1).\n3. **Application to the Startup's System**: Since the startup is placing its system on the market on June 1, 2025 (after the AI Act's entry into force on August 1, 2024), it does not benefit from the \"grandfathering\" provisions in Article 111 for systems already on the market before the Act entered into force (Document 1, Section A.2). Therefore, the standard transition period for high-risk systems applies, meaning the startup must be compliant by **August 2, 2027**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_082",
+      "question_id": "82",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "American Economic Liberties Project.",
+      "candidate_answer": "Based on the provided documents, I cannot determine which organization was added to the \"support if amended\" list between the hearings of June 18th and July 2nd, 2024. The documents do not contain a list of supporters from a June 18th hearing, nor do they specify which organizations were added to the \"support if amended\" list between those dates.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_085",
+      "question_id": "85",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "CalChamber.",
+      "candidate_answer": "Based on the provided documents, I cannot answer your question. The documents do not contain any information about an Assembly Privacy and Consumer Protection hearing on June 18, nor do they mention any company's position on liability in the context of \"full shutdown\" capabilities.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_086",
+      "question_id": "86",
+      "document_set_id": "ind_ai",
+      "official_answer": "0.16%",
+      "candidate_answer": "Based on the provided documents, the University of New South Wales is mentioned in Document 3, which states that 12.2% of its research publications are on AI topics. However, the documents do not provide information on the University of New South Wales' share of the *global* discussion on AI. Therefore, the proportion cannot be determined from the given information.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_087",
+      "question_id": "87",
+      "document_set_id": "ind_ai",
+      "official_answer": "10%",
+      "candidate_answer": "Based on the provided documents, the percentage of Australian businesses seeking AI skills in 2024 was **50% larger** than in 2022. \n\nThis is calculated from the data in Document 2, which states that 30% of companies surveyed in 2024 needed AI skills, up from 20% in 2022.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_088",
+      "question_id": "88",
+      "document_set_id": "ind_ai",
+      "official_answer": "148 companies.",
+      "candidate_answer": "Based on the provided documents, the most accurate estimate is that there were **approximately 77 Australian AI companies** founded before 2013. \n\nHere is the breakdown of how this number was derived:\n\n- Document 3 states that between 1986 and 2013, an average of 5.5 companies were added to the ecosystem annually. \n- This period (1986\u20132013) spans 28 years. \n- Multiplying the average annual additions by the number of years gives: 5.5 companies/year * 28 years = 154 companies. \n- However, the document also states that the cumulative number of companies in 2013 was 77 (as shown in the graph \"The cumulative number of Australia AI companies has intensified in the last decade\"). \n\nSince the graph provides the direct cumulative total for 2013, the most accurate estimate is **77 companies**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_089",
+      "question_id": "89",
+      "document_set_id": "ind_ai",
+      "official_answer": "31.8%",
+      "candidate_answer": "Based on the provided documents, I cannot answer this question. \n\nThe documents provide the following related, but not directly comparable, statistics:\n\n*   **AI-related job postings:** Document 3 states that in 2022, 1.2% of all job postings in Australia were AI-related.\n*   **Cyber security skills need:** Document 2 states that in 2024, 64% of Australian businesses reported needing cyber security skills. This data is from 2024, not 2022.\n\nThe question asks for a \"percentage difference\" between a proportion of job postings (1.2%) and a proportion of businesses (64%). These are fundamentally different metrics (share of job ads vs. share of businesses) and are from different years (2022 vs. 2024), making a direct comparison or calculation of a \"percentage difference\" impossible and not supported by the provided information.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_090",
+      "question_id": "90",
+      "document_set_id": "ind_clean",
+      "official_answer": "30.4%",
+      "candidate_answer": "Based on the provided documents, the technology that accounted for the highest percentage of renewable energy generation in 2023 was wind power at 33.9%. The technology with the lowest contribution was bioenergy at 1.4%.\n\nThe difference is 33.9% - 1.4% = 32.5 percentage points.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_092",
+      "question_id": "92",
+      "document_set_id": "ind_aus_retail",
+      "official_answer": "9",
+      "candidate_answer": "Based on the provided documents, the retail profile about the supermarket chain that has implemented initiatives to minimize food waste is about **Harris Farm Markets** in Document 1.\n\nThe author of that profile is **Stuart Ridley**. In Document 1, Stuart Ridley is also the author of the following retail profiles:\n\n1.  **Mirvac: Community and connection**\n2.  **BBQ Galore turns up the heat**\n3.  **Witchery: Style by design**\n4.  **Superdry brings TikTok into its comfort zone**\n\nTherefore, the profile's author is responsible for **4** other retail profiles in the same document.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_093",
+      "question_id": "93",
+      "document_set_id": "ind_fow",
+      "official_answer": "Baby Boomer",
+      "candidate_answer": "Based on the provided documents, it is impossible to determine which generation you belong to. The documents do not provide any information about generational definitions (such as Baby Boomers, Generation X, Millennials, etc.) or the birth years that define them.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_094",
+      "question_id": "94",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "14%",
+      "candidate_answer": "Based on the provided documents, 40% of American consumers who purchased a product or service promoted by virtual influencers in 2022 were Gen-Z or millennials.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_095",
+      "question_id": "95",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "50%.",
+      "candidate_answer": "Based on the provided documents, the larger estimate is **26%**. \n\nDocument 8 states: \"According to Deloitte research, 26% of marketers were already using generative AI for content creation as of 2023.\"",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_096",
+      "question_id": "96",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "The Amazon Titan Image Generator.",
+      "candidate_answer": "Based on the provided documents, the company recognized for marketing excellence in the E-commerce category of the 2024 CMO Survey Awards is Amazon. \n\nThe document set mentions that Amazon uses generative AI in its advertising through Google's Performance Max platform, which incorporates generative AI for ad creation.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_097",
+      "question_id": "97",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "Content Creators",
+      "candidate_answer": "Based on the provided documents, the answer is **influencers**.\n\nDocument 5 (2024 Marketing Trends Report) states: \"61% of consumers trust influencers\u2019 endorsements, whilst 38% only rely on branded social media content.\"\n\nDocument 6 (Brandwatch\u2019s 2023 Digital Marketing Trends) discusses \"influencer marketing\" and refers to \"influencers\" as the broader group, with a subset being \"content creators\" and \"virtual influencers.\"",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_099",
+      "question_id": "99",
+      "document_set_id": "mkt_gaming",
+      "official_answer": "Guidance on advertising in-game purchases, No cheat-codes needed - Videogame advertising guide.",
+      "candidate_answer": "Based on your request, you should review the following two documents:\n\n1.  **Guidance on advertising in-game purchases**\n2.  **IAB Gaming and Esports Advertising Framework 2.0**",
+      "grade": "INCORRECT"
+    }
+  ],
+  "invalid_grade_rows": [],
+  "semantic_hit_audit": []
+}

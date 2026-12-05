@@ -1,0 +1,155 @@
+{
+  "selected_count": 120,
+  "supported_count": 120,
+  "supported_fraction": 1.0,
+  "status_counts": {
+    "ok": 120
+  },
+  "grading_pending_count": 0,
+  "quality": {
+    "exact_match": 0.24166666666666667,
+    "mrcr_score": 0.26515157773155296,
+    "prefix_compliant": 1.0
+  },
+  "input_tokens": 3437183,
+  "output_tokens": 48932,
+  "verifier_input_tokens": 0,
+  "verifier_output_tokens": 0,
+  "attempts": 120,
+  "verifier_attempts": 0,
+  "ingest_ms": 51355.45901954174,
+  "retrieval_ms": 4493.928028270602,
+  "packing_ms": 319040.9716051072,
+  "generation_ms": 568500.5165617913,
+  "cache_verification_ms": 0.0,
+  "denominator": "supported selected examples; execution failures score zero; unresolved grading is incomplete",
+  "by_route": {
+    "dense_child_packed": {
+      "selected_count": 120,
+      "supported_count": 120,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 120
+      },
+      "grading_pending_count": 0,
+      "quality": {
+        "exact_match": 0.24166666666666667,
+        "mrcr_score": 0.26515157773155296,
+        "prefix_compliant": 1.0
+      },
+      "input_tokens": 3437183,
+      "output_tokens": 48932,
+      "verifier_input_tokens": 0,
+      "verifier_output_tokens": 0,
+      "attempts": 120,
+      "verifier_attempts": 0,
+      "ingest_ms": 51355.45901954174,
+      "retrieval_ms": 4493.928028270602,
+      "packing_ms": 319040.9716051072,
+      "generation_ms": 568500.5165617913,
+      "cache_verification_ms": 0.0
+    }
+  },
+  "by_source_band": {
+    "[131072,262144)": {
+      "selected_count": 30,
+      "supported_count": 30,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 30
+      },
+      "grading_pending_count": 0,
+      "quality": {
+        "exact_match": 0.36666666666666664,
+        "mrcr_score": 0.38896717014161997,
+        "prefix_compliant": 1.0
+      },
+      "input_tokens": 858848,
+      "output_tokens": 12324,
+      "verifier_input_tokens": 0,
+      "verifier_output_tokens": 0,
+      "attempts": 30,
+      "verifier_attempts": 0,
+      "ingest_ms": 5225.923324003816,
+      "retrieval_ms": 705.7728860527277,
+      "packing_ms": 49259.48152318597,
+      "generation_ms": 143113.71956579387,
+      "cache_verification_ms": 0.0
+    },
+    "[262144,524288)": {
+      "selected_count": 30,
+      "supported_count": 30,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 30
+      },
+      "grading_pending_count": 0,
+      "quality": {
+        "exact_match": 0.26666666666666666,
+        "mrcr_score": 0.2895231851913926,
+        "prefix_compliant": 1.0
+      },
+      "input_tokens": 859516,
+      "output_tokens": 13088,
+      "verifier_input_tokens": 0,
+      "verifier_output_tokens": 0,
+      "attempts": 30,
+      "verifier_attempts": 0,
+      "ingest_ms": 10508.481716737151,
+      "retrieval_ms": 1055.806988850236,
+      "packing_ms": 83685.95506250858,
+      "generation_ms": 149756.64723478258,
+      "cache_verification_ms": 0.0
+    },
+    "[524288,1048576)": {
+      "selected_count": 30,
+      "supported_count": 30,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 30
+      },
+      "grading_pending_count": 0,
+      "quality": {
+        "exact_match": 0.16666666666666666,
+        "mrcr_score": 0.18964358946417176,
+        "prefix_compliant": 1.0
+      },
+      "input_tokens": 859373,
+      "output_tokens": 11388,
+      "verifier_input_tokens": 0,
+      "verifier_output_tokens": 0,
+      "attempts": 30,
+      "verifier_attempts": 0,
+      "ingest_ms": 21170.77180556953,
+      "retrieval_ms": 2155.3998701274395,
+      "packing_ms": 153161.79564408958,
+      "generation_ms": 135471.2513256818,
+      "cache_verification_ms": 0.0
+    },
+    "[65536,131072)": {
+      "selected_count": 30,
+      "supported_count": 30,
+      "supported_fraction": 1.0,
+      "status_counts": {
+        "ok": 30
+      },
+      "grading_pending_count": 0,
+      "quality": {
+        "exact_match": 0.16666666666666666,
+        "mrcr_score": 0.19247236612902752,
+        "prefix_compliant": 1.0
+      },
+      "input_tokens": 859446,
+      "output_tokens": 12132,
+      "verifier_input_tokens": 0,
+      "verifier_output_tokens": 0,
+      "attempts": 30,
+      "verifier_attempts": 0,
+      "ingest_ms": 14450.282173231244,
+      "retrieval_ms": 576.9482832401991,
+      "packing_ms": 32933.73937532306,
+      "generation_ms": 140158.89843553305,
+      "cache_verification_ms": 0.0
+    }
+  }
+}

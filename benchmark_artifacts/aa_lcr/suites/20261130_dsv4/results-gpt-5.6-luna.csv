@@ -1,0 +1,16 @@
+condition,policy,window,prompt kept,input tokens,documents covered,questions missing a document,accuracy,correct,gained vs middle,lost vs middle,p vs middle,agreement with DeepSeek-V4-Flash-0731,output tokens,output limit hit,retried requests,generation s/question,retrieval + packing s/question,embedding minutes,run minutes
+full,full prompt,262144,1.0,95402.38,,,0.42,42/100,,,,0.96,194.98,0,0,3.3489,,,6
+middle,truncation: middle,65536,0.6578,61439.97,,,0.33,33/100,,,,0.97,261.92,2,0,4.2016,,,8
+upgraded,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,0.6573,61398.97,1.0,0,0.43,43/100,18,8,0.0755,0.96,298.14,3,0,5.4243,0.7668,1,12
+position,position,65536,0.6301,58967.74,0.8561,54,0.34,34/100,14,13,1.0,0.98,270.38,2,0,3.318,0.2248,,6
+position_recipe,"position, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,0.6574,61406.22,1.0,0,0.36,36/100,13,10,0.6776,0.95,192.24,0,0,3.4634,0.7842,,8
+bm25_recipe,"bm25, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,0.6574,61402.01,1.0,0,0.38,38/100,14,9,0.4049,0.98,199.98,0,0,4.6054,0.7947,,10
+no_context,no context,65536,0.0008,74.45,,,0.02,2/100,0,31,0.0,0.99,53.67,0,0,0.5378,,,1
+middle_repeat2,truncation: middle,65536,0.6578,61439.97,,,0.31,31/100,5,7,0.7744,0.96,249.87,2,0,4.1031,,,8
+middle_repeat3,truncation: middle,65536,0.6578,61439.97,,,0.33,33/100,5,5,1.0,0.94,191.09,0,0,3.6028,,,7
+upgraded_repeat2,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,0.6573,61398.97,1.0,0,0.43,43/100,18,8,0.0755,0.98,272.46,2,0,5.2087,0.7648,1,12
+upgraded_repeat3,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",65536,0.6573,61398.97,1.0,0,0.4,40/100,18,11,0.2649,0.96,212.4,0,0,4.6965,0.7639,1,11
+middle_32k,truncation: middle,32768,0.307,28671.94,,,0.17,17/100,,,,0.98,210.15,1,0,2.6573,,,5
+upgraded_32k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",32768,0.3066,28636.06,0.979,6,0.39,39/100,28,6,0.0002,0.99,224.43,1,0,3.1801,0.8275,1,8
+middle_80k,truncation: middle,81920,0.8248,77215.77,,,0.36,36/100,,,,0.96,195.01,0,0,4.0705,,,8
+upgraded_80k,"fusion, 1024-token chunks, 1 neighbour each side, fill packing, document floor",81920,0.8245,77187.4,0.88,12,0.41,41/100,17,12,0.4583,0.95,264.24,2,0,5.5831,0.7863,1,12

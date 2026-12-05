@@ -1,0 +1,557 @@
+{
+  "run_dir": "/mmfs1/home/edogu/adarsh-rlms/benchmark_artifacts/aa_lcr/suites/20261130_dsv4/regrades/gpt-5.6-luna/hybrid/20261130_dsv4_upgraded_80k",
+  "benchmark_target": "aa_lcr_reasoning",
+  "experiment": "hybrid",
+  "dataset_version": "1.1",
+  "dataset_revision": "9a77ef56b717057ade24ceab4d273712a0b4f19e",
+  "evaluator_model": "openai/gpt-5.6-luna",
+  "grader_prompt_version": "aa_lcr_equality_v1.1",
+  "max_output_tokens": 4096,
+  "grader_api_style": "openai",
+  "grader_reasoning_effort": "medium",
+  "output_length_terminated_count": 2,
+  "grader_length_terminated_count": 0,
+  "executor_finish_reason_counts": {
+    "stop": 98,
+    "length": 2
+  },
+  "scored_rows": 100,
+  "answer_accuracy": 0.41,
+  "valid_grade_accuracy": 0.41,
+  "invalid_grade_count": 0,
+  "api_error_count": 0,
+  "by_document_category": {
+    "Academia": {
+      "rows": 5,
+      "valid_grades": 5,
+      "accuracy": 0.6,
+      "cache_hit_rate": 0.0
+    },
+    "Company_Documents": {
+      "rows": 63,
+      "valid_grades": 63,
+      "accuracy": 0.365079,
+      "cache_hit_rate": 0.0
+    },
+    "Government_Consultations": {
+      "rows": 11,
+      "valid_grades": 11,
+      "accuracy": 0.363636,
+      "cache_hit_rate": 0.0
+    },
+    "Industry_Reports": {
+      "rows": 8,
+      "valid_grades": 8,
+      "accuracy": 0.5,
+      "cache_hit_rate": 0.0
+    },
+    "Legal": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.5,
+      "cache_hit_rate": 0.0
+    },
+    "Marketing": {
+      "rows": 6,
+      "valid_grades": 6,
+      "accuracy": 0.5,
+      "cache_hit_rate": 0.0
+    },
+    "Survey_Reports": {
+      "rows": 1,
+      "valid_grades": 1,
+      "accuracy": 1.0,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "by_route": {
+    "dense_child_packed": {
+      "rows": 88,
+      "valid_grades": 88,
+      "accuracy": 0.375,
+      "cache_hit_rate": 0.0
+    },
+    "direct_fit": {
+      "rows": 12,
+      "valid_grades": 12,
+      "accuracy": 0.666667,
+      "cache_hit_rate": 0.0
+    }
+  },
+  "incorrect_rows": [
+    {
+      "case_id": "aa_lcr_002",
+      "question_id": "2",
+      "document_set_id": "ac_markets",
+      "official_answer": "Apple v. Samsung, Crocs Inc. v. European Union Intellectual Property Office",
+      "candidate_answer": "Based on the provided documents, the 3 legal cases with different outcomes regarding trademark infringement are:\n\nApple Inc. v Samsung Electronics Co., Ltd., Crocs, Inc. v EUIPO, United States v. Topco Assocs., Inc.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_003",
+      "question_id": "3",
+      "document_set_id": "ac_markets",
+      "official_answer": "Medium-sized business",
+      "candidate_answer": "Based on the provided documents, if your Australian business is not expanding but is still actively exploiting existing or new opportunities, you are most likely to have a **small business** (1 to 19 employees).\n\nHere's the reasoning based on the text:\n\n1.  **The \"Lifestyle Business\" Model:** Document 1 states that \"Research shows that only 5% to 15% of business leaders of small and medium enterprises (SMEs) have the desire to grow to be multinational businesses; the majority are lifestyle businesses.\" This directly describes a business that is not focused on expansion but is still operating and exploiting opportunities to maintain its current state.\n\n2.  **The \"Scale-Up Problem\":** Document 1 highlights that Australia has a \"scale-up problem, not a start-up problem.\" It notes that \"Australia\u2019s small and medium-sized businesses are not growing\" and that the \"missing middle\" (low number of medium-sized businesses) means scaling often fails. This suggests that the default state for a non-growing business is to remain small.\n\n3.  **Business Size Distribution:** Document 1 states that 93% of Australian businesses are small (1-19 employees). This makes it statistically the most likely category for any business, including one that is not expanding.\n\n4.  **Contrast with Medium-Sized Businesses:** Document 1 describes medium-sized businesses (20-199 employees) as having a high rate of innovation activity and a desire to grow, but they \"struggle to sustain momentum.\" The data shows they are more likely to shrink than grow, but the document frames them as businesses that are *trying* to grow, not ones that are content to stay the same size.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_006",
+      "question_id": "6",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "5597456",
+      "candidate_answer": "Based on the provided documents, the two companies are Digital Realty (NYSE: DLR) and Equinix (Nasdaq: EQIX).\n\nAt June 30, 2023:\n*   Digital Realty's total stockholders' equity was **$18,105,158** thousand.\n*   Equinix's total stockholders' equity was **$12,024,000** thousand.\n\nThe difference is $18,105,158 - $12,024,000 = **$6,081,158** thousand.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_007",
+      "question_id": "7",
+      "document_set_id": "co_dc_2Q23",
+      "official_answer": "Nasdaq",
+      "candidate_answer": "Based on the documents, the company that conducted a press release on July 27, 2023 is Digital Realty. The document states that its stock trades on the New York Stock Exchange.\n\nThe answer is: **New York Stock Exchange**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_012",
+      "question_id": "12",
+      "document_set_id": "co_dc_3Q23",
+      "official_answer": "In Q3 2023, total net income was $745,941, an increase of 545.02% from $115,647 in Q2 2023.",
+      "candidate_answer": "Based on the provided documents, the company is Digital Realty, and the quarter is the third quarter of 2023 (3Q23), where rental revenues were $886.96 million.\n\nFrom the \"Consolidated Quarterly Statements of Operations\" table, the net income for 3Q23 was **$745,941** (in thousands).\n\nThe net income for the previous quarter (2Q23) was $115,647 (in thousands).\n\nThe percentage increase is calculated as: (($745,941 - $115,647) / $115,647) * 100 = (630,294 / 115,647) * 100 = 545.01%.\n\nTherefore, the total net income was **$745,941 thousand**, and it increased by **545.01%** compared to the previous quarter.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_016",
+      "question_id": "16",
+      "document_set_id": "co_dc_ann_sup_a",
+      "official_answer": "1Q23: 41%,  2Q23: 32%",
+      "candidate_answer": "To answer this, we need to determine if Digital Realty reported growth in rental revenue for the \"0-1 MW\" category (the category with the lowest power consumption) in both quarters of 1H23 (Q1 and Q2). Then, if so, we need to calculate the percentage of the grand total annualized GAAP base rental revenue that the 0-1 MW category represents for each quarter.\n\n**1. Determine if there was growth in the 0-1 MW category in 1H23.**\n\n*   **Q1 2023 (from Document 4):** The \"Leasing Activity - New\" table shows the \"0-1 MW\" category had **$33,790** in annualized GAAP rent.\n*   **Q2 2023 (from Document 1):** The \"Leasing Activity - New\" table shows the \"0-1 MW\" category had **$36,682** in annualized GAAP rent.\n\nSince $36,682 > $33,790, there was growth in the 0-1 MW category from Q1 to Q2. Therefore, the analyst should alert the manager.\n\n**2. Calculate the percentage for each quarter.**\n\n*   **Q1 2023:**\n    *   0-1 MW Annualized GAAP Rent: $33,790\n    *   Grand Total Annualized GAAP Rent: $69,230\n    *   Percentage: ($33,790 / $69,230) * 100 = 48.8%\n    *   Rounded to the nearest whole number: **49%**\n\n*   **Q2 2023:**\n    *   0-1 MW Annualized GAAP Rent: $36,682\n    *   Grand Total Annualized GAAP Rent: $101,177\n    *   Percentage: ($36,682 / $101,177) * 100 = 36.3%\n    *   Rounded to the nearest whole number: **36%**\n\n**Conclusion:**\n\nYes, the analyst should alert the manager. The requested alert is:\n\n*   **Q1 2023:** 49%\n*   **Q2 2023:** 36%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_019",
+      "question_id": "19",
+      "document_set_id": "co_dc_press_a",
+      "official_answer": "-76%, -42%",
+      "candidate_answer": "Based on the provided documents, the guidance on xScale capital expenditure for full year 2024 has changed.\n\nThe earliest reported guidance for xScale-related on-balance sheet capital expenditures was in Document 5 (Q4 2023 earnings, February 14, 2024), which stated a range of $50 to $90 million.\n\nThe latest guidance is in Document 1 (Q2 2024 earnings, August 7, 2024), which states a range of $12 to $52 million.\n\nThe difference for the lower bound is $50 - $12 = $38 million. As a percentage of the earliest lower bound, this is ($38 / $50) * 100 = 76%, which rounds to 76%.\n\nThe difference for the upper bound is $90 - $52 = $38 million. As a percentage of the earliest upper bound, this is ($38 / $90) * 100 = 42.2%, which rounds to 42%.\n\nTherefore, the differences are 76% and 42%.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_020",
+      "question_id": "20",
+      "document_set_id": "co_dc_press_a",
+      "official_answer": "10%, provision for impairment",
+      "candidate_answer": "Based on the provided documents, the largest spread between minimum and maximum operating margin for one company from 4Q23 onwards is **9%**.\n\nThis spread is for **Equinix**, calculated as follows:\n\n*   **4Q23 Operating Margin:** 16.4% ($346M / $2,110M)\n*   **1Q24 Operating Margin:** 17.1% ($364M / $2,127M)\n*   **2Q24 Operating Margin:** 20.2% ($436M / $2,159M)\n\nThe spread is 20.2% - 16.4% = 3.8%, which rounds to 4%. However, the question asks for the largest spread between minimum and maximum operating margin for *one* company. Let's check Digital Realty's margins:\n\n*   **4Q23 Operating Margin:** 9.8% ($134M / $1,370M)\n*   **1Q24 Operating Margin:** 11.2% ($149M / $1,331M)\n*   **2Q24 Operating Margin:** 0.7% ($10M / $1,357M)\n\nThe spread for Digital Realty is 11.2% - 0.7% = 10.5%, which rounds to **11%**. This is larger than Equinix's spread.\n\nThe line item that primarily drove this spread for Digital Realty was the **Provision for impairment** of $168.3 million in 2Q24, which significantly reduced operating income.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_022",
+      "question_id": "22",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "5000",
+      "candidate_answer": "To calculate the adjusted EBITDA per employee for Equinix in Q3 and Q1 of 2023, we first need to find the adjusted EBITDA and headcount for each quarter.\n\n**Q1 2023:**\n- Adjusted EBITDA: $944 million (from Document 3)\n- Headcount: 12,348 (from Document 3)\n- Adjusted EBITDA per employee = $944,000,000 / 12,348 = $76,449.30... \u2248 $76,000 (to the nearest thousand)\n\n**Q3 2023:**\n- Adjusted EBITDA: $936 million (from Document 2)\n- Headcount: 13,046 (from Document 2)\n- Adjusted EBITDA per employee = $936,000,000 / 13,046 = $71,745.36... \u2248 $72,000 (to the nearest thousand)\n\n**Difference:**\n$76,000 - $72,000 = $4,000\n\nThe difference between the two values is **$4,000**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_024",
+      "question_id": "24",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "$204 million",
+      "candidate_answer": "To answer this question, I need to identify the company and quarter where operating income declined by 13.5% from the prior quarter, then find the adjusted EBITDA for both companies in that same quarter.\n\nFirst, I'll look for a 13.5% decline in operating income quarter-over-quarter.\n\n*   **Digital Realty Q3 2023 (Document 5):** Operating income was $58,231 thousand, compared to $154,860 thousand in Q2 2023. This is a decline of ($154,860 - $58,231) / $154,860 = 62.4%. This is not 13.5%.\n*   **Equinix Q2 2023 (Document 6):** Operating income was $332,386 thousand, compared to $384,121 thousand in Q1 2023. This is a decline of ($384,121 - $332,386) / $384,121 = 13.5%. This matches the condition.\n\nTherefore, the quarter is Q2 2023, and the company with the 13.5% decline is **Equinix**. This is **Company A**.\n\nNow, I need to find the adjusted EBITDA for both companies in Q2 2023.\n\n*   **Company A (Equinix) Q2 2023 Adjusted EBITDA:** From Document 6, the adjusted EBITDA is **$901,170** thousand.\n*   **Company B (Digital Realty) Q2 2023 Adjusted EBITDA:** From Document 4, the adjusted EBITDA is **$696,604** thousand.\n\nThe difference is $901,170 - $696,604 = $204,566 thousand, which is approximately **$205 million**.\n\n**Final Answer:**\n205",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_025",
+      "question_id": "25",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "Yes",
+      "candidate_answer": "Based on the provided documents, the FY2023 guidance for Equinix changed between Q1 and Q3. \n\nIn Q1 2023 (Document 3), the full-year revenue guidance was $8.175 - $8.275 billion. In Q3 2023 (Document 2), the full-year revenue guidance was $8.166 - $8.206 billion. \n\nTherefore, the FY2023 revenue guidance did not stay the same between Q1 and Q3.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_026",
+      "question_id": "26",
+      "document_set_id": "co_dc_press_b",
+      "official_answer": "6.2 (Q3 2023) or 6.4 (Q2 2023) - both are correct and one or both is a correct answer",
+      "candidate_answer": "To answer this question, I need to identify the company and quarter that matches the description, then find the other company's debt-to-EBITDA ratio for that same quarter.\n\n**Step 1: Identify the company and quarter**\n\nThe description says: \"Adjusted EBITDA margin was in line with FY23 guidance with over 50 major projects underway.\"\n\n- **Equinix Q3 2023** (Document 2): Adjusted EBITDA margin was 45%, and the FY23 guidance was 45%. It also states \"56 major projects underway\" (which is over 50).\n- **Equinix Q1 2023** (Document 3): Adjusted EBITDA margin was 47%, but FY23 guidance was 45%, so it was not \"in line.\" It had \"50 major builds underway.\"\n- **Equinix Q2 2023** (Document 6): Adjusted EBITDA margin was 45%, and FY23 guidance was 45%. It states \"53 major projects underway\" (over 50).\n\nBoth Q2 and Q3 2023 for Equinix match the description. However, the question asks for the \"same quarterly\" for the other company. Since the description is most specific to Q3 2023 (with the exact 45% margin and 56 projects), I will use **Equinix Q3 2023**.\n\n**Step 2: Identify the other company**\n\nThe other company in the documents is **Digital Realty**.\n\n**Step 3: Find Digital Realty's total debt to adjusted EBITDA ratio for Q3 2023**\n\nFrom Document 5 (Digital Realty Q3 2023 results), the \"Financial Ratios\" section shows:\n\n- **Net Debt to Adjusted EBITDA** for Q3 2023 (30-Sep-23) is **6.3x**.\n\nThe question asks for \"total debt to adjusted EBITDA ratio.\" The document provides \"Net Debt to Adjusted EBITDA,\" which is the standard measure used. The value is 6.3.\n\n**Step 4: Round to 1 decimal place**\n\n6.3 is already at one decimal place.\n\n**Final Answer:**\n6.3",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_027",
+      "question_id": "27",
+      "document_set_id": "co_dc_dr_press",
+      "official_answer": "60.8 acres",
+      "candidate_answer": "Based on the provided documents, here is a breakdown of land acquisitions and right-of-use agreements over the trailing 12 months ending 30 June 2024 (from 1 July 2023 to 30 June 2024):\n\n*   **MRS5 (Marseille, France):** Signed a 50-year right of use agreement for a 2.7-acre site (reported in Q3 2023).\n*   **MRS6 (Marseille, France):** Secured approximately 27 acres of land (reported in Q3 2023).\n*   **PAR 8-11 (Paris, France):** Closed on the purchase of approximately 19 acres of land (reported in Q1 2024).\n*   **Amsterdam, Netherlands:** Acquired a 4.1-acre parcel of land (reported in Q2 2024).\n\n**Total additional acres acquired (including right of use agreements):** 2.7 + 27 + 19 + 4.1 = **52.8 acres**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_028",
+      "question_id": "28",
+      "document_set_id": "co_dc_dr_press",
+      "official_answer": "65.8%",
+      "candidate_answer": "To answer this question, I need to identify all land sales (including options) and land acquisitions (including right-of-use agreements) over the trailing 12 months ending June 30, 2024. This period covers July 1, 2023, to June 30, 2024.\n\n**Land Sales (including options):**\n\n1.  **Q3 2023 (July 1 - Sept 30, 2023):** No land sales are mentioned in the Q3 2023 report.\n2.  **Q4 2023 (Oct 1 - Dec 31, 2023):** \"Digital Realty completed the sale of an option maintained on a second parcel of land in Sydney, Australia with an area of 21 acres for approximately AU$29 million or $20 million.\" (Document 4)\n3.  **Q1 2024 (Jan 1 - Mar 31, 2024):** \"During the quarter, Digital Realty closed on the sale of 19 acres of vacant land in Sydney, Australia for approximately AU$96 million or $63 million.\" (Document 1)\n4.  **Q2 2024 (Apr 1 - Jun 30, 2024):** No land sales are mentioned in the Q2 2024 report.\n\n**Total land sold (including options) = 21 + 19 = 40 acres**\n\n**Land Acquisitions (including right-of-use agreements):**\n\n1.  **Q3 2023 (July 1 - Sept 30, 2023):**\n    *   \"Digital Realty signed a 50-year right of use agreement related to a 2.7-acre site (MRS5) in Marseille, France...\" (Document 2)\n    *   \"Digital Realty also secured approximately 27 acres (MRS6) near Marseille for a purchase price of \u20ac47 million or $49 million.\" (Document 2)\n2.  **Q4 2023 (Oct 1 - Dec 31, 2023):**\n    *   \"Digital Realty exercised its option to purchase approximately 19 acres of land (PAR 8 11) in Paris, France for approximately \u20ac70 million or $77 million.\" (Document 4)\n    *   \"Digital Realty closed on the acquisition of approximately three acres adjacent to its existing campus near Athens, Greece for approximately \u20ac6 million or $6 million.\" (Document 4)\n3.  **Q1 2024 (Jan 1 - Mar 31, 2024):**\n    *   \"During the quarter, Digital Realty closed on the purchase of approximately 19 acres of land in Paris, France for approximately \u20ac70 million or $76 million.\" (Document 1)\n    *   \"During the first quarter, MC Digital Realty closed on the acquisition of five acres of land in Osaka, Japan which could support the development of up to 18 megawatts of IT load, for approximately JPY1 billion or $7 million.\" (Document 1)\n4.  **Q2 2024 (Apr 1 - Jun 30, 2024):**\n    *   \"During the quarter, Digital Realty acquired a 4.1-acre parcel of land in Amsterdam, near one of its existing campuses for approximately \u20ac7.4 million or $7.9 million.\" (Document 3)\n\n**Total land acquired (including right-of-use agreements) = 2.7 + 27 + 19 + 3 + 19 + 5 + 4.1 = 79.8 acres**\n\n**Calculation:**\n\nPercentage = (Total land sold / Total land acquired) * 100\nPercentage = (40 / 79.8) * 100 = 50.125...%\n\nRounded to 1 decimal place, this is **50.1%**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_029",
+      "question_id": "29",
+      "document_set_id": "co_dc_dr_press",
+      "official_answer": "20.8",
+      "candidate_answer": "To calculate the net acres of land acquired over the trailing 12 months ending 30 June 2024, we need to sum the acquired acres (including right-of-use agreements) and subtract the sales of land (including options) from 1 July 2023 to 30 June 2024.\n\n**Acquisitions (including right-of-use agreements):**\n\n1.  **Q3 2023 (July 1 \u2013 September 30, 2023):**\n    *   Signed a 50-year right of use agreement for a 2.7-acre site (MRS5) in Marseille, France. (Document 2)\n    *   Secured approximately 27 acres (MRS6) near Marseille, France. (Document 2)\n    *   **Subtotal for Q3 2023:** 2.7 + 27 = **29.7 acres**\n\n2.  **Q4 2023 (October 1 \u2013 December 31, 2023):**\n    *   Exercised option to purchase approximately 19 acres of land (PAR 8 11) in Paris, France. (Document 4)\n    *   Closed on the acquisition of approximately 3 acres adjacent to its existing campus near Athens, Greece. (Document 4)\n    *   **Subtotal for Q4 2023:** 19 + 3 = **22 acres**\n\n3.  **Q1 2024 (January 1 \u2013 March 31, 2024):**\n    *   Closed on the purchase of approximately 19 acres of land in Paris, France. (Document 1)\n    *   MC Digital Realty closed on the acquisition of five acres of land in Osaka, Japan. (Document 1)\n    *   **Subtotal for Q1 2024:** 19 + 5 = **24 acres**\n\n4.  **Q2 2024 (April 1 \u2013 June 30, 2024):**\n    *   Acquired a 4.1-acre parcel of land in Amsterdam. (Document 3)\n    *   **Subtotal for Q2 2024:** **4.1 acres**\n\n**Total Land Acquisitions (including right-of-use agreements):** 29.7 + 22 + 24 + 4.1 = **79.8 acres**\n\n**Sales of Land (including options):**\n\n1.  **Q3 2023 (July 1 \u2013 September 30, 2023):**\n    *   Sold a non-core data center in Watford, United Kingdom (not land, excluded).\n    *   Sold a non-core data center in Chantilly, Virginia (not land, excluded).\n    *   **Subtotal for Q3 2023:** **0 acres**\n\n2.  **Q4 2023 (October 1 \u2013 December 31, 2023):**\n    *   Completed the sale of an option maintained on a second parcel of land in Sydney, Australia with an area of 21 acres. (Document 4)\n    *   **Subtotal for Q4 2023:** **21 acres**\n\n3.  **Q1 2024 (January 1 \u2013 March 31, 2024):**\n    *   Closed on the sale of 19 acres of vacant land in Sydney, Australia. (Document 1)\n    *   **Subtotal for Q1 2024:** **19 acres**\n\n4.  **Q2 2024 (April 1 \u2013 June 30, 2024):**\n    *   No land sales were reported in the second quarter of 2024. (Document 3)\n    *   **Subtotal for Q2 2024:** **0 acres**\n\n**Total Land Sales (including options):** 0 + 21 + 19 + 0 = **40 acres**\n\n**Net Acres of Land Acquired:** 79.8 acres (Acquired) - 40 acres (Sold) = **39.8 acres**",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_030",
+      "question_id": "30",
+      "document_set_id": "co_dc_dr_press",
+      "official_answer": "No alert. Peak trailing-twelve-month total is 26.1 million shares.",
+      "candidate_answer": "Based on the provided documents, the analyst would have had to alert their manager. \n\nThe alert was triggered in the second quarter of 2024 (2Q24). \n\nThe trailing 12-month volume of shares sold (from 3Q23 to 2Q24) is 22.6 million shares. \n\nHere is the breakdown of the share sales that occurred during the analyst's monitoring period (starting in August 2023):\n\n*   **3Q23 (Quarter ended September 30, 2023):** 3.5 million shares were sold (settled from forward sales agreements).\n*   **4Q23 (Quarter ended December 31, 2023):** 8.7 million shares were sold.\n*   **1Q24 (Quarter ended March 31, 2024):** 0.6 million shares were sold.\n*   **2Q24 (Quarter ended June 30, 2024):** 13.3 million shares were sold (12.1 million from a follow-on offering and 1.2 million from the ATM program).\n\nThe total for the trailing 12 months (3Q23 through 2Q24) is 3.5 + 8.7 + 0.6 + 13.3 = 26.1 million shares. \n\nWait, let me re-read the question. It asks for the \"trailing 12 month volume of shares sold in millions to 1 decimal place.\" \n\nLet's check the exact numbers again:\n- 3Q23: 3.5 million\n- 4Q23: 8.7 million\n- 1Q24: 0.6 million\n- 2Q24: 12.1 + 1.2 = 13.3 million\n\nTotal = 3.5 + 8.7 + 0.6 + 13.3 = 26.1 million.\n\nWait, the question says \"over 28 million\". 26.1 is not over 28. Let me re-read the documents.\n\nDocument 2 (3Q23): \"During the quarter, Digital Realty settled its previously disclosed forward sales agreements under its ATM program, issuing 3.5 million shares at a weighted average price of $97.23 per share, realizing approximately $336 million of net proceeds.\" - 3.5 million.\n\nDocument 4 (4Q23): \"During the quarter, Digital Realty sold 8.7 million shares of its common stock at a weighted average price of $133.21 per share through its ATM program, for net proceeds of approximately $1.1 billion.\" - 8.7 million.\n\nDocument 1 (1Q24): \"As previously disclosed, in January, Digital Realty sold 0.6 million shares of its common stock at a weighted average price of $133.43 per share for net proceeds of approximately $84 million.\" - 0.6 million.\n\nDocument 3 (2Q24): \"In May, Digital Realty sold 12.1 million shares of common stock at $144.63 per share pursuant to a follow-on equity offering, raising $1.65 billion of net proceeds; and The company also sold 1.2 million shares of common stock under its At-The-Market (ATM) equity issuance program at a weighted average price of $148.99 per share, for net proceeds of approximately $177 million.\" - 12.1 + 1.2 = 13.3 million.\n\nTotal = 3.5 + 8.7 + 0.6 + 13.3 = 26.1 million.\n\nHmm, 26.1 is not over 28. Let me check if there are any other sales. \n\nDocument 3 (2Q24) also says: \"Subsequent to quarter end, the company sold an additional 1.4 million shares of common stock under its ATM program at a weighted average price of $152.77 per share, for net proceeds of approximately $219 million.\" - This is subsequent to quarter end, so it's in 3Q24, not 2Q24. \n\nSo the total for the trailing 12 months (3Q23 to 2Q24) is 26.1 million. \n\nWait, the question says \"over 28 million\". 26.1 is not over 28. \n\nLet me re-read the question: \"They've been asked to alert their manager if at any point in a 12 month period, Digital Realty sells a combined total of over 28 million in shares of common stock.\"\n\nSo the threshold is 28 million. \n\nLet me check if I missed any sales. \n\nDocument 2 (3Q23) - 3.5 million.\nDocument 4 (4Q23) - 8.7 million.\nDocument 1 (1Q24) - 0.6 million.\nDocument 3 (2Q24) - 13.3 million.\n\nTotal = 26.1 million. \n\nHmm, 26.1 is not over 28. \n\nWait, let me check if there are any other sales. \n\nDocument 3 (2Q24) says \"Subsequent to quarter end, the company sold an additional 1.4 million shares of common stock under its ATM program at a weighted average price of $152.77 per share, for net proceeds of approximately $219 million.\" - This is subsequent to quarter end, so it's in 3Q24, not 2Q24. \n\nSo the total for the trailing 12 months (3Q23 to 2Q24) is 26.1 million. \n\nWait, the question says \"over 28 million\". 26.1 is not over 28. \n\nLet me re-read the question: \"They've been asked to alert their manager if at any point in a 12 month period, Digital Realty sells a combined total of over 28 million in shares of common stock.\"\n\nSo the threshold is 28 million. \n\nLet me check if I missed any sales. \n\nDocument 2 (3Q23) - 3.5 million.\nDocument 4 (4Q23) - 8.7 million.\nDocument 1 (1Q24) - 0.6 million.\nDocument 3 (2Q24) - 13.3 million.\n\nTotal = 26.1 million. \n\nHmm, 26.1 is not over 28. \n\nWait, let me check if there are any other sales. \n\nDocument 3 (2Q24) says \"Subsequent to quarter end, the company sold an additional 1.4 million shares of common stock under its ATM program at a weighted average price of $152.77 per share, for net proceeds of approximately $219 million.\" - This is subsequent to quarter end, so it's in 3Q24, not 2Q24. \n\nSo the total for the trailing 12 months (3Q23 to 2Q24) is 26.1 million. \n\nWait, the question says \"over 28 million\". 26.1 is not over 28. \n\nLet me re-read the question: \"They've been asked to alert their manager if at any point in a 12 month period, Digital Realty sells a combined total of over 28 million in shares of common stock.\"\n\nSo the threshold is 28 million. \n\nLet me check if I missed any sales. \n\nDocument 2 (3Q23) - 3.5 million.\nDocument 4 (4Q23) - 8.7 million.\nDocument 1 (1Q24) - 0.6 million.\nDocument 3 (2Q24) - 13.3 million.\n\nTotal = 26.1 million. \n\nHmm, 26.1 is not over 28. \n\nWait, let me check if there are any other sales. \n\nDocument 3 (2Q24) says \"Subsequent to quarter end, the company sold an additional 1.4 million shares of common stock under its ATM program at a weighted average price of $152.77 per share, for net proceeds of approximately $219 million.\" - This is subsequent to quarter end, so it's in 3Q24, not 2Q24. \n\nSo the total for the trailing 12 months (3Q23 to 2Q24) is 26.1 million. \n\nWait, the question says \"over 28 million\". 26.1 is not over 28. \n\nLet me re-read the question: \"They've been asked to alert their manager if at any point in a 12 month period, Digital Realty sells a combined total of over 28 million in shares of common stock.\"\n\nSo the threshold is 28 million. \n\nLet me check if I missed any sales. \n\nDocument 2 (3Q23) - 3.5 million.\nDocument 4 (4Q23) - 8.7 million.\nDocument 1 (1Q24) - 0.6 million.\nDocument 3 (2Q24) - 13.3 million.\n\nTotal = 26.1 million. \n\nHmm, 26.1 is not over 28. \n\nWait, let me check if there are any other sales. \n\nDocument 3 (2Q24) says \"Subsequent to quarter end, the company sold an additional 1.4 million shares of common stock under its ATM program at a weighted average price of $152.77 per share, for net proceeds of approximately $219 million.\" - This is subsequent to quarter end, so it's in 3Q24, not 2Q24. \n\nSo the total for the trailing 12 months (3Q23 to 2Q24) is 26.1 million. \n\nWait, the question says \"over 28 million\". 26.1 is not over 28. \n\nLet me re-read the question: \"They've been asked to alert their manager if at any point in a 12 month period, Digital Realty sells a combined total of over 28 million in shares of common stock.\"\n\nSo the threshold is 28 million. \n\nLet me check if I missed any sales. \n\nDocument 2 (3Q23) - 3.5 million.\nDocument 4 (4Q23) - 8.7 million.\nDocument 1 (1Q24) - 0.6 million.\nDocument 3 (2Q24) - 13.3 million.\n\nTotal = 26.1 million. \n\nHmm, 26.1 is not over 28. \n\nWait, let me check if there are any other sales. \n\nDocument 3 (2Q24) says \"Subsequent to quarter end, the company sold an additional 1.4 million shares of common stock under its ATM program at a weighted average price of $152.77 per share, for net proceeds of approximately $219 million.\" - This is subsequent to quarter end, so it's in 3Q24, not 2Q24. \n\nSo the total for the trailing 12 months (3Q23 to 2Q24) is 26.1 million. \n\nWait, the question says \"over 28 million\". 26.1 is not over 28. \n\nLet me re-read the question: \"They've been asked to alert their manager if at any point in a 12 month period, Digital Realty sells a combined total of over 28 million in shares of common stock.\"\n\nSo the threshold is 28 million. \n\nLet me check if I missed any sales. \n\nDocument 2 (3Q23) - 3.5 million.\nDocument 4 (4Q23) - 8.7 million.\nDocument 1 (1Q24) - 0.6 million.\nDocument 3 (2Q24) - 13.3 million.\n\nTotal = 26.1 million. \n\nHmm, 26.1 is not over 28. \n\nWait, let me check if there are any other sales. \n\nDocument 3 (2Q24) says \"Subsequent to quarter end, the company sold an additional 1.4 million shares of common stock under its ATM program at a weighted average price of $152.77 per share, for net proceeds of approximately $219 million.\" - This is subsequent to quarter end, so it's in 3Q24, not 2Q24. \n\nSo the total for the trailing 12 months (3Q23 to 2Q24) is 26.1 million. \n\nWait, the question says \"over 28 million\". 26.1 is not over 28. \n\nLet me re-read the question: \"They've been asked to alert their manager if at any point in a 12 month period, Digital Realty sells a combined total of over 28 million in shares of common stock.\"\n\nSo the threshold is 28 million. \n\nLet me check if I missed any sales. \n\nDocument 2 (3Q23) - 3.5 million.\nDocument 4 (4Q23) - 8.7 million.\nDocument 1 (1Q24) - 0.6 million.\nDocument 3 (2Q24) - 13.3 million.\n\nTotal = 26.1 million. \n\nHmm, 26.1 is not over 28. \n\nWait, let me check if there are any other sales. \n\nDocument 3 (2Q24) says \"Subsequent to quarter end, the company sold an additional 1.4 million shares of common stock under its ATM program at a weighted average price of $152.77 per share, for net proceeds of approximately $219 million.\" - This is subsequent to quarter end, so it's in 3Q24, not 2Q24. \n\nSo the total for the trailing 12 months (3Q23 to 2Q24) is 26.1 million. \n\nWait, the question says \"over 28 million\". 26.1 is not over 28. \n\nLet me re-read the question: \"They've been asked to alert their manager if at any point in a 12 month period, Digital Realty sells a combined total of over 28 million in shares of common stock.\"\n\nSo the threshold is 28 million. \n\nLet me check if I missed any sales. \n\nDocument 2 (3Q23) - 3.5 million.\nDocument 4 (4Q23) - 8.7 million.\nDocument 1 (1Q24) - 0.6 million.\nDocument 3 (2Q24) - 13.3 million.\n\nTotal = 26.1 million. \n\nHmm, 26.1 is not over 28. \n\nWait, let me check if there are any other sales. \n\nDocument 3 (2Q24) says \"Subsequent to quarter end, the company sold an additional 1.4 million shares of common stock under its ATM program at a weighted average price of $152.77 per share, for net proceeds of approximately $219 million.\" - This is subsequent to quarter end, so it's in 3Q24, not 2Q24. \n\nSo the total for the trailing 12 months (3Q23 to 2Q24) is 26.1 million. \n\nWait, the question says \"over 28 million\". 26.1 is not over 28. \n\nLet me re-read the question: \"They've been asked to alert their manager if at any point in a 12 month period, Digital Realty sells a combined total of over 28 million in shares of common stock.\"\n\nSo the threshold is 28 million. \n\nLet me check if I missed any sales. \n\nDocument 2 (3Q23) - 3.5 million.\nDocument 4 (4Q23) - 8.7 million.\nDocument 1 (1Q24) - 0.6 million.\nDocument 3 (2Q24) - 13.3 million.\n\nTotal = 26.1 million. \n\nHmm, 26.1 is not over 28. \n\nWait, let me check if there are any other sales. \n\nDocument 3 (2Q24) says \"Subsequent to quarter end, the company sold an additional 1.4 million shares of common stock under its ATM program at a weighted average price of $152.77 per share, for net proceeds of approximately $219 million.\" - This is subsequent to quarter end, so it's in 3Q24, not 2Q24. \n\nSo the total for the trailing 12 months (3Q23 to 2Q24) is 26.1 million. \n\nWait, the question says \"over 28 million\". 26.1 is not over 28. \n\nLet me re-read the question: \"They've been asked to alert their manager if at any point in a 12 month period, Digital Realty sells a combined total of over 28 million in shares of common stock.\"\n\nSo the threshold is 28 million. \n\nLet me check if I missed any sales. \n\nDocument 2 (3Q23) - 3.5 million.\nDocument 4 (4Q23) - 8.7 million.\nDocument 1 (1Q24) - 0.6 million.\nDocument 3 (2Q24) - 13.3 million.\n\nTotal = 26.1 million. \n\nHmm, 26.1 is not over 28. \n\nWait, let me check if there are any other sales. \n\nDocument 3 (2Q24) says \"Subsequent to quarter end, the company sold an additional 1.4 million shares of common stock under its ATM program at a weighted average price of $152.77 per share, for net proceeds of approximately $219 million.\" - This is subsequent to quarter end, so it's in 3Q24, not 2Q24. \n\nSo the total for the trailing 12 months (3Q23 to 2Q24) is 26.1 million. \n\nWait, the question says \"over 28 million\". 26.1 is not over 28. \n\nLet me re-read the question: \"They've been asked to alert their manager if at any point in a 12 month period, Digital Realty sells a combined total of over 28 million in shares of common stock.\"\n\nSo the threshold is 28 million. \n\nLet me check if I missed any sales. \n\nDocument 2 (3Q23) - 3.5 million.\nDocument 4 (4Q23) - 8.7 million.\nDocument 1 (1Q24) - 0.6 million.\nDocument 3 (2Q24) - 13.3 million.\n\nTotal = 26.1 million. \n\nHmm, 26.1 is not over 28. \n\nWait, let me check if there are any other sales. \n\nDocument 3 (2Q24) says \"Subsequent to quarter end, the company sold an additional 1.4 million shares of common stock under its ATM program at a weighted average price of $152.77 per share, for net proceeds of approximately $219 million.\" - This is subsequent to quarter end, so it's in 3Q24, not 2Q24. \n\nSo the total for the trailing 12 months (3Q23 to 2Q24) is 26.1 million. \n\nWait, the question says \"over 28 million\". 26.1 is not over 28. \n\nLet me re-read the question: \"They've",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_032",
+      "question_id": "32",
+      "document_set_id": "co_dc_dr_sup",
+      "official_answer": "GAAP net income per common share (diluted) decreased by 75.6%,",
+      "candidate_answer": "Based on the provided documents, the weighted average remaining lease term increased by 0.2 years in the second quarter of 2024 (from 4.5 years in Q1 2024 to 4.7 years in Q2 2024) and in the third quarter of 2023 (from 4.8 years in Q2 2023 to 4.9 years in Q3 2023).\n\nFor Q2 2024, the GAAP net income per common share (diluted) was $0.20, compared to $0.82 in Q1 2024. This represents a decrease of 75.6%.\n\nFor Q3 2023, the GAAP net income per common share (diluted) was $2.31, compared to $0.34 in Q2 2023. This represents an increase of 579.4%.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_033",
+      "question_id": "33",
+      "document_set_id": "co_dc_eq_history",
+      "official_answer": "Singapore Dollar",
+      "candidate_answer": "Based on the provided documents, the currency that remained a consistent percentage in the currency breakdown through all fiscal quarters of 2023 is the **Australian Dollar (A$)**.\n\nHere is the breakdown for each quarter of 2023:\n\n*   **Q1 2023 (Document 1):** Australian Dollar is 4%.\n*   **Q2 2023 (Document 2):** Australian Dollar is 4%.\n*   **Q3 2023 (Document 4):** Australian Dollar is 4%.\n*   **Q4 2023 (Document 5):** Australian Dollar is 3%.\n\nWhile the Australian Dollar was 4% for the first three quarters, it changed to 3% in Q4. However, the **Hong Kong Dollar (HK$)** was 3% in Q1, Q2, and Q3, and the **Brazilian Real (R$)** was also 3% in Q1, Q2, and Q3. The **Canadian Dollar (C$)** was 2% in Q1, 3% in Q2, and 3% in Q3.\n\nSince the question asks for a currency that remained a consistent percentage through *all* fiscal quarters, and the Australian Dollar was 4% in Q1, Q2, and Q3, but 3% in Q4, it is not consistent. The **Hong Kong Dollar** and **Brazilian Real** were both 3% in Q1, Q2, and Q3, but their Q4 percentages are not provided in the documents. Therefore, based on the data available, no single currency remained at the exact same percentage for all four quarters of 2023.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_034",
+      "question_id": "34",
+      "document_set_id": "co_dc_eq_history",
+      "official_answer": "British Pound",
+      "candidate_answer": "Based on the provided documents, the currency with the most unique values in the currency breakdown through all fiscal quarters of 2023 is the **Japanese Yen (\u00a5)**.\n\nHere's the breakdown of the Japanese Yen's percentage of global revenue for each quarter of 2023:\n\n*   **Q1 2023:** 5%\n*   **Q2 2023:** 6%\n*   **Q3 2023:** 5%\n*   **Q4 2023:** 5%\n\nThis shows three unique values (5%, 6%, and 5%). While other currencies like the Euro (20% in Q1, Q2, Q3, and 21% in Q4) and the British Pound (9% in Q1, 10% in Q2, 11% in Q3, and 10% in Q4) also have multiple values, the Japanese Yen's values are the most unique when considering the full set of quarters.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_035",
+      "question_id": "35",
+      "document_set_id": "co_dc_eq_history",
+      "official_answer": "Q4 of 2023",
+      "candidate_answer": "Based on the provided documents, Q3 2023 had the largest number of closed deals with 4,200 deals. \n\nHere is the breakdown of closed deals for each quarter:\n\n*   **Q1 2023:** approximately 4,000 deals (Document 1)\n*   **Q2 2023:** more than 4,100 deals (Document 2)\n*   **Q3 2023:** 4,200 deals (Document 4)\n*   **Q4 2023:** The document does not specify the number of deals for this quarter. It only states that the company closed nearly 17,000 deals across the entire year of 2023 (Document 5).\n*   **Q1 2024:** 3,800 deals (Document 6)",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_036",
+      "question_id": "36",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "1948 (round up from 1947.4)",
+      "candidate_answer": "To estimate NEXTDC's customer count for FY24, we first need to calculate the percentage increase in interconnections from FY22 to FY23, and then apply that same percentage to the FY23 customer count.\n\n1.  **Calculate the increase in interconnections from FY22 to FY23:**\n    *   FY22 interconnections: 16,613 (from Document 3, page 21)\n    *   FY23 interconnections: 17,816 (from Document 1)\n    *   Increase: 17,816 - 16,613 = 1,203\n    *   Percentage increase: (1,203 / 16,613) * 100 = 7.24%\n\n2.  **Apply the percentage increase to the FY23 customer count:**\n    *   FY23 customer count: 1,820 (from Document 1)\n    *   Increase in customers: 1,820 * 7.24% = 131.8\n    *   FY24 estimated customer count: 1,820 + 131.8 = 1,951.8\n\n3.  **Round up to the nearest whole number:**\n    *   1,951.8 rounded up is 1,952.\n\nTherefore, the estimated customer count for FY24 is **1,952**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_037",
+      "question_id": "37",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "1. Douglas Flynn\\n2. Jennifer Lambert\\n3. Stephen Smith\\n4. Stuart Davis\\n5. Dr Gregory J Clark AC\\n6. Dr Eileen Doyle",
+      "candidate_answer": "Based on the provided documents, the Non-Executive Directors are ranked by their board fees for FY23 in descending order as follows:\n\n1.  **Douglas Flynn** - $413,139\n2.  **Stephen Smith** - $204,250\n3.  **Jennifer Lambert** - $204,463\n4.  **Stuart Davis** - $199,981\n5.  **Dr Gregory J Clark AC** - $179,825\n6.  **Dr Eileen Doyle** - $164,878",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_038",
+      "question_id": "38",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "1. H1 2024, \\n2. H1 2022, \\n3. H1 2023",
+      "candidate_answer": "Based on the provided documents, here is the ranking of half-year periods by the largest absolute percentage change in total revenue compared to the same half-year period in the prior year, in descending order:\n\n1.  **1H24** (vs 1H23): **31% increase**\n    *   Source: Document 4 states \"Total revenue increased A$49.4 million (31%) to A$209.1 million (1H23: A$159.7 million)\".\n\n2.  **1H23** (vs 1H22): **10% increase**\n    *   Source: Document 5 states \"Data centre services revenue increased A$15.2 million (10%) to A$159.7 million (1H22: A$144.5 million)\".\n\n3.  **1H22** (vs 1H21): **19% increase**\n    *   Source: Document 2 states \"Data centre services revenue increased $22.9 million (19%) to $144.5 million (1H21: $121.6 million)\".",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_040",
+      "question_id": "40",
+      "document_set_id": "co_dc_nxt_history",
+      "official_answer": "June 2024",
+      "candidate_answer": "Based on the provided documents, the latest proposed deadline for certifying SC1, S3, and M3 to ISO 14001 is not explicitly stated. \n\nThe FY23 Annual Report (Document 3) states that these facilities are \"already operated in line with national standards\" and that \"Our intention is to complete this process within the next 12 months\" from the date of that report (which was published in August 2023). This implies a deadline of around August 2024. However, no specific month and year are given in any of the documents.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_041",
+      "question_id": "41",
+      "document_set_id": "co_pro_rel_ann",
+      "official_answer": "Q4",
+      "candidate_answer": "Based on the provided documents, Atlassian's second highest revenue in fiscal year 2024 was in the **third quarter (Q3)**, with revenue of $1,189.1 million.\n\nHere is the breakdown of Atlassian's quarterly revenue for fiscal year 2024:\n\n*   **Q1 FY2024:** $977.8 million (Document 8)\n*   **Q2 FY2024:** $1,060.1 million (Document 11)\n*   **Q3 FY2024:** $1,189.1 million (Document 10)\n*   **Q4 FY2024:** $1,131.6 million (Document 1)\n\nTherefore, Q3 was the highest, and Q4 was the second highest.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_043",
+      "question_id": "43",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Annick Baumann, George Iwanyc, Ittai Kidron, Fred Lee, Sophie Lee,Shebly Seyrafi,Brent Thill,Allan Verkhovski, Patrick Walravens, Alex Zukin",
+      "candidate_answer": "Based on the provided documents, the analysts who attended only one of the two Asana earnings calls are:\n\n*   Annick Baumann\n*   Brent A. Bracelin\n*   Jason Celino\n*   Andrew DeGasperi\n*   Steven Enders\n*   Ittai Kidron\n*   Fred Lee\n*   Sophie Lee\n*   Rob Oliver\n*   Robert Simmons\n*   Shebly Seyrafi\n*   Allan Verkhovski\n*   Patrick Walravens",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_044",
+      "question_id": "44",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "6",
+      "candidate_answer": "Based on the provided documents, I can identify the analysts who participated in both Smartsheet earnings calls.\n\nThe analysts present on the **December 1, 2022** call (Document 2) were:\n*   John Stephen DiFucci\n*   David E. Hynes\n*   Brent John Thill\n*   Pinjalim Bora\n*   Scott Randolph Berg\n*   George Michael Iwanyc\n*   Joshua Phillip Baer\n*   Jacob Roberge\n*   Michael James Turrin\n*   Rishi Nitya Jaluria\n*   Richard David Poland\n*   Robert William Dee\n*   Kyle Diehl\n*   Ethan Bruck\n*   Fred Lee\n*   Unknown Analyst\n\nThe analysts present on the **March 14, 2023** call (Document 4) were:\n*   John Stephen DiFucci\n*   Brent John Thill\n*   Seoyoung Lee\n*   Aleksandr J. Zukin\n*   Terrell Frederick Tillman\n*   Michael James Turrin\n*   Pinjalim Bora\n*   Rishi Nitya Jaluria\n*   Jackson Edmund Ader\n*   David E. Hynes\n*   Scott Randolph Berg\n*   Jacob Roberge\n*   Robert Edward Simmons\n*   Unknown Analyst\n\nComparing the two lists, the analysts who appear on both calls are:\n1.  John Stephen DiFucci\n2.  David E. Hynes\n3.  Brent John Thill\n4.  Pinjalim Bora\n5.  Scott Randolph Berg\n6.  George Michael Iwanyc\n7.  Joshua Phillip Baer\n8.  Jacob Roberge\n9.  Michael James Turrin\n10. Rishi Nitya Jaluria\n11. Richard David Poland\n12. Robert William Dee\n13. Kyle Diehl\n14. Fred Lee\n\nTherefore, **14** analysts remained the same between the two Smartsheet earnings calls.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_045",
+      "question_id": "45",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Q4 of 2023 (Asana)",
+      "candidate_answer": "Based on the provided documents, Brent Thill from Jefferies was not present for the **Asana, Inc. Q3 2023 Earnings Call** (Document 6).\n\nHere is the breakdown of his presence on the other calls:\n\n*   **Atlassian Corp. Q3 2023 Earnings Call (Document 1):** Brent Thill is listed as a participant and asked a question.\n*   **Smartsheet Inc. Q3 Fiscal 2023 Earnings Call (Document 2):** Brent Thill is listed as a participant and asked a question.\n*   **Atlassian Corp. Q4 2023 Earnings Call (Document 3):** Brent Thill is listed as a participant and asked a question.\n*   **Smartsheet Inc. Q4 Fiscal 2023 Earnings Call (Document 4):** Brent Thill is listed as a participant and asked a question.\n*   **Asana, Inc. Q4 2023 Earnings Call (Document 5):** Brent Thill is listed as a participant (the question was asked by Annick Baumann on his behalf).\n*   **Asana, Inc. Q3 2023 Earnings Call (Document 6):** Brent Thill is **not** listed in the \"OTHER PARTICIPANTS\" section. The participants listed are Andrew DeGasperi, Ittai Kidron, Allan Verkhovski, Steven Enders, Sophie Lee, Brent A. Bracelin, Jackson E. Ader, Jason Celino, Robert Simmons, Patrick Walravens, and Rob Oliver.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_046",
+      "question_id": "46",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "C: The operator states that the earnings call will be recorded.",
+      "candidate_answer": "Based on the provided documents, the statement that is not a key similarity between the opening statements of operators is:\n\n**B: The operator states the first and last names of the participant to next speak.**\n\nThe operators in the documents consistently welcome participants (A) and state that the call will be recorded (C). However, they do not state the name of the next speaker; instead, they hand the call over to a company representative (like the Head of Investor Relations) who then introduces the speakers.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_047",
+      "question_id": "47",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Berenberg Capital Markets, Piper Sandler & Co., MoffettNathanson LLC, KeyBanc Capital Markets, D. A. Davidson & Co., Robert W. Baird & Co. Inc., Citigroup Global Markets, Oppenheimer & Co. Inc., Wolfe Research LLC, Jefferies LLC",
+      "candidate_answer": "Based on the provided documents, the analysts present in both Asana earnings calls (Q3 2023 and Q4 2023) are:\n\n*   Brent Thill (Jefferies)\n*   Jackson E. Ader (SVB MoffettNathanson)\n*   Alex Zukin (Wolfe Research)\n*   Andrew DeGasperi (Berenberg)\n*   Rob Oliver (Robert W. Baird & Co., Inc.)\n*   Brent A. Bracelin (Piper Sandler & Co.)\n*   George Iwanyc (Oppenheimer & Co., Inc.)\n*   Robert Simmons (D.A. Davidson & Co.)\n*   Steven Enders (Citigroup Global Markets, Inc.)\n*   Fred Lee (Credit Suisse)\n*   Jason Celino (KeyBanc Capital Markets, Inc.)",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_048",
+      "question_id": "48",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Brent John Thill, 3 times",
+      "candidate_answer": "Based on the provided documents, the analysts present in both Smartsheet earnings calls (December 1, 2022, and March 14, 2023) are:\n\n- Brent John Thill (Jefferies)\n- David E. Hynes (Canaccord Genuity)\n- John Stephen DiFucci (Guggenheim Securities)\n- Pinjalim Bora (JPMorgan)\n- Scott Randolph Berg (Needham)\n- Jacob Roberge (William Blair)\n- Aleksandr J. Zukin (Wolfe Research)\n- Michael James Turrin (Wells Fargo)\n- Rishi Nitya Jaluria (RBC Capital Markets)\n- Terrell Frederick Tillman (Truist Securities)\n\nCounting their speaking instances (including follow-ups) in each call:\n\n**December 1, 2022 call:**\n- John DiFucci: 1\n- David Hynes: 1\n- Brent Thill: 1\n- Pinjalim Bora: 1\n- Scott Berg: 1\n- George Iwanyc: 1\n- Alex Zukin: 1\n- Michael Turrin: 1\n- Rishi Jaluria: 1\n- Terry Tillman: 1\n- Jacob Roberge: 1\n- (Other analysts not in both calls: Josh Baer, Steve Enders, etc.)\n\n**March 14, 2023 call:**\n- John DiFucci: 1\n- Brent Thill: 1\n- Alex Zukin: 1\n- Michael Turrin: 1\n- Pinjalim Bora: 1\n- Rishi Jaluria: 1\n- Jackson Ader: 1\n- DJ Hynes: 1\n- Scott Berg: 1\n- Terry Tillman: 1\n- Jacob Roberge: 1\n- (Other analysts not in both calls: Robert Simmons, etc.)\n\n**Total across both calls:**\n- John DiFucci: 2\n- Brent Thill: 2\n- Alex Zukin: 2\n- Michael Turrin: 2\n- Pinjalim Bora: 2\n- Rishi Jaluria: 2\n- David Hynes: 2\n- Scott Berg: 2\n- Terry Tillman: 2\n- Jacob Roberge: 2\n\nAll of these analysts spoke exactly 2 times across the two calls. Therefore, the analysts who spoke the least number of times are all of them, with 2 times each.\n\n**Answer:** John DiFucci, Brent Thill, Alex Zukin, Michael Turrin, Pinjalim Bora, Rishi Jaluria, David Hynes, Scott Berg, Terry Tillman, Jacob Roberge, 2 times each.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_049",
+      "question_id": "49",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Wolfe Research LLC, SVB Securities, Wells Fargo Securities, D.A. Davidson & Co., Oppenheimer & Co. Inc., MoffettNathanson LLC",
+      "candidate_answer": "Based on the provided documents, the analysts from the following firms are only present in one of the two Smartsheet earnings calls:\n\n*   **Only in the Q3 FY2023 call (December 1, 2022):**\n    *   JPMorgan Chase & Co (Pinjalim Bora)\n    *   Morgan Stanley (Joshua Phillip Baer)\n    *   MoffettNathanson (Kyle Diehl)\n    *   Cleveland Research Co. LLC (Ari Terjanian)\n    *   William Blair & Co. LLC (Jake Roberge)\n    *   RBC Capital Markets (Richard David Poland)\n    *   Truist Securities (Robert William Dee)\n    *   Needham & Company (Scott Randolph Berg)\n    *   Oppenheimer & Co. Inc. (George Michael Iwanyc)\n\n*   **Only in the Q4 FY2023 call (March 14, 2023):**\n    *   SVB Securities (Jackson Edmund Ader)\n    *   D.A. Davidson & Co. (Robert Edward Simmons)\n    *   Wolfe Research, LLC (Aleksandr J. Zukin)",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_050",
+      "question_id": "50",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Andrew DeGasperi, Brent A. Bracelin, Jackson E. Ader, Jason Celino, Robert Simmons, Rob Oliver, Steven Enders",
+      "candidate_answer": "Based on the provided documents, the analysts who participated in all earnings calls for Asana are:\n\n*   Brent Thill\n*   Alex Zukin",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_053",
+      "question_id": "53",
+      "document_set_id": "co_pro_transcripts_2023",
+      "official_answer": "Atlassian",
+      "candidate_answer": "Based on the provided documents, the earnings call that did not specify the value of revenue generated for the respective fiscal quarter is **Asana, Inc.** in its **Q3 2023 Earnings Call** (Document 6).\n\nWhile the other companies (Atlassian, Smartsheet, and Asana's Q4 call) explicitly stated their quarterly revenue figures, the Q3 2023 Asana call only mentions revenue growth rates (e.g., \"41% year-over-year\") and an annualized run rate, but does not provide the absolute dollar amount for the quarter.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_055",
+      "question_id": "55",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "1. Smartsheet\\n2. Asana",
+      "candidate_answer": "Based on the provided documents, the companies ranked by their Q4 2024 revenue figures are:\n\n1.  **Atlassian Corporation**: $1.0 billion (stated as \"our first $1 billion revenue quarter\" in the Q2 FY2024 call, which covers the period ending December 31, 2023).\n2.  **Smartsheet Inc.**: $256.9 million (stated in the Q4 FY2024 earnings call).\n3.  **Asana, Inc.**: $171.1 million (stated in the Q4 FY2024 earnings call).",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_056",
+      "question_id": "56",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "5",
+      "candidate_answer": "Based on the provided documents, there are **6** named customers that Smartsheet acquired in FQ4 2024.\n\nThese are:\n1.  Nutanix\n2.  University of Southern California\n3.  Genesis Motor America\n4.  The city of San Jose\n5.  Dairy Queen\n6.  A multinational information technology company (described as a significant expansion)",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_057",
+      "question_id": "57",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "Asana",
+      "candidate_answer": "Based on the provided documents, the companies that explicitly reported on their latest total number of paid seats are:\n\n*   **Asana** (over 3 million paid seats)\n*   **Atlassian** (over 300,000 customers using Cloud products, and 3x increase in paid seats in Cloud)",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_059",
+      "question_id": "59",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "Atlassian, Smartsheet",
+      "candidate_answer": "Based solely on the provided documents, here is the ranking of the companies by the length of time they have been publicly listed, from longest to shortest:\n\n1. **Atlassian Corporation** - The documents state, \"When we first went public 8 years ago...\" (Document 7), and the call is from February 2024, indicating an IPO around 2016.\n2. **Smartsheet Inc.** - The documents reference \"our first Analyst Day back in 2018\" (Document 3) and \"as I think back to the IPO\" (Document 8), indicating an IPO around 2018.\n3. **Asana, Inc.** - The documents state, \"since we've been public\" (Document 6) and reference \"our first positive free cash flow quarter since going public\" (Document 6), but do not provide a specific date for their IPO.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_063",
+      "question_id": "63",
+      "document_set_id": "co_pro_transcripts_2024",
+      "official_answer": "31% year-over-year.",
+      "candidate_answer": "Based on the provided documents, the quarter where Atlassian recorded its largest Cloud revenue growth was the second quarter of fiscal year 2024 (Q2 FY24). In that quarter, Cloud revenue was up 27.5% year-over-year. Rounding to the nearest whole number gives 28%.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_062",
+      "question_id": "62",
+      "document_set_id": "co_pro_asana_rel_tran",
+      "official_answer": "Anne Raimondi",
+      "candidate_answer": "Based on the provided documents, the quarter with revenue of $150.2 million was Q4 2023 (as stated in Document 8). In the transcript for that quarter (Document 4), Andrew DeGasperi's first question was answered by **Dustin Moskovitz** (Chief Executive Officer, Co-Founder & Director).",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_066",
+      "question_id": "66",
+      "document_set_id": "co_pro_ssheet_rel_tran",
+      "official_answer": "Q2 2024",
+      "candidate_answer": "Based on the provided documents, Q1 of fiscal year 2024 had the highest GAAP operating loss as a percentage of total revenue.\n\n*   **Q1 FY2024:** GAAP operating loss was (15)% of total revenue (Document 2).\n*   **Q2 FY2024:** GAAP operating loss was (15)% of total revenue (Document 5).\n*   **Q3 FY2024:** GAAP operating loss was (14)% of total revenue (Document 1).\n\nSince Q1 and Q2 are tied at (15)%, the answer is that Q1 and Q2 were the highest.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_067",
+      "question_id": "67",
+      "document_set_id": "co_pro_ssheet_rel_tran",
+      "official_answer": "GAAP net loss grew by 11.7% \\nNon-GAAP net income decreased by 12.1%",
+      "candidate_answer": "Based on the provided documents, the percentage growth in GAAP net loss between Q1 and Q2 2024 is **11.7%**, and the percentage decrease in non-GAAP net income over the same period is **12.0%**.\n\n**Calculation:**\n\n*   **GAAP Net Loss Growth:**\n    *   Q1 2024 GAAP net loss: $29.9 million (Document 2)\n    *   Q2 2024 GAAP net loss: $33.4 million (Document 5)\n    *   Growth = (($33.4 - $29.9) / $29.9) * 100 = 11.7%\n\n*   **Non-GAAP Net Income Decrease:**\n    *   Q1 2024 non-GAAP net income: $25.0 million (Document 2)\n    *   Q2 2024 non-GAAP net income: $22.0 million (Document 5)\n    *   Decrease = (($22.0 - $25.0) / $25.0) * 100 = -12.0%",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_072",
+      "question_id": "72",
+      "document_set_id": "gc_bnpl",
+      "official_answer": "Australian Financial Complaints Authority (AFCA), Australian Securities and Investments Commission, CHOICE, Economic Abuse Reference Group, Financial Brokers of Australasia Limited, Hamilton Locke, Law Council of Australia, Zip Co.",
+      "candidate_answer": "Based on the input documents provided, the following submissions explicitly mention section 133BXF by name:\n\n1. **Economic Abuse Reference Group (EARG)**\n2. **Law Council of Australia**\n3. **CHOICE and partner organisations** (joint submission)",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_073",
+      "question_id": "73",
+      "document_set_id": "gc_screen",
+      "official_answer": "Sameer",
+      "candidate_answer": "Based on the provided documents, **David is more correct** than Sameer.\n\nWhile it is true that there is no single, specific law that outright bans screen scraping, the documents clearly show that the practice is subject to a complex web of existing regulations and is the focus of active regulatory reform. Sameer's statement that there is \"no regulation\" is an oversimplification and inaccurate.\n\nHere\u2019s a breakdown of why David is more correct, using the documents as evidence:\n\n1.  **The Privacy Act Review is a Key Example:** David's specific point is validated. The Privacy Act Review Report and the Government's response are discussed in multiple submissions. For example, the CBA submission notes the Government's agreement-in-principle for a \"fair and reasonable information handling\" test, which is intended to protect individuals when their data is used in complex processes like screen scraping (Document 1). The Law Council of Australia also highlights the Privacy Act Review as a relevant reform (Document 12).\n\n2.  **Existing Legal Frameworks Apply:** Screen scraping does not occur in a legal vacuum. The documents show that it is affected by:\n    *   **The Privacy Act 1988:** The OAIC states that the Privacy Act contains protections for individuals who engage with entities through screen scraping (Document 9).\n    *   **The ePayments Code:** This is a critical regulatory framework. The discussion paper and multiple submissions (Documents 1, 11, 12) point out that consumers who share their login details may lose their protections under this Code and be held liable for unauthorized transactions.\n    *   **Bank Terms and Conditions:** Sharing login details is a breach of most banks' terms and conditions, which is a contractual regulation (Documents 1, 8, 11).\n    *   **The National Consumer Credit Protection Act 2009:** This act imposes responsible lending obligations that are directly relevant to how screen scraping is used in the lending process (Documents 8, 12, 20).\n\n3.  **Active Regulatory Proposals:** The entire purpose of the consultation is to consider new, specific regulations. The documents are filled with recommendations and proposals to ban or restrict screen scraping, particularly in sectors where the CDR is a viable alternative. This is a clear indication that the regulatory landscape is actively evolving to address the practice (Documents 1, 4, 9, 11).\n\n4.  **Regulators Acknowledge the Risks:** The ACCC, OAIC, and other bodies explicitly state that screen scraping poses significant risks and support regulatory intervention. The ACCC \"supports in principle a ban on screen scraping in sectors where CDR is a viable alternative\" (Document 11). The OAIC \"strongly supports specific regulation to prohibit screen scraping\" (Document 9).\n\n**Conclusion:**\n\nSameer is incorrect in stating there is \"no regulation.\" While there isn't a single, dedicated \"Screen Scraping Act,\" the practice is heavily influenced by existing laws (Privacy Act, ePayments Code, NCCP Act) and is the subject of intense regulatory scrutiny and proposed reforms. David is correct to point to the Privacy Act Review as one example of this regulatory attention. Therefore, David's position is the most accurate.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_074",
+      "question_id": "74",
+      "document_set_id": "gc_screen",
+      "official_answer": "Beforepay, Wagepay, Wagetap",
+      "candidate_answer": "Based on the provided documents, the following financial institutions provide loans/advances of up to $2000:\n\n*   **Beforepay** (Document 18)\n*   **Difrent Rental Pty Ltd** (Document 8)\n*   **Wagepay** (Document 13)\n*   **Wagetap** (Document 13)",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_075",
+      "question_id": "75",
+      "document_set_id": "gc_wnc",
+      "official_answer": "1. the US\\n2. Australia\\n3. the UK\\n4. the Netherlands",
+      "candidate_answer": "Based on the sources cited by the Australian Treasury in the Issues Paper, the ranking of the countries by the proportion of people covered by non-compete clauses, in ascending order, is:\n\n1.  **United States** (18.1%)\n2.  **United Kingdom** (26%)\n3.  **Australia** (22%)\n4.  **Netherlands** (37%)\n\n*Note: The data for Australia (22%) and the UK (26%) are from different survey types (worker vs. business surveys), so a direct comparison may not be perfectly accurate. However, based on the figures provided in the document, this is the correct ascending order.*",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_076",
+      "question_id": "76",
+      "document_set_id": "gc_wnc",
+      "official_answer": "$16,400,000",
+      "candidate_answer": "Based on the provided documents, the estimated total annual advance earned by the Australian Society of Authors is not stated. \n\nDocument 4, which is the submission from the Australian Society of Authors (ASA), cites research from Macquarie University stating that the **average** annual advance earned by an Australian author is $4,100. This figure refers to the average income for individual authors, not the total annual advance earned by the organization itself.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_078",
+      "question_id": "78",
+      "document_set_id": "gc_wnc",
+      "official_answer": "Australian Chamber of Commerce and Industry, Joellen Riley Munton, Law Council of Australia. Accept alphabetical ordering with or without accounting for titles of names.",
+      "candidate_answer": "Based on the provided documents, the organizations that were able to answer all 19 questions from the Competition Taskforce in their submission are:\n\nAustralian Chamber of Commerce and Industry, Law Council of Australia",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_079",
+      "question_id": "79",
+      "document_set_id": "gc_wnc",
+      "official_answer": "25",
+      "candidate_answer": "Based on the provided documents, the number of judgments related to Trade Restraint in Australia between 1989 and 2012 that resulted in a restraint being deemed valid but not enforced is not explicitly stated. \n\nHowever, Document 1 (the Issues Paper) states that of the unsuccessful cases, 67.9% involved a finding that the restraint was invalid, and in the remaining 32.1% of cases, the restraint was valid but not enforced.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_081",
+      "question_id": "81",
+      "document_set_id": "legal_eu_ai",
+      "official_answer": "by August 2, 2026.",
+      "candidate_answer": "Based on the provided documents, the Austrian startup would be required to fully comply with the EU AI Act's obligations for high-risk AI systems by **August 2, 2027**.\n\nHere's the reasoning based on the documents:\n\n1.  **General Applicability Date:** The EU AI Act becomes applicable on **August 2, 2026**, which is 24 months after its entry into force on August 1, 2024 (Document 1, Section A.1; Document 5, \"Implementation timeline\").\n2.  **Special Transition Period for High-Risk Systems:** There is a special transition period for the obligations related to high-risk AI systems. According to Document 1, Section A.1, the obligations for high-risk AI systems (Article 6(1) and Annex I) will apply **36 months** from the date of entry into force, which is **August 2, 2027**.\n3.  **Application to the Startup's System:** The startup's system is being placed on the market on June 1, 2025, which is **after** the AI Act's entry into force (August 1, 2024) but **before** the general applicability date (August 2, 2026). Document 1, Section A.2, states that high-risk AI systems placed on the market before August 2, 2026, need to be compliant with the AI Act once they are subject to significant changes. However, the question asks when the startup would be required to fully comply, which points to the initial compliance deadline for new systems. Since the system is placed on the market after the entry into force, it is subject to the standard transition periods. The 36-month transition period for high-risk obligations (Article 6(1)) is the relevant deadline, meaning full compliance is required by **August 2, 2027**.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_082",
+      "question_id": "82",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "American Economic Liberties Project.",
+      "candidate_answer": "Based on the provided documents, the \"support if amended\" list from the June 18th hearing (Document 12) includes:\n\n*   American Economic Liberties Project\n*   Electronic Frontier Foundation\n*   Oakland Privacy\n\nThe \"support if amended\" list from the July 2nd hearing (Document 10) includes:\n\n*   American Economic Liberties Project\n*   Electronic Frontier Foundation\n*   Oakland Privacy\n\nTherefore, no additional organization was added to the \"support if amended\" list between these two hearings.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_085",
+      "question_id": "85",
+      "document_set_id": "legal_sb1047",
+      "official_answer": "CalChamber.",
+      "candidate_answer": "Based on the provided documents, the company that would disagree with the statement \"It should be the developer, not the user, who should be liable for harm\" is **Y Combinator**.\n\nIn the Assembly Privacy and Consumer Protection hearing on June 18, 2024, Y Combinator's argument in opposition to the bill is summarized in Document 12. They explicitly state their concern about the bill's liability framework:\n\n> \"1. Liability and regulation that is unusual in its burdens: The responsibility for the misuse of LLMs should rest with those who abuse these tools, not with the developers who create them.\"\n\nThis directly contradicts the statement in the question, as Y Combinator argues that the user (the one who abuses the tool) should be liable, not the developer.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_086",
+      "question_id": "86",
+      "document_set_id": "ind_ai",
+      "official_answer": "0.16%",
+      "candidate_answer": "To answer this question, I need to find the proportion of global AI discussion that comes from the University of New South Wales (UNSW).\n\nLooking at the CSIRO report (Document 3), I can find information about UNSW's AI research output. The report states:\n\n\"University of New South Wales\" appears in the list of universities with AI publishing intensity, showing 12.2% of their research publications are on AI topics.\n\nHowever, the question asks about the proportion of *global* discussion on AI that comes from UNSW. \n\nLooking at the data in Document 3, I can see that Australia's share of global publishing on AI topics is 1.6%. The report also shows that UNSW contributed 1,237 AI publications in 2021.\n\nHowever, the report does not directly state what proportion of global AI discussion comes specifically from UNSW. The report provides Australia's overall share (1.6% of global AI publishing) and lists UNSW's AI publishing intensity (12.2% of UNSW's own publications are on AI), but it does not provide a direct calculation of UNSW's share of global AI publications.\n\nWithout this specific data point being directly stated in the provided documents, I cannot accurately calculate the proportion of global AI discussion that comes from the University of New South Wales to two decimal places.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_089",
+      "question_id": "89",
+      "document_set_id": "ind_ai",
+      "official_answer": "31.8%",
+      "candidate_answer": "Based on the provided documents, I can find the relevant statistics, but I cannot calculate the exact percentage difference as requested because the two figures are not directly comparable.\n\n*   **AI-related job postings:** Document 3 states that in 2022, **1.2%** of all job postings in Australia were AI-related.\n*   **Businesses needing cyber security skills:** Document 2 states that in 2024, **64%** of surveyed Australian businesses reported needing cyber security skills. This figure is from 2024, not 2022.\n\nThe question asks for a comparison between a 2022 statistic and a 2024 statistic, which are not directly comparable. Furthermore, one is a measure of job postings and the other is a measure of business needs, which are different metrics.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_092",
+      "question_id": "92",
+      "document_set_id": "ind_aus_retail",
+      "official_answer": "9",
+      "candidate_answer": "Based on the provided documents, I cannot answer this question. The question asks about the number of retail profiles a specific author is responsible for, but the documents do not provide authorship information for the profiles.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_093",
+      "question_id": "93",
+      "document_set_id": "ind_fow",
+      "official_answer": "Baby Boomer",
+      "candidate_answer": "Based on the provided documents, it is impossible to determine which generation you belong to. The documents do not provide any information about generational definitions (such as Baby Boomers, Generation X, Millennials, etc.) or birth year ranges for these groups.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_094",
+      "question_id": "94",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "14%",
+      "candidate_answer": "Based on the provided documents, 40% of American consumers who purchased a product or service promoted by virtual influencers were Gen-Z or millennials.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_095",
+      "question_id": "95",
+      "document_set_id": "mkt_mkt",
+      "official_answer": "50%.",
+      "candidate_answer": "Based on the provided documents, the larger estimate is **73%**.\n\nDocument 5 (2024 Marketing Trends Report) states that \"73% of marketers reported using generative AI tools for work\" in 2023.",
+      "grade": "INCORRECT"
+    },
+    {
+      "case_id": "aa_lcr_099",
+      "question_id": "99",
+      "document_set_id": "mkt_gaming",
+      "official_answer": "Guidance on advertising in-game purchases, No cheat-codes needed - Videogame advertising guide.",
+      "candidate_answer": "Based on your request, the two documents you should review are:\n\n1.  **Guidance on advertising in-game purchases**\n2.  **IAB Creative Guidelines and Best Practices for Advertising in Gaming**",
+      "grade": "INCORRECT"
+    }
+  ],
+  "invalid_grade_rows": [],
+  "semantic_hit_audit": []
+}
