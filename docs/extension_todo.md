@@ -306,7 +306,7 @@ Run on the Jarvis login node, from the directory that holds `adarsh-rlms`.
 
 ## Open questions
 
-1. Whether to report the model-specific runs (MRCR at 262K, and MRCR in DeepSeek's 1M window) apart from the comparison.
+1. Whether to report the model-specific runs (MRCR at 262K, and MRCR in DeepSeek's 1M window) apart from the comparison. Closed 2026-12-06: neither was run, as the [plan](extension_plan_20261129.md#procedure) says, so there is nothing to report.
 2. DeepSeek's effort level, low or high, and its allowance, Qwen's 81,920 or its card's 384K, from its pilots ([DEEPSEEK.md](jarvis_suites/DEEPSEEK.md), step 3; see [Thinking budget](#thinking-budget-decided-2026-11-25)), by the rules in the [plan](extension_plan_20261129.md#deepseeks-effort-level-and-allowance). Decided 2026-11-30: high, at 81,920.
 3. Whether to report, beside MRCR's exact match, exact match that ignores quote style and spaces at line ends. When DeepSeek copies a turn it straightens curly quotes, which cost it 4 of the high pilot's 24 MRCR exact matches; it cost Qwen none of its 5,520 ([DEEPSEEK.md](jarvis_suites/DEEPSEEK.md), step 3). To decide before the runs, so that the plan names it. It was not decided before the runs, and the plan names exact match alone, so the measure can be reported only as exploratory. In the full runs it adds 47 exact matches across DeepSeek's 9 MRCR runs with thinking, 1 without thinking and none for Qwen ([DeepSeek: results](#deepseek-results-2026-12-05)).
 
