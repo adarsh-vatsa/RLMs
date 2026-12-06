@@ -384,6 +384,56 @@ def table9():
     write("table9.tex", header, [body])
 
 
+# The extension plan's ten primary comparisons: the recipe against middle truncation at every window all four
+# configurations ran, and against position on AA-LCR at 64K. Holm corrects within each configuration.
+EXTENSION_COMPARISONS = {
+    "AA-LCR": [("32K", "upgraded_32k", "middle_32k"), ("64K", "upgraded", "middle"),
+               ("80K", "upgraded_80k", "middle_80k"), ("64K, position", "upgraded", "position")],
+    "MRCR v2": [("32K", "upgraded_32k", "middle_32k"), ("64K", "upgraded_64k", "middle_64k"),
+                ("128K", "upgraded_128k", "middle_128k")],
+    "LongBench-v2": [("32K", "upgraded_32k", "middle_32k"), ("64K", "upgraded", "middle"),
+                     ("128K", "upgraded_128k", "middle_128k")],
+}
+# Each model's suites with thinking off and on.
+CONFIGURATIONS = {"Qwen3.6-35B-A3B": ("20261029", "20261130_think"),
+                  "DeepSeek-V4-Flash-0731": ("20261130_dsv4", "20261130_dsv4_think")}
+
+
+def table10():
+    """The extension's primary comparisons in each of the four configurations, bold where Holm's p is below 0.05.
+
+    The Holm p-values have no column of their own: with them, four configurations are wider than the page."""
+    keys = [(name, condition, baseline)
+            for name, rows in EXTENSION_COMPARISONS.items() for _, condition, baseline in rows]
+    columns = []
+    for suite in (suite for suites in CONFIGURATIONS.values() for suite in suites):
+        shown, p_values = {}, {}
+        for name, (_, intervals, _, _) in BENCHMARKS.items():
+            path = intervals.parents[1] / suite / intervals.name
+            shown |= {(name, row["condition"], row["baseline"]): row for row in read_markdown(path)}
+            p_values |= {(name, row["condition"], row["baseline"]): float(row["p"])
+                         for row in read_csv(path.with_suffix(".csv"))}
+        adjusted = holm([p_values[key] for key in keys])
+        columns.append({key: (shown[key], holm_p) for key, holm_p in zip(keys, adjusted)})
+    groups = []
+    for name, rows in EXTENSION_COMPARISONS.items():
+        groups.append([f"\\multicolumn{{5}}{{l}}{{\\emph{{{name}}}}}"])
+        for label, condition, baseline in rows:
+            cells = [label]
+            for column in columns:
+                d, holm_p = column[(name, condition, baseline)]
+                difference = signed(d["difference"])
+                if holm_p < 0.05:
+                    difference = f"\\textbf{{{difference}}}"
+                cells.append(f"{difference} [{signed(d['95% low'])}, {signed(d['95% high'])}]")
+            groups[-1].append(" & ".join(cells))
+    header = ("\\begin{tabular}{l llll}\n\\toprule\n"
+              + "".join(f" & \\multicolumn{{2}}{{c}}{{{model}}}" for model in CONFIGURATIONS)
+              + " \\\\\n\\cmidrule(lr){2-3} \\cmidrule(lr){4-5}\n"
+              + "Window" + " & Thinking off & Thinking on" * 2 + " \\\\\n\\midrule\n")
+    write("table10.tex", header, groups)
+
+
 if __name__ == "__main__":
     policy_table("table1.tex", TABLE1_GROUPS)
     table2()
@@ -394,3 +444,4 @@ if __name__ == "__main__":
     policy_table("table7.tex", TABLE7_GROUPS)
     table8()
     table9()
+    table10()
