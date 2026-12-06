@@ -2,7 +2,7 @@
 # requires-python = ">=3.13"
 # dependencies = ["matplotlib", "transformers", "jinja2"]
 # ///
-"""Draw the paper's figures into figure1.pdf to figure4.pdf: three from the suite results, and a diagram.
+"""Draw the paper's figures into figure1.pdf to figure5.pdf: four from the suite results, and a diagram.
 
 Run from anywhere: uv run aaai-2027/figures/figures.py
 Figure 3 rebuilds a truncated prompt with the served model's tokenizer, which it downloads if not cached.
@@ -275,6 +275,57 @@ def figure4():
     return fig
 
 
+# Each model's suites with thinking off and on, its colour and its marker; thinking on fills the marker.
+CONFIGURATIONS = [("Qwen3.6", ("20261029", "20261130_think"), "#2a78d6", "o"),
+                  ("DeepSeek-V4-Flash", ("20261130_dsv4", "20261130_dsv4_think"), "#c2185b", "s")]
+# The windows all four configurations run, with each window's condition suffix.
+LEAD_PANELS = [
+    ("AA-LCR", "aa_lcr/suites/{}/intervals-gpt-5.6-luna.csv", {32768: "_32k", 65536: "", 81920: "_80k"}),
+    ("MRCR v2", "mrcr_v2/suites/{}/intervals.csv", {32768: "_32k", 65536: "_64k", 131072: "_128k"}),
+    ("LongBench-v2", "longbench_v2/suites/{}/intervals.csv", {32768: "_32k", 65536: "", 131072: "_128k"}),
+]
+
+
+def configuration_style(color, marker, thinking):
+    return dict(color=color, ls="none", marker=marker, ms=3.6, mfc=color if thinking else "white", mec=color,
+                mew=0.8)
+
+
+def figure5():
+    """The recipe's lead over middle truncation at each window, for both models with thinking off and on."""
+    fig = Figure(figsize=(3.3, 2.05), layout="constrained")
+    axes = fig.subplots(1, len(LEAD_PANELS), sharey=True)
+    series = [(suite, color, marker, thinking) for _, suites, color, marker in CONFIGURATIONS
+              for thinking, suite in enumerate(suites)]
+    for ax, (title, path, suffixes) in zip(axes, LEAD_PANELS):
+        ax.axhline(0, color=INK, lw=0.6, zorder=1)
+        for index, (suite, color, marker, thinking) in enumerate(series):
+            rows = {(row["condition"], row["baseline"]): row for row in read_csv(SUITES / path.format(suite))}
+            for slot, suffix in enumerate(suffixes.values()):
+                row = rows[(f"upgraded{suffix}", f"middle{suffix}")]
+                difference, low, high = (100 * float(row[key]) for key in ("difference", "95% low", "95% high"))
+                ax.errorbar(slot + (index - 1.5) * 0.2, difference, yerr=[[difference - low], [high - difference]],
+                            elinewidth=0.7, capsize=0, zorder=3, clip_on=False,
+                            **configuration_style(color, marker, thinking))
+        ax.set_xticks(range(len(suffixes)), [WINDOW_LABELS[window] for window in suffixes])
+        ax.set_xlim(-0.5, len(suffixes) - 0.5)
+        ax.set_title(title, fontsize=8, pad=3)
+        ax.set_ylim(-10, 60)
+        ax.set_yticks(range(0, 61, 20))
+        ax.grid(axis="y", color=GRID, lw=0.5)
+        ax.set_axisbelow(True)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.spines[["left", "bottom"]].set_color(AXIS)
+        ax.tick_params(colors=MUTED, labelcolor=INK, labelsize=7, length=2.5, width=0.6)
+    axes[0].set_ylabel("Recipe $-$ middle truncation (points)", fontsize=7.5)
+    handles = [Line2D([], [], **configuration_style(color, marker, thinking))
+               for _, _, color, marker in CONFIGURATIONS for thinking in (0, 1)]
+    labels = [f"{model}, thinking {state}" for model, *_ in CONFIGURATIONS for state in ("off", "on")]
+    fig.legend(handles, labels, loc="outside upper center", ncol=2, frameon=False, fontsize=7,
+               handletextpad=0.3, columnspacing=1.2)
+    return fig
+
+
 if __name__ == "__main__":
     import matplotlib
 
@@ -287,3 +338,4 @@ if __name__ == "__main__":
     figure2().savefig(HERE / "figure2.pdf", metadata={"CreationDate": None})
     figure3().savefig(HERE / "figure3.pdf", metadata={"CreationDate": None})
     figure4().savefig(HERE / "figure4.pdf", metadata={"CreationDate": None})
+    figure5().savefig(HERE / "figure5.pdf", metadata={"CreationDate": None})

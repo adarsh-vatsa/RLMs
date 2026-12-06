@@ -434,6 +434,46 @@ def table10():
     write("table10.tex", header, groups)
 
 
+# The 29 conditions every configuration runs: policy, window and condition, by benchmark.
+EXTENSION_CONDITIONS = {
+    "AA-LCR": [("Full context", "262K", "full"), ("No context", "---", "no_context"),
+               ("Middle truncation", "32K", "middle_32k"), ("", "64K", "middle"), ("", "80K", "middle_80k"),
+               ("Fusion recipe", "32K", "upgraded_32k"), ("", "64K", "upgraded"), ("", "80K", "upgraded_80k"),
+               ("Position", "64K", "position"), ("Position recipe", "64K", "position_recipe"),
+               ("BM25 recipe", "64K", "bm25_recipe")],
+    "MRCR v2": [("Middle truncation", "32K", "middle_32k"), ("", "64K", "middle_64k"), ("", "128K", "middle_128k"),
+                ("Fusion recipe", "32K", "upgraded_32k"), ("", "64K", "upgraded_64k"), ("", "128K", "upgraded_128k"),
+                ("BM25 recipe", "128K", "bm25_recipe_128k"), ("Oracle", "64K", "oracle_64k"),
+                ("", "128K", "oracle_128k")],
+    "LongBench-v2": [("Full context", "262K", "full"), ("No context", "---", "no_context"),
+                     ("Middle truncation", "32K", "middle_32k"), ("", "64K", "middle"), ("", "128K", "middle_128k"),
+                     ("Fusion recipe", "32K", "upgraded_32k"), ("", "64K", "upgraded"), ("", "128K", "upgraded_128k"),
+                     ("BM25 recipe", "64K", "bm25_recipe")],
+}
+
+
+def table11():
+    """Scores of the 29 conditions in each of the four configurations."""
+    suites = [suite for suites in CONFIGURATIONS.values() for suite in suites]
+    groups = []
+    for name, rows in EXTENSION_CONDITIONS.items():
+        path = BENCHMARKS[name][0]
+        columns = [{row["condition"]: row for row in read_csv(path.parents[1] / suite / path.name)} for suite in suites]
+        groups.append([f"\\multicolumn{{6}}{{l}}{{\\emph{{{name}}}}}"])
+        for policy, window, condition in rows:
+            cells = [policy, window]
+            for column in columns:
+                correct, graded = counts(column[condition]["correct"])
+                cells.append(number(100 * correct / graded))
+            groups[-1].append(" & ".join(cells))
+    # Short model names keep the table to one column; the caption gives the full ones.
+    header = ("\\begin{tabular}{ll rrrr}\n\\toprule\n"
+              " & & \\multicolumn{2}{c}{Qwen3.6} & \\multicolumn{2}{c}{DeepSeek} \\\\\n"
+              "\\cmidrule(lr){3-4} \\cmidrule(lr){5-6}\n"
+              "Policy & Window & Off & On & Off & On \\\\\n\\midrule\n")
+    write("table11.tex", header, groups)
+
+
 if __name__ == "__main__":
     policy_table("table1.tex", TABLE1_GROUPS)
     table2()
@@ -445,3 +485,4 @@ if __name__ == "__main__":
     table8()
     table9()
     table10()
+    table11()
