@@ -10,9 +10,9 @@ submits an executor and a suite job, as for [Qwen with thinking](THINKING.md).
 - **The executor.** vLLM 0.26.0 from `$HOME/.venvs/adarsh-vllm-v4`, with the settings of
   the smoke test: tensor parallel 4 with expert parallel, an FP8 KV cache, the whole
   1,048,576-token window and one request at a time, on g213, where the weights are
-  cached, and for the full runs also on g211 (step 4). It compiles its kernels as it
-  starts, about 12 minutes, which needs the CUDA 13.0 toolkit and gcc 13 in the shell
-  that submits it.
+  cached, and for the full runs also on g212 (step 4). It compiles its kernels
+  as it starts, about 12 minutes, which needs the CUDA 13.0 toolkit and gcc 13 in the
+  shell that submits it.
 - **Token counting.** DeepSeek ships no chat template, so `execution.tokens.load_tokenizer`
   gives its tokenizer one that renders what vLLM renders with thinking off. It reproduces
   the smoke test's prompt counts (14, 26 and 269,018). Prompts are counted with thinking
@@ -253,20 +253,55 @@ Results, 2026-11-30. Reasoning tokens per answer, and generation seconds per que
   recur at high, which answered B and A after 31,537 and 38,795 tokens. No answer at high
   was empty or invalid.
 
-## 4. Full runs
+## 4. Full runs (done 2026-12-05)
 
-On two nodes, at the level and allowance chosen in step 3, in jobs that each finish well
-within the 24-hour limit and are queued together, so that each node goes from one job to
-the next without a resubmission. A job cut off at 24 hours restarts its unfinished run
+On g212 and g213, at the level and allowance chosen in step 3, in jobs that each finish
+well within the 24-hour limit and are queued together, so that each node goes from one job
+to the next without a resubmission. A job cut off at 24 hours restarts its unfinished run
 from the first question, and the node may go to another user while it waits. g213 runs
-AA-LCR and MRCR with thinking; g211 runs LongBench-v2 with thinking, then every run
-without thinking. Each benchmark's runs within a configuration thus share a node, as the
-[plan](../extension_plan_20261129.md#procedure) requires.
+MRCR with thinking, then every run without thinking; g212 runs LongBench-v2 with thinking,
+then AA-LCR with thinking. Each benchmark's runs within a configuration thus share a node,
+as the [plan](../extension_plan_20261129.md#procedure) requires.
 
 | Node | Jobs | Hours | With loops at Qwen's rate |
 |---|---|---|---|
-| g213 | AA-LCR with thinking in two jobs, then MRCR with thinking in two; 8 to 11 hours each | about 39 | about 48 |
-| g211 | LongBench-v2 with thinking in three jobs, then the runs without thinking in one; 11 to 15 hours each, after the first start's download | about 55 | about 62 |
+| g213 | MRCR with thinking in two jobs of 8 to 11 hours | about 21 | about 26 |
+| g213 | The runs without thinking in one job of about 12 hours | about 12 | about 12 |
+| g212 | LongBench-v2 with thinking in three jobs of about 14 hours | about 43 | about 50 |
+| g212 | AA-LCR with thinking in two jobs of 8 to 11 hours | about 18 | about 22 |
+
+The layout changed twice. As submitted on 30 November, AA-LCR and MRCR on g213 (executor
+and suite jobs 1306559 to 1306566) and LongBench-v2 on g211 (1306567 and 1306568), the
+runs would have ended around midday on 4 December. Step 3's times for a free node came
+from `sbatch --test-only`, which counts only the running jobs, not the waiting jobs that
+outrank ours. Another user's whole-node jobs did: one held g211 until 00:07 on 2 December,
+and the next was due on g213 at 09:21 on 1 December, for up to a day. g212 was due free at
+12:01 on 1 December, with nothing that outranked ours waiting for it. On 1 December, before
+any job had started, AA-LCR's two jobs and g211's job were cancelled and resubmitted,
+LongBench-v2 on g212 (1307602 and 1307603) and AA-LCR's first job on g211 (1307604 and
+1307605), where the runs without thinking were to follow; MRCR's two stayed queued on g213.
+
+MRCR ran on g213 from 13:10 on 2 December to 09:27 on 3 December, for 20.3 hours.
+LongBench-v2 ran on g212 from 09:43 on 1 December to 22:19 on 3 December, for 36.6 hours:
+another user held the node for a day between its second and third jobs. Each suite job
+started 3 to 62 minutes after its executor, waiting for a gpu-l40s node. Other users held
+g211 until 11:08 on 4 December, and AA-LCR's first job then stopped at its 200 GB check:
+g211's `/local` had 137 GB free. That day AA-LCR with thinking moved to g212 and the runs
+without thinking to g213, which hold the weights and had 522 and 500 GB free. Other users'
+2-GPU jobs held both nodes, and our executors need all four GPUs: g212 was due free at
+22:20 on 4 December and g213 at 07:42 on 5 December, with our jobs first among those
+waiting (priority 88,122; the next, 83,978). Queued first the other way round (1314759 to
+1314764), the jobs were swapped before starting, so that AA-LCR, the longer, gets the
+earlier node. AA-LCR's two jobs (1314770 to 1314773) and the runs without thinking
+(1314774 and 1314775) should end by about 21:00 on 5 December, if AA-LCR's second job gets
+g212 when its first ends.
+
+g213 came free about nine hours before its estimate, so both nodes started on the evening of
+4 December. AA-LCR with thinking ran on g212 from 22:45, when its executor was ready, to
+Luna's last grade at 15:29 on 5 December, with half an hour between its two jobs. The runs
+without thinking ran on g213 from 22:29 to 07:22 on 5 December. In the run minutes of the
+results tables, AA-LCR with thinking took 15.9 hours, MRCR 19.0 and LongBench-v2 34.6, and
+the runs without thinking 8.1, against about 18, 21, 43 and 12 in the table above.
 
 First check that no pilot setting is left in the shell; this should print nothing:
 
@@ -274,42 +309,51 @@ First check that no pilot setting is left in the shell; this should print nothin
 env | grep -E '^(MAX_ROWS|MRCR_ROWS_PER_SOURCE|AA_LCR_ONLY|MRCR_ONLY|LONGBENCH_ONLY|THINKING|THINKING_ALLOWANCE|REASONING_EFFORT)='
 ```
 
-Then submit g213's four jobs and g211's first; each waits for its node:
+Then queue g213's jobs, which take the node in turn:
 
 ```bash
 L="bash adarsh-rlms/jarvis/deepseek_runs.sh"
 T="THINKING=1 REASONING_EFFORT=high THINKING_ALLOWANCE=81920"
-env $T AA_LCR_ONLY=full,middle,upgraded,position,middle_32k,upgraded_32k,middle_80k,upgraded_80k $L 20261130_dsv4_think aa_lcr
-env $T AA_LCR_ONLY=position_recipe,bm25_recipe,no_context,middle_repeat2,middle_repeat3,upgraded_repeat2,upgraded_repeat3 $L 20261130_dsv4_think aa_lcr
 env $T MRCR_ONLY=middle_128k,upgraded_128k,oracle_128k,bm25_recipe_128k $L 20261130_dsv4_think mrcr
 env $T MRCR_ONLY=middle_64k,upgraded_64k,oracle_64k,middle_32k,upgraded_32k $L 20261130_dsv4_think mrcr
-env EXECUTOR_NODE=g211 EXECUTOR_MIN_LOCAL_FREE_GB=200 $T LONGBENCH_ONLY=full,middle,upgraded $L 20261130_dsv4_think longbench
+env EXECUTOR_NODE=g213 $L 20261130_dsv4 aa_lcr,mrcr,longbench
 ```
 
-g211's first job downloads the 167 GB of weights, which then stay on the node; its 200 GB
-check stops it if the node's disk is short. Once its log shows `[DEEPSEEK] Executor ready
-at`, queue the rest of g211, at any time in that job's 14 hours or so. In a new shell,
-load the toolchain and set `L` and `T` first.
+Then queue g212's first job. It downloads the 167 GB of weights, which then stay on the
+node; its 200 GB check stops it if the node's disk is short:
 
 ```bash
-env EXECUTOR_NODE=g211 $T LONGBENCH_ONLY=middle_128k,upgraded_128k,bm25_recipe $L 20261130_dsv4_think longbench
-env EXECUTOR_NODE=g211 $T LONGBENCH_ONLY=middle_32k,upgraded_32k,no_context $L 20261130_dsv4_think longbench
-env EXECUTOR_NODE=g211 $L 20261130_dsv4 aa_lcr,mrcr,longbench
+env EXECUTOR_NODE=g212 EXECUTOR_MIN_LOCAL_FREE_GB=200 $T LONGBENCH_ONLY=full,middle,upgraded $L 20261130_dsv4_think longbench
+```
+
+Once its executor is running, check that the node's four H200s are linked by NVLink, as
+g213's are (`NV6` between every pair; g212's were, on 1 December); over PCIe alone, tensor
+parallelism makes the runs slower than the hours above:
+
+```bash
+srun --jobid <executor job> --overlap nvidia-smi topo -m
+```
+
+Once its suite job log shows `[DEEPSEEK] Executor ready at`, queue the rest of g212, at any
+time while that job runs. In a new shell, load the toolchain
+([Before you start](#before-you-start)) and set `L` and `T` first:
+
+```bash
+env EXECUTOR_NODE=g212 $T LONGBENCH_ONLY=middle_128k,upgraded_128k,bm25_recipe $L 20261130_dsv4_think longbench
+env EXECUTOR_NODE=g212 $T LONGBENCH_ONLY=middle_32k,upgraded_32k,no_context $L 20261130_dsv4_think longbench
+env EXECUTOR_NODE=g212 $T AA_LCR_ONLY=full,middle,upgraded,position,middle_32k,upgraded_32k,middle_80k,upgraded_80k $L 20261130_dsv4_think aa_lcr
+env EXECUTOR_NODE=g212 $T AA_LCR_ONLY=position_recipe,bm25_recipe,no_context,middle_repeat2,middle_repeat3,upgraded_repeat2,upgraded_repeat3 $L 20261130_dsv4_think aa_lcr
 ```
 
 - AA-LCR is graded by the executor after each run and by Luna at the end of each job.
-  Each job then writes the results tables and intervals for the runs done so far, and a
-  node's last job for all of them.
+  Each job then writes the results tables and intervals for the runs done so far, so a
+  benchmark's last job covers all of them.
 - If a job fails or reaches 24 hours, wait until both of its jobs have ended, then submit
   the command its log prints after `Resume or repeat with:`, which keeps the job's runs
-  ([THINKING.md](THINKING.md), section 2). For g211's first job, leave out
+  ([THINKING.md](THINKING.md), section 2). For g212's first job, leave out
   `EXECUTOR_MIN_LOCAL_FREE_GB=200` once the weights are on the node. Finished runs and
   grades are skipped, and folders moved aside as `<folder>.incomplete-<time>` are deleted
   as described there, with the suite IDs above.
-- If the queued jobs do not work out, fall back to one job per node and configuration,
-  resubmitted the same way after each 24 hours: `env $T $L 20261130_dsv4_think aa_lcr,mrcr`
-  on g213, and on g211 `env EXECUTOR_NODE=g211 $T $L 20261130_dsv4_think longbench`, then
-  `env EXECUTOR_NODE=g211 $L 20261130_dsv4 aa_lcr,mrcr,longbench`.
 - Do not `git pull` while a suite job is running: each run reads the code as it starts.
 
 ## 5. After the runs
@@ -348,3 +392,48 @@ EOF
   without thinking. Any other count means thinking changed the prompts.
 - **Instruction as expected** should equal the number of answers.
 - **Past 81,920 and at the cap** give the allowance hits by policy for the paper.
+
+Results, 2026-12-05, on the suites as pushed in `2b037ef`, `295ca4e` and `cd102d5`;
+accuracy with thinking against without, and the plan's comparisons, are in
+[extension_todo.md](../extension_todo.md#deepseek-results-2026-12-05).
+
+- Every run answered all its questions, 4,569 in each configuration, with no failed or
+  retried requests; both graders graded every answer of the 30 AA-LCR runs, and no
+  `.incomplete-*` folder was left. Every run was served by vLLM 0.26.0 with the same
+  arguments, and each benchmark's runs within a configuration shared a node: with
+  thinking, AA-LCR and LongBench-v2 on g212 and MRCR on g213; without thinking, all three
+  on g213.
+- **Prompts** matched on every question of the 33 runs: `100 of 100` on AA-LCR, each
+  repeat against its own run without thinking, `120 of 120` on MRCR and `221 of 221` on
+  LongBench-v2. Without thinking, the server's prompts equal the counts on all 4,569
+  questions, and no answer has reasoning.
+- **Instruction as expected** on all 4,569 answers with thinking: each server prompt is 79
+  tokens longer than its count.
+- **Reasoning**, median per run: 1,062 to 4,336 tokens on AA-LCR (118 without context),
+  1,263 to 6,092 on MRCR and 1,264 to 4,539 on LongBench-v2 (3,475 without context). The
+  means run higher, up to 10,411 on LongBench-v2 `middle_32k`.
+- **Allowance hits**: no answer finished past 81,920. 16 of the 4,569 reached it: none on
+  AA-LCR, 7 on MRCR, all at 128K (`middle_128k` 3, `upgraded_128k` 2, `oracle_128k` 2),
+  and 9 on LongBench-v2 (`middle_32k` 3, `full` 2, `upgraded` 2, `middle` 1,
+  `upgraded_128k` 1). Unlike Qwen's, most were not loops. 7 were repeating a block
+  verbatim, from 3 to 333 times (a run of option letters, a JSON entry, lists of comments,
+  companies or the conversation's requests); 8 were still going through the input item by
+  item (labelling comments one at a time, a list of companies past its 5,000th entry, a
+  camera's features, the conversation's turns); and one MRCR answer was still weighing
+  which turn came third. Each cut-off answer is empty and scores zero; on LongBench-v2
+  each run's invalid answers are exactly its cut-off ones. The cut-off requests took 3.2
+  of the 67.0 hours of generation.
+- **Answers in the reasoning**: 11 other MRCR answers, in 6 runs and from 6 questions, are
+  empty although they stopped before the cap. The model wrote its reply without closing
+  its reasoning, so the server returned the reply as reasoning. Ten of the replies copy a
+  turn other than the target or give only the random prefix, and the eleventh repeats the
+  target without its last line, so none would be an exact match read from the reasoning.
+  As empty answers they score zero, as the plan's outcomes say. AA-LCR and LongBench-v2
+  have none.
+- **Repeats**: AA-LCR's repeats give the same answer, byte for byte, on 8 to 11 of 100
+  questions, with thinking and without, so greedy decoding does not repeat, as in the
+  smoke test.
+- **Without thinking**, 15 AA-LCR answers in 8 runs, none under full context, reached the
+  4,096-token reserve while working through the problem in the answer; Luna graded 10 of
+  them incorrect. No other answer without thinking reached its limit, and LongBench-v2
+  has no invalid answer.
