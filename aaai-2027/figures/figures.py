@@ -291,9 +291,19 @@ def configuration_style(color, marker, thinking):
                 mew=0.8)
 
 
+def middle_loss(rows, panel, suffix):
+    """Points that middle truncation loses at a window: against full context, or on MRCR against the oracle at
+    that window, which only Qwen3.6 without thinking runs at 32K."""
+    if panel == "MRCR v2":
+        row = rows.get((f"oracle{suffix}", f"middle{suffix}"))
+        return None if row is None else 100 * float(row["difference"])
+    return -100 * float(rows[(f"middle{suffix}", "full")]["difference"])
+
+
 def figure5():
-    """The recipe's lead over middle truncation at each window, for both models with thinking off and on."""
-    fig = Figure(figsize=(3.3, 2.05), layout="constrained")
+    """The recipe's lead over middle truncation at each window, over what middle truncation loses there, for both
+    models with thinking off and on."""
+    fig = Figure(figsize=(3.3, 2.1), layout="constrained")
     axes = fig.subplots(1, len(LEAD_PANELS), sharey=True)
     series = [(suite, color, marker, thinking) for _, suites, color, marker in CONFIGURATIONS
               for thinking, suite in enumerate(suites)]
@@ -302,22 +312,26 @@ def figure5():
         for index, (suite, color, marker, thinking) in enumerate(series):
             rows = {(row["condition"], row["baseline"]): row for row in read_csv(SUITES / path.format(suite))}
             for slot, suffix in enumerate(suffixes.values()):
+                x = slot + (index - 1.5) * 0.2
+                loss = middle_loss(rows, title, suffix)
+                if loss is not None:
+                    ax.bar(x, loss, width=0.15, color=color, alpha=0.22, lw=0, zorder=2)
                 row = rows[(f"upgraded{suffix}", f"middle{suffix}")]
                 difference, low, high = (100 * float(row[key]) for key in ("difference", "95% low", "95% high"))
-                ax.errorbar(slot + (index - 1.5) * 0.2, difference, yerr=[[difference - low], [high - difference]],
+                ax.errorbar(x, difference, yerr=[[difference - low], [high - difference]],
                             elinewidth=0.7, capsize=0, zorder=3, clip_on=False,
                             **configuration_style(color, marker, thinking))
         ax.set_xticks(range(len(suffixes)), [WINDOW_LABELS[window] for window in suffixes])
         ax.set_xlim(-0.5, len(suffixes) - 0.5)
         ax.set_title(title, fontsize=8, pad=3)
-        ax.set_ylim(-10, 60)
-        ax.set_yticks(range(0, 61, 20))
+        ax.set_ylim(-10, 80)
+        ax.set_yticks(range(0, 81, 20))
         ax.grid(axis="y", color=GRID, lw=0.5)
         ax.set_axisbelow(True)
         ax.spines[["top", "right"]].set_visible(False)
         ax.spines[["left", "bottom"]].set_color(AXIS)
         ax.tick_params(colors=MUTED, labelcolor=INK, labelsize=7, length=2.5, width=0.6)
-    axes[0].set_ylabel("Recipe $-$ middle truncation (points)", fontsize=7.5)
+    axes[0].set_ylabel("Points above middle truncation", fontsize=7.5)
     handles = [Line2D([], [], **configuration_style(color, marker, thinking))
                for _, _, color, marker in CONFIGURATIONS for thinking in (0, 1)]
     labels = [f"{model}, thinking {state}" for model, *_ in CONFIGURATIONS for state in ("off", "on")]
