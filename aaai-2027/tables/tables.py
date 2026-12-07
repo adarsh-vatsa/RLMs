@@ -1,9 +1,10 @@
 # /// script
 # requires-python = ">=3.13"
 # ///
-"""Write the paper's tables from the suite results into the tableN.tex files.
+"""Write the paper's tables from the suite results into the tableN.tex files, numbered as in the paper.
 
-Each file holds only the tabular; captions and labels stay in main.tex.
+Each file holds only the tabular; captions and labels stay in main.tex. table1.tex, table2.tex and
+table5.tex are written by hand.
 Run from anywhere: uv run aaai-2027/tables/tables.py
 """
 
@@ -80,14 +81,14 @@ def benchmark_header(first):
             "\\midrule\n")
 
 
-# The policies the main text reports; table7.tex gives the others at the same windows.
-TABLE1_GROUPS = [
+# The policies the main text reports; table8.tex gives the others at the same windows.
+TABLE3_GROUPS = [
     [("Middle truncation", "middle")],
     [("Random chunks", "random0"), ("Position", "position"), ("BM25", "bm25")],
     [("Position recipe", "position_recipe"), ("BM25 recipe", "bm25_recipe"), ("Fusion recipe", "upgraded")],
     [("Full context (262K)", "full"), ("Oracle", "oracle")],
 ]
-TABLE7_GROUPS = [
+TABLE8_GROUPS = [
     [("Middle truncation", "middle")],
     [("Marked middle truncation", "middle_marked"), ("Head only", "head")],
     [("Random chunks, seed 0", "random0"), ("Random chunks, seed 1", "random1"), ("Random chunks, seed 2", "random2")],
@@ -121,7 +122,7 @@ def policy_table(name, row_groups):
     write(name, benchmark_header("Policy"), groups)
 
 
-def table2():
+def table4():
     """MRCR visibility decomposition across windows."""
     rows = {row["condition"]: row for row in read_csv(MRCR / "visibility.csv")}
     policies = [("Middle truncation", "middle"), ("BM25 recipe", "bm25_recipe"),
@@ -152,7 +153,7 @@ def table2():
               " & \\multicolumn{2}{c}{Recall} & EM given & \\\\\n"
               "\\cmidrule(lr){2-3}\n"
               "Policy & target & needles & target & EM \\\\\n\\midrule\n")
-    write("table2.tex", header, groups)
+    write("table4.tex", header, groups)
 
 
 def embedding_seconds(path):
@@ -161,7 +162,7 @@ def embedding_seconds(path):
     return sum(a.get("document_embedding_ms") or 0 for a in answers) / len(answers) / 1000
 
 
-def table3():
+def table13():
     """Tokens and time per question at each benchmark's main window."""
     policies = [("Full context", "full"), ("Middle truncation", "middle"), ("BM25", "bm25"),
                 ("Dense", "dense"), ("BM25 recipe", "bm25_recipe"), ("Fusion recipe", "upgraded")]
@@ -189,7 +190,7 @@ def table3():
     header = ("\\begin{tabular}{lrrrrrr}\n\\toprule\n"
               " & Input & Output & & Embedding & Select & Generate \\\\\n"
               "Policy & (K tok.) & (tok.) & Capped & (s) & (s) & (s) \\\\\n\\midrule\n")
-    write("table3.tex", header, groups)
+    write("table13.tex", header, groups)
 
 
 # The paper's two central questions, tested at every window of every benchmark and corrected together:
@@ -213,7 +214,7 @@ def p_cell(p, significant=False):
     return f"\\textbf{{{text}}}" if significant else text
 
 
-def table4():
+def table6():
     """The primary comparisons, with randomization p-values and Holm's correction across all of them."""
     comparisons = []
     for name, (_, intervals, _, _) in BENCHMARKS.items():
@@ -241,7 +242,7 @@ def table4():
               "\\cmidrule(lr){2-4} \\cmidrule(lr){5-7}\n"
               "Window & $\\Delta$ [95\\% CI] & $p$ & Holm $p$ & $\\Delta$ [95\\% CI] & $p$ & Holm $p$ \\\\\n"
               "\\midrule\n")
-    write("table4.tex", header, groups)
+    write("table6.tex", header, groups)
 
 
 # The ablation ladder: each rung adds one of the recipe's steps to the rung above, and the last rung is the recipe.
@@ -249,7 +250,7 @@ LADDER = [("Fusion", "fusion"), ("+ 1,024-token chunks", "ladder1"), ("+ neighbo
           ("+ fill packing", "ladder3"), ("+ document floor", "upgraded")]
 
 
-def table5():
+def table9():
     """Each ladder rung at each benchmark's main window, with the paired difference from the rung above."""
     columns = [(results(name), {(row["condition"], row["baseline"]): row for row in read_markdown(intervals)})
                for name, (_, intervals, _, _) in BENCHMARKS.items()]
@@ -265,7 +266,7 @@ def table5():
                 d = differences[(condition, LADDER[index - 1][1])]
                 cells.append(f"{signed(d['difference'])} [{signed(d['95% low'])}, {signed(d['95% high'])}]")
         rows.append(" & ".join(cells))
-    write("table5.tex", benchmark_header("Configuration"), [rows])
+    write("table9.tex", benchmark_header("Configuration"), [rows])
 
 
 WINDOWS = {"AA-LCR": (32768, 65536, 81920), "MRCR v2": (32768, 65536, 131072, 262144),
@@ -294,7 +295,7 @@ WINDOW_DIFFERENCES = [
 ]
 
 
-def table6():
+def table7():
     """Scores and paired differences at every window, one panel per benchmark."""
     width = max(len(windows) for windows in WINDOWS.values())
     lines = ["\\begin{tabular}{l" + "c" * width + "}", "\\toprule"]
@@ -335,14 +336,14 @@ def table6():
             if any(cells):
                 lines.append(" & ".join([label] + cells + pad) + " \\\\")
     lines += ["\\bottomrule", "\\end{tabular}"]
-    (HERE / "table6.tex").write_text(GENERATED + "\n".join(lines) + "\n")
+    (HERE / "table7.tex").write_text(GENERATED + "\n".join(lines) + "\n")
 
 
 def mrcr_condition(base, window):
     return base if window == BENCHMARKS["MRCR v2"][2] else f"{base}_{WINDOW_LABELS[window].lower()}"
 
 
-def table8():
+def table10():
     """Where the recipe keeps the MRCR target whole: exact matches by needle turns kept, beside the oracle's."""
     rows = read_csv(MRCR / "visibility-needles.csv")
     counts = range(1, 5)
@@ -364,24 +365,7 @@ def table8():
               + " \\\\\n" + " ".join(f"\\cmidrule(lr){{{2 + 4 * i}-{5 + 4 * i}}}" for i in range(len(windows)))
               + "\nNeedle turns complete & " + " & ".join(str(count) for _ in windows for count in counts)
               + " \\\\\n\\midrule\n")
-    write("table8.tex", header, [body])
-
-
-def table9():
-    """LongBench-v2 accuracy by category at its main window, largest category first."""
-    rows = read_csv(LONGBENCH / "categories.csv")
-    policies = [("Middle truncation", "middle"), ("Position", "position"), ("BM25 recipe", "bm25_recipe"),
-                ("Fusion recipe", "upgraded"), ("Full context", "full")]
-    cells = {(row["condition"], row["category"]): row for row in rows}
-    sizes = {row["category"]: int(row["questions"]) for row in rows if row["condition"] == "middle"}
-    body = [" & ".join([category, str(sizes[category])]
-                       # The CSV rounds accuracy to 4 decimals; the counts give the exact rate.
-                       + [number(100 * int(cells[(condition, category)]["correct"]) / sizes[category])
-                          for _, condition in policies])
-            for category in sorted(sizes, key=lambda category: -sizes[category])]
-    header = ("\\begin{tabular}{lr" + "r" * len(policies) + "}\n\\toprule\n"
-              "Category & Questions & " + " & ".join(label for label, _ in policies) + " \\\\\n\\midrule\n")
-    write("table9.tex", header, [body])
+    write("table10.tex", header, [body])
 
 
 # The extension plan's ten primary comparisons: the recipe against middle truncation at every window all four
@@ -399,7 +383,7 @@ CONFIGURATIONS = {"Qwen3.6-35B-A3B": ("20261029", "20261130_think"),
                   "DeepSeek-V4-Flash-0731": ("20261130_dsv4", "20261130_dsv4_think")}
 
 
-def table10():
+def table11():
     """The extension's primary comparisons in each of the four configurations, bold where Holm's p is below 0.05.
 
     The Holm p-values have no column of their own: with them, four configurations are wider than the page."""
@@ -431,7 +415,7 @@ def table10():
               + "".join(f" & \\multicolumn{{2}}{{c}}{{{model}}}" for model in CONFIGURATIONS)
               + " \\\\\n\\cmidrule(lr){2-3} \\cmidrule(lr){4-5}\n"
               + "Window" + " & Thinking off & Thinking on" * 2 + " \\\\\n\\midrule\n")
-    write("table10.tex", header, groups)
+    write("table11.tex", header, groups)
 
 
 # The 29 conditions every configuration runs: policy, window and condition, by benchmark.
@@ -452,7 +436,7 @@ EXTENSION_CONDITIONS = {
 }
 
 
-def table11():
+def table12():
     """Scores of the 29 conditions in each of the four configurations."""
     suites = [suite for suites in CONFIGURATIONS.values() for suite in suites]
     groups = []
@@ -471,18 +455,17 @@ def table11():
               " & & \\multicolumn{2}{c}{Qwen3.6} & \\multicolumn{2}{c}{DeepSeek} \\\\\n"
               "\\cmidrule(lr){3-4} \\cmidrule(lr){5-6}\n"
               "Policy & Window & Off & On & Off & On \\\\\n\\midrule\n")
-    write("table11.tex", header, groups)
+    write("table12.tex", header, groups)
 
 
 if __name__ == "__main__":
-    policy_table("table1.tex", TABLE1_GROUPS)
-    table2()
-    table3()
+    policy_table("table3.tex", TABLE3_GROUPS)
     table4()
-    table5()
     table6()
-    policy_table("table7.tex", TABLE7_GROUPS)
-    table8()
+    table7()
+    policy_table("table8.tex", TABLE8_GROUPS)
     table9()
     table10()
     table11()
+    table12()
+    table13()
